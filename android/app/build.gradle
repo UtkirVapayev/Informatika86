@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+def twaHost = project.findProperty('twaHost') ?: 'utkirvapayev.github.io'
+def twaPath = project.findProperty('twaPath') ?: '/Informatika86/'
+def launchUrl = "https://${twaHost}${twaPath}?source=twa"
+
+android {
+    namespace 'uz.informatika86.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'uz.informatika86.app'
+        minSdk 21
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName System.getenv('VERSION_NAME') ?: '0.1.0'
+
+        manifestPlaceholders = [
+            hostName       : twaHost,
+            pathPrefix     : twaPath,
+            defaultUrl     : launchUrl,
+            launcherName   : 'Informatika 86+',
+            themeColor     : '#0A1222',
+            backgroundColor: '#0A1222'
+        ]
+        resValue 'string', 'app_name', 'Informatika 86+'
+        // Digital Asset Links: sayt bilan ilova bog'liqligi (manzil satrini yashirish uchun)
+        resValue 'string', 'asset_statements', """[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://${twaHost}"}}]"""
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

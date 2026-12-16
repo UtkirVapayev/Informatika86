@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Informatika 86+</title>
+<meta name="theme-color" content="#0a1222">
+<meta name="description" content="Informatika o'qituvchilarini attestatsiyaga 86+ ballga tayyorlovchi ilova">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<script>
+try { const t = localStorage.getItem('inf86-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f6fb;--surface:#fff;--surface2:#e9eef6;--ink:#0d1526;--ink2:#4a5872;--line:#d5deea;
+  --acc:#1d5bd8;--acc-ink:#fff;--acc-soft:#e2ebfc;--cy:#0b8fae;
+  --ok:#0a8a5c;--ok-soft:#dff3ea;--mid:#b86e00;--bad:#d1343b;--bad-soft:#fde6e6;
+  --head:#0a1222;--head2:#13203a;--head-ink:#e7eefb;--head-mut:#8fa3c4;--glow:#4fd1ff;--term:#7ee0a5;
+  --codebg:#0d1628;--codeink:#dce6f5;--codemut:#62749a;--codecur:#1a2a4a;
+  --r:14px;--sh:0 1px 2px rgba(13,21,38,.06),0 4px 16px rgba(13,21,38,.05);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#070c17;--surface:#0f1729;--surface2:#16213a;--ink:#e4ebf7;--ink2:#97a6c1;--line:#22304d;
+  --acc:#5b9dff;--acc-ink:#06101f;--acc-soft:#14264a;--cy:#38d0f0;
+  --ok:#3ddc97;--ok-soft:#0f2e24;--mid:#ffb547;--bad:#ff6b6b;--bad-soft:#341619;
+  --head:#050a14;--head2:#0d1629;
+  --codebg:#050a14;--codecur:#16264a;--sh:none;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --bg:#070c17;--surface:#0f1729;--surface2:#16213a;--ink:#e4ebf7;--ink2:#97a6c1;--line:#22304d;
+    --acc:#5b9dff;--acc-ink:#06101f;--acc-soft:#14264a;--cy:#38d0f0;
+    --ok:#3ddc97;--ok-soft:#0f2e24;--mid:#ffb547;--bad:#ff6b6b;--bad-soft:#341619;
+    --head:#050a14;--head2:#0d1629;--codebg:#050a14;--codecur:#16264a;--sh:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 16px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.mono,code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace}
+.app{max-width:620px;margin:0 auto;padding-bottom:96px;min-height:100vh}
+.pad{padding:18px 16px}
+.note{font-size:14px;color:var(--ink2);margin:0}
+.btn{background:var(--acc);color:var(--acc-ink)}
+.btn2{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn2:hover:not(:disabled){border-color:var(--acc)}
+/* sarlavha: "kod" uslubidagi kichik yorliq */
+.kicker{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2);letter-spacing:.02em;text-transform:lowercase}
+.kicker::before{content:"// ";color:var(--cy)}
+h2.s{font-size:21px;margin:4px 0 12px;display:flex;align-items:baseline;gap:10px}
+h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+
+/* --- Sarlavha paneli: IDE sarlavhasi + plata naqshi */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--head2),var(--head) 70%);color:var(--head-ink);padding:14px 18px 20px;border-radius:0 0 22px 22px}
+.hero svg.pcb{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero>*{position:relative}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.logo{font:700 17px "JetBrains Mono",monospace;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo .chip{width:26px;height:26px;border-radius:6px;background:var(--glow);color:#04121c;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 3px rgba(79,209,255,.18)}
+.logo b{color:var(--glow)}
+.topbar .sp{flex:1}
+.iconbtn{min-height:40px;width:40px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--head-ink);border:1px solid rgba(255,255,255,.12);border-radius:10px}
+.iconbtn svg{width:20px;height:20px}
+.hl{font:500 13px "JetBrains Mono",monospace;color:var(--head-mut)}
+.hl i{font-style:normal;color:var(--term)}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.big b{font:700 68px/1 "JetBrains Mono",monospace;color:#fff;letter-spacing:-.04em}
+.big b::after{content:"";display:inline-block;width:.42em;height:.08em;background:var(--glow);margin-left:4px;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.big b::after{animation:none}}
+.big span{color:var(--head-mut);font-size:15px}
+.gauge{position:relative;height:12px;margin:16px 0 4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 calc(2% - 2px),transparent calc(2% - 2px) 2%)}
+.gauge i{position:absolute;top:0;bottom:0;background:var(--glow);opacity:.25;border-radius:3px}
+.gauge .gm{position:absolute;inset:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(2% - 2px),transparent calc(2% - 2px) 2%);mask:repeating-linear-gradient(90deg,#000 0 calc(2% - 2px),transparent calc(2% - 2px) 2%)}
+.gauge u{position:absolute;top:0;bottom:0;left:0;background:var(--glow);transition:width .6s}
+.gauge em{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--head-mut)}
+.gauge em.t{background:#ffb547}
+.gl{position:relative;height:18px;font:500 11.5px "JetBrains Mono",monospace;color:var(--head-mut)}
+.gl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gl span.t{color:#ffb547}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:8px 10px;font:500 12px "JetBrains Mono",monospace;color:var(--head-mut)}
+.stats strong{display:block;font:700 22px "JetBrains Mono",monospace;color:#fff}
+
+.todo{display:grid;gap:10px}
+.todo button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);min-height:68px;padding:10px 14px;box-shadow:var(--sh)}
+.todo button:hover{border-color:var(--acc)}
+.todo .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.todo .ic svg{width:22px;height:22px}
+.todo small{color:var(--ink2);font-weight:400;display:block;font-size:14px;margin-top:1px}
+.todo b{font:700 20px "JetBrains Mono",monospace;color:var(--acc)}
+.mrow{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.mrow .cd{grid-row:1/3;font:700 13px "JetBrains Mono",monospace;color:var(--cy);background:var(--surface2);border-radius:8px;height:36px;display:grid;place-items:center}
+.mrow .p{font:700 15px "JetBrains Mono",monospace}
+.mrow .tr{grid-column:2/-1;height:8px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;border-radius:3px}
+.mrow small{color:var(--ink2);font-size:13px}
+
+/* --- Test */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.bar .t{font:700 19px "JetBrains Mono",monospace;color:var(--acc)}
+.bar .t.low{color:var(--bad)}
+.bar .c{flex:1;font:500 14px "JetBrains Mono",monospace;color:var(--ink2)}
+.bar button{min-height:42px;padding:0 13px;font-size:15px}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;background:var(--glow);width:0;transition:width .25s}
+.qw{padding:16px 16px 24px}
+.tag{display:inline-flex;gap:6px;flex-wrap:wrap}
+.tag span{font:500 12px "JetBrains Mono",monospace;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:3px 8px}
+.tag span.real{background:#ffb547;color:#2a1700}
+.qt{font-size:18px;font-weight:500;margin:12px 0 16px;white-space:pre-wrap}
+.qt pre,.md pre{font-size:14px;line-height:1.55;background:var(--codebg);color:var(--codeink);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto;white-space:pre}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:500;white-space:pre-wrap}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt span{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:var(--surface2);font:700 14px "JetBrains Mono",monospace}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--acc-soft)}
+.opt[aria-checked=true] span{background:var(--acc);color:var(--acc-ink)}
+.opt:disabled{opacity:1}.opt:disabled:not(.right):not(.wrong){opacity:.6}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right span{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong span{background:var(--bad);color:#fff}
+.match{display:grid;gap:12px}
+.match label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.match select{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:16px}
+.rlist{display:grid;gap:6px;margin-top:12px}
+.rlist div{font-size:15px;color:var(--ink2)}
+.rlist b{font-family:"JetBrains Mono",monospace;color:var(--acc)}
+.seq{display:grid;gap:8px}
+.seq div{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px}
+.seq div b{flex:none;width:24px;font-family:"JetBrains Mono",monospace;color:var(--acc)}
+.seq div span{flex:1}
+.seq div button{min-height:40px;width:44px;padding:0;background:var(--surface2);border:1px solid var(--line)}
+.fb{margin-top:16px;border-radius:12px;padding:13px 15px;background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px;font-family:"JetBrains Mono",monospace}
+.fb p{margin:5px 0 0;font-size:15px}
+.fb .src{color:var(--ink2);font-size:14px}
+.askai{margin-top:10px;min-height:42px;font-size:15px;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line)}
+.askai svg{width:18px;height:18px;color:var(--cy)}
+.navq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.grid button{min-height:36px;padding:0;border-radius:6px;background:var(--bg);border:1px solid var(--line);font:500 12px "JetBrains Mono",monospace}
+.grid button.done{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.grid button.cur{outline:2px solid #ffb547;outline-offset:1px}
+.dlg{position:fixed;inset:0;background:rgba(3,8,18,.55);display:grid;place-items:center;padding:20px;z-index:30}
+.dlg>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:400px;width:100%;display:grid;gap:12px}
+.dlg p{margin:0;color:var(--ink2)}
+.intro{display:grid;gap:12px}
+.intro .card{padding:16px}
+.intro h2{font-size:24px}
+.secs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;margin-top:10px}
+.secs span:nth-child(even){font:700 15px "JetBrains Mono",monospace;text-align:right;color:var(--acc)}
+
+/* --- Natija */
+.rv{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rv .h{display:flex;justify-content:space-between;gap:8px;font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2)}
+.rv .h span:last-child{color:var(--bad)}
+.rv .q{margin:6px 0;white-space:pre-wrap;font-weight:500;font-size:15px}
+.rv .a{font-size:15px;color:var(--ok)}
+.rv .e{font-size:14px;color:var(--ink2);margin-top:5px}
+
+/* --- Kod trenajyori */
+.clist{display:grid;gap:10px}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);min-height:62px;box-shadow:var(--sh)}
+.clist button:hover{border-color:var(--acc)}
+.clist small{color:var(--ink2);font:400 13px "JetBrains Mono",monospace}
+.clist .lv{font:700 13px "JetBrains Mono",monospace;color:var(--cy);letter-spacing:2px}
+.ide{border-radius:12px;overflow:hidden;background:var(--codebg);border:1px solid #1d2a45}
+.ide .tb{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0a1222;border-bottom:1px solid #1d2a45;font:500 12.5px "JetBrains Mono",monospace;color:var(--codemut)}
+.ide .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ide .tb i+i{background:#febc2e}.ide .tb i+i+i{background:#28c840;margin-right:6px}
+.code{font:14px/1.65 "JetBrains Mono",monospace;color:var(--codeink);padding:8px 0;overflow-x:auto}
+.code div{white-space:pre;padding:0 12px 0 0;display:flex}
+.code div i{font-style:normal;color:var(--codemut);width:38px;text-align:right;padding-right:12px;flex:none;user-select:none}
+.code div.cur{background:var(--codecur);box-shadow:inset 3px 0 0 var(--glow)}
+.code div.cur i{color:var(--glow)}
+.vars{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.vars th,.vars td{text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;font-family:"JetBrains Mono",monospace}
+.vars th{font:600 12px "JetBrains Mono",monospace;color:var(--ink2);text-transform:lowercase}
+.vars tr.chg td{color:var(--bad);font-weight:700}
+.outp{background:#03070f;color:var(--term);border-radius:10px;padding:10px 12px;font:14px "JetBrains Mono",monospace;min-height:46px;white-space:pre-wrap;margin-top:12px;border:1px solid #1d2a45}
+.outp::before{content:"$ ";color:var(--codemut)}
+.guess{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}
+.guess input{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font:16px "JetBrains Mono",monospace}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+
+/* --- AI-ustoz */
+.chat{display:grid;gap:12px;margin-top:14px}
+.msg{max-width:100%;border-radius:14px;padding:12px 14px;font-size:16px}
+.msg.u{justify-self:end;max-width:88%;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.a{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:var(--sh)}
+.msg.a .who{font:600 12px "JetBrains Mono",monospace;color:var(--cy);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.msg.err{background:var(--bad-soft);border:1px solid var(--bad);color:var(--ink)}
+.md p{margin:0 0 8px}.md p:last-child{margin-bottom:0}
+.md ul,.md ol{margin:4px 0 8px;padding-left:22px}
+.md li{margin:2px 0}
+.md code{background:var(--surface2);border-radius:5px;padding:1px 5px;font-size:.9em}
+.md pre code{background:none;padding:0}
+.md h4{font-size:16px;margin:10px 0 4px}
+.srcs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.srcs .kicker{margin-bottom:2px}
+.lsn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;font-size:14px;background:var(--surface2);border-radius:10px;padding:8px 10px}
+.lsn .bk{grid-row:1/3;font:700 11.5px "JetBrains Mono",monospace;color:var(--cy);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px;white-space:nowrap}
+.lsn small{color:var(--ink2);font-size:13px}
+.compose{position:sticky;bottom:84px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(3,8,18,.12)}
+.compose textarea{border:0;background:transparent;resize:none;min-height:48px;max-height:160px;padding:10px 8px;font-size:16px;outline:none}
+.compose button{align-self:end;width:48px;padding:0;display:grid;place-items:center}
+.compose button svg{width:22px;height:22px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugg button{min-height:40px;font-size:14px;font-weight:500;background:var(--surface);border:1px solid var(--line);padding:0 12px;text-align:left}
+.sugg button:hover{border-color:var(--acc)}
+.aihead{display:flex;gap:12px;align-items:center}
+.aihead .av{width:48px;height:48px;border-radius:12px;flex:none;background:linear-gradient(135deg,#0d2a52,#0a1222);display:grid;place-items:center;color:var(--glow);border:1px solid #1d2a45}
+.aihead .av svg{width:28px;height:28px}
+.typing::after{content:"▍";color:var(--glow);animation:blink 1s steps(1) infinite}
+.lsearch{display:grid;gap:8px;margin-top:12px}
+.seg{display:inline-grid;grid-auto-flow:column;gap:4px;background:var(--surface2);padding:4px;border-radius:12px;margin-top:14px}
+.seg button{min-height:40px;font-size:14px;background:none;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--sh)}
+.sinput{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px;margin-top:12px}
+
+/* --- Pastki tablar */
+.tabs{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs div{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabs button{background:none;color:var(--ink2);font-size:12.5px;font-weight:600;min-height:56px;padding:4px 2px;border-radius:12px;display:grid;justify-items:center;align-content:center;gap:3px}
+.tabs button svg{width:23px;height:23px}
+.tabs button[aria-current=page]{color:var(--acc);background:var(--acc-soft)}
+.pilot{border:1.5px dashed var(--cy)!important}
+.pilot .ic{background:color-mix(in srgb,var(--cy) 16%,transparent)!important;color:var(--cy)!important}
+.dlg>div.wide{max-width:520px;max-height:88vh;overflow:auto}
+.fld{display:grid;gap:6px;font-size:15px;font-weight:600}
+.fld select,.fld input,.fld textarea{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px;font-weight:400}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.likert{display:grid;gap:4px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.likert p{margin:0;font-size:15px}
+.likert div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.likert label{display:grid;place-items:center;min-height:42px;border:1px solid var(--line);border-radius:8px;font:600 14px "JetBrains Mono",monospace;cursor:pointer}
+.likert input{position:absolute;opacity:0;pointer-events:none}
+.likert label:has(input:checked){background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.likert label:has(input:focus-visible){outline:3px solid var(--glow)}
+.likert small{display:flex;justify-content:space-between;color:var(--ink2);font-size:12px;font-weight:400}
+.rate{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.rate span{font:500 12px "JetBrains Mono",monospace;color:var(--ink2);margin-right:2px}
+.rate button{min-height:36px;padding:0 10px;font-size:13.5px;background:var(--surface2);border:1px solid var(--line)}
+.rate button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.own{margin-top:6px}
+.own table{width:100%;border-collapse:collapse;font-size:14px}
+.own th,.own td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.own th{font:600 12px "JetBrains Mono",monospace;color:var(--ink2)}
+.own td.n{font-family:"JetBrains Mono",monospace;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpis div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+.kpis b{display:block;font:700 22px "JetBrains Mono",monospace;color:var(--ink)}
+.flag{border:1px solid var(--line);border-left:4px solid var(--bad);background:var(--surface);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.flag .h{font:500 12px "JetBrains Mono",monospace;color:var(--ink2)}
+.day{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;margin-bottom:16px}
+.day svg{width:58px;height:58px}
+.day b{font:700 17px "JetBrains Mono",monospace}
+.day small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.day button{min-height:40px;padding:0 12px;font-size:14px}
+.sync{font:500 12px "JetBrains Mono",monospace;color:var(--ink2);margin-top:6px}
+.tag span.gen{background:color-mix(in srgb,var(--cy) 18%,transparent);color:var(--cy)}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.wk .n{font:700 13px "JetBrains Mono",monospace;color:var(--cy);background:var(--surface2);border-radius:8px;height:44px;display:grid;place-items:center;text-align:center;line-height:1.1}
+.wk.now .n{background:var(--acc);color:var(--acc-ink)}
+.wk b{font-size:16px}
+.wk small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.wk ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.loss{font:700 13px "JetBrains Mono",monospace;color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="vHome">
+  <div class="hero">
+    <svg class="pcb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#2b4a7a" stroke-width="1.3">
+        <path d="M0 40h70l20 20h90"/><path d="M400 30h-60l-24 24h-70l-16 16"/><path d="M400 120h-40l-20-20h-40"/>
+        <path d="M0 200h40l26-26h60"/><path d="M400 250h-90l-20 20H160"/><path d="M230 0v30l16 16v40"/><path d="M120 300v-40l18-18h40"/>
+      </g>
+      <g fill="#2b4a7a"><circle cx="180" cy="60" r="3.5"/><circle cx="246" cy="86" r="3.5"/><circle cx="300" cy="100" r="3.5"/><circle cx="126" cy="174" r="3.5"/><circle cx="160" cy="270" r="3.5"/><circle cx="178" cy="242" r="3.5"/><circle cx="230" cy="70" r="3.5"/></g>
+      <g fill="#3a5f98" font-family="JetBrains Mono,monospace" font-size="10" opacity=".7"><text x="300" y="168">01001110</text><text x="18" y="262">0x56</text><text x="270" y="290">{ }</text></g>
+    </svg>
+    <div class="topbar">
+      <div class="logo"><span class="chip">&lt;/&gt;</span>informatika<b>86+</b></div>
+      <div class="sp"></div>
+      <button class="iconbtn" type="button" id="themeBtn" aria-label="Yorugʻ yoki qorongʻi mavzu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+    <div class="hl">prognoz<i>()</i> → ball</div>
+    <div class="big"><b id="hScore">—</b><span id="hRange"></span></div>
+    <div class="gauge"><div class="gm"><i id="hBand"></i><u id="hBar" style="width:0"></u></div><em style="left:70%"></em><em style="left:80%"></em><em class="t" style="left:86%"></em></div>
+    <div class="gl"><span style="left:3%">0</span><span style="left:68%">70</span><span style="left:79%">80</span><span class="t" style="left:90%">86</span></div>
+    <div class="stats"><div><strong id="sAns">0</strong>javob</div><div><strong id="sAcc">—</strong>toʻgʻri</div><div><strong id="sDue">0</strong>takror</div></div>
+  </div>
+  <div class="pad">
+    <div class="card day" id="dayCard">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface2)" stroke-width="4"/><circle id="dayRing" cx="18" cy="18" r="15" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/><text id="dayPct" x="18" y="21.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="currentColor">0%</text></svg>
+      <div><b id="dayTxt">Bugun 0 / 20 savol</b><small id="daySub">Imtihon sanasini kiriting — kunlik reja tuziladi</small></div>
+      <button class="btn2" type="button" id="planBtn">Reja</button>
+    </div>
+    <div class="kicker">bugungi reja</div>
+    <h2 class="s">Bugungi vazifalar</h2>
+    <div class="todo">
+      <button type="button" class="pilot" data-go="diag" id="tdDiag"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span>Diagnostikadan boshlang<small>29 savol · darajangiz va shaxsiy reja</small></span><b>1</b></button>
+      <button type="button" data-go="plan" id="tdPlan" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Shaxsiy reja<small id="tdPlanS">Bu haftaning fokus boʻlimlari</small></span><b>›</b></button>
+      <button type="button" data-go="review"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></span><span>Takrorlash<small id="tdRev">Navbat boʻsh</small></span><b id="tdRevN">0</b></button>
+      <button type="button" data-go="practice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Adaptiv mashq<small id="tdPr">Zaif boʻlimdan 10 ta savol</small></span><b>10</b></button>
+      <button type="button" data-go="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg></span><span>Hisob-kitob trenajyori<small id="tdCalc">Sanoq sistemalari, mantiq, kod natijasi — cheksiz yangi savollar</small></span><b>∞</b></button>
+      <button type="button" data-go="exam"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span>Real formatdagi sinov<small>50 savol · 120 daqiqa · 35 + 5 + 10</small></span><b>50</b></button>
+      <button type="button" class="pilot" id="pJoin" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-10V3"/><path d="M7.5 14h9"/></svg></span><span>Pilot sinovida qatnashing<small>Ilovani sinab, fikringizni bildiring</small></span><b>β</b></button>
+      <button type="button" class="pilot" id="pFb" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span>Fikr bildirish (pilot)<small id="pFbS">10 savollik soʻrovnoma · 3 daqiqa</small></span><b>✎</b></button>
+      <button type="button" data-go="ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span>AI-ustozga savol<small>Darsliklarga tayanib tushuntiradi</small></span><b>?</b></button>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:2px">
+    <div class="kicker">elo modeli</div>
+    <h2 class="s">Mahorat xaritasi</h2>
+    <p class="note" style="margin-bottom:4px">Har boʻlimdan tasodifiy savolga toʻgʻri javob berish ehtimoli.</p>
+    <div id="mastery"></div>
+    <div id="ownPanel" class="own" hidden>
+      <div class="kicker" style="margin-top:22px">faqat sizga koʻrinadi</div>
+      <h2 class="s">Pilot natijalari <button class="btn2" type="button" id="ownRef" style="min-height:34px;font-size:13px;padding:0 10px;margin-left:auto">Yangilash</button></h2>
+      <div id="ownBody"><p class="note">Yuklanmoqda…</p></div>
+    </div>
+    <p class="sync" id="syncTxt" hidden></p>
+    <p class="note" style="margin-top:14px">Prototip. Savollar: real imtihon (kuzgi 2025–2026), tekshirilgan baza va original savollar. Hisob-kitob savollari generatorda yaratiladi, javoblari kod bilan hisoblanadi.</p>
+  </div>
+</section>
+
+<section id="vQuiz" hidden>
+  <div class="bar">
+    <div class="t" id="qTimer"></div>
+    <div class="c" id="qCount"></div>
+    <button class="btn2" type="button" id="qGridBtn" aria-expanded="false">Savollar</button>
+    <button class="btn" type="button" id="qEnd">Yakunlash</button>
+  </div>
+  <div class="prog"><i id="qProg"></i></div>
+  <div class="grid" id="qGrid" hidden></div>
+  <div class="qw">
+    <div class="intro" id="qIntro" hidden></div>
+    <div id="qBody">
+      <div class="tag" id="qTag"></div>
+      <div class="qt" id="qText"></div>
+      <div id="qAns"></div>
+      <div id="qFb"></div>
+      <div class="navq"><button class="btn2" type="button" id="qPrev">Oldingi</button><button class="btn" type="button" id="qNext">Keyingi</button></div>
+    </div>
+  </div>
+  <div class="dlg" id="qDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="qDlgT">
+    <h3 id="qDlgT">Sinovni yakunlaysizmi?</h3><p id="qDlgP"></p>
+    <button class="btn" type="button" id="qDlgY">Ha, natijani koʻrish</button><button class="btn2" type="button" id="qDlgN">Davom etish</button>
+  </div></div>
+</section>
+
+<section id="vResult" hidden>
+  <div class="hero">
+    <div class="hl">sinov<i>.natija</i></div>
+    <div class="big"><b id="rScore">0</b><span>/ 100 ball</span></div>
+    <p id="rVerdict" style="margin:12px 0 0;color:var(--head-ink)"></p>
+  </div>
+  <div class="pad">
+    <h2 class="s">Boʻlimlar boʻyicha</h2>
+    <div id="rSecs"></div>
+    <h2 class="s" style="margin-top:20px">Xatolar tahlili</h2>
+    <p class="note" style="margin-bottom:10px">Xato javoblar takrorlash navbatiga qoʻshildi. Har biri boʻyicha AI-ustozdan tushuntirish soʻrash mumkin.</p>
+    <div id="rReview"></div>
+    <button class="btn" type="button" data-go="home" style="width:100%;margin-top:10px">Bosh sahifaga</button>
+  </div>
+</section>
+
+<section id="vCode" hidden>
+  <div class="pad">
+    <div id="cList">
+      <div class="kicker">primm: taxmin → bajar → tekshir</div>
+      <h2 class="s">Kod trenajyori</h2>
+      <p class="note" style="margin-bottom:14px">Avval natijani taxmin qiling, keyin dasturni qadamba-qadam bajarib, oʻzgaruvchilarni kuzating. Kod savollaridagi eng koʻp xato — siklni qoʻlda kuzatishda.</p>
+      <div class="clist" id="cItems"></div>
+    </div>
+    <div id="cRun" hidden>
+      <button class="btn2" type="button" id="cBack" style="min-height:40px;margin-bottom:12px">← Roʻyxat</button>
+      <h2 class="s" id="cTitle"></h2>
+      <div class="ide"><div class="tb"><i></i><i></i><i></i><span id="cLang"></span></div><div class="code" id="cCode"></div></div>
+      <div id="cGuessBox">
+        <div class="guess"><input id="cGuess" placeholder="Dastur nima chiqaradi?" aria-label="Taxminingiz" autocomplete="off"><button class="btn" type="button" id="cGo">Tekshirish</button></div>
+      </div>
+      <div id="cTrace" hidden>
+        <table class="vars"><thead><tr><th>oʻzgaruvchi</th><th>qiymat</th></tr></thead><tbody id="cVars"></tbody></table>
+        <div class="outp" id="cOut"></div>
+        <div class="steps"><button class="btn2" type="button" id="cPrev">← Orqaga</button><button class="btn" type="button" id="cNext">Qadam →</button><button class="btn2" type="button" id="cEndB">Oxiriga</button></div>
+        <p class="note mono" id="cStep" style="margin-top:8px;font-size:13px"></p>
+        <div id="cVerdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vPlan" hidden>
+  <div class="hero">
+    <div class="hl">diagnostika<i>.natija</i></div>
+    <div class="big"><b id="plScore">—</b><span id="plRange"></span></div>
+    <p id="plLevel" style="margin:10px 0 0;color:var(--head-ink);font-weight:600"></p>
+    <p id="plMeta" class="hl" style="margin-top:6px"></p>
+  </div>
+  <div class="pad">
+    <div class="kicker">qayerda ball yoʻqotilmoqda</div>
+    <h2 class="s">Boʻlimlar boʻyicha</h2>
+    <p class="note" style="margin-bottom:4px">«−X» — shu boʻlimda imtihonda taxminan yoʻqotilayotgan ball. Eng koʻp yoʻqotilayotgan boʻlimlar rejada birinchi turadi.</p>
+    <div id="plSecs"></div>
+    <div class="kicker" style="margin-top:22px">tavsiya</div>
+    <h2 class="s">Kunlik rejim</h2>
+    <div class="card" style="padding:14px" id="plRec"></div>
+    <div class="kicker" style="margin-top:22px">haftalik reja</div>
+    <h2 class="s">Haftalar boʻyicha</h2>
+    <div id="plWeeks"></div>
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button class="btn" type="button" data-go="practice">Bugungi mashqni boshlash</button>
+      <button class="btn2" type="button" id="plEdit">Sana va kunlik maqsadni oʻzgartirish</button>
+      <button class="btn2" type="button" data-go="diag">Qayta diagnostika</button>
+    </div>
+    <p class="note" style="margin-top:12px">Prognoz taxminiy: diagnostikada har boʻlimdan 2–5 ta savol bor, shuning uchun oraliq keng. Mashq qilgan sari aniqlashadi.</p>
+  </div>
+</section>
+
+<section id="vAI" hidden>
+  <div class="pad">
+    <div class="aihead">
+      <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+      <div><div class="kicker">ai-ustoz · darsliklar indeksi</div><h2 style="font-size:22px">AI-ustoz</h2></div>
+    </div>
+    <div class="seg" role="group" aria-label="Rejim"><button type="button" id="mChat" aria-pressed="true">Suhbat</button><button type="button" id="mFind" aria-pressed="false">Darslik qidiruvi</button></div>
+
+    <div id="aiChatBox">
+      <p class="note" id="aiIntro" style="margin-top:12px">Mavzuni tushuntiradi, kodni qadamba-qadam tahlil qiladi va qaysi darslikning qaysi betini oʻqish kerakligini aytadi. Javoblar tekshirilmagan boʻlishi mumkin — muhim faktlarni darslikdan tekshiring.</p>
+      <p class="note" id="aiOff" hidden style="margin-top:12px">AI-ustoz bu koʻrinishda ishlamaydi (ilovani Claude ichida oching yoki ruxsat bering). «Darslik qidiruvi» oflayn ishlaydi.</p>
+      <div class="sugg" id="aiSugg"></div>
+      <div class="chat" id="aiChat" aria-live="polite"></div>
+      <form class="compose" id="aiForm">
+        <textarea id="aiIn" rows="1" placeholder="Savolingizni yozing…" aria-label="Savol"></textarea>
+        <button class="btn" type="submit" id="aiSend" aria-label="Yuborish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+
+    <div id="aiFindBox" hidden>
+      <input class="sinput" id="fIn" type="search" placeholder="Masalan: sikl, IP-manzil, Excel formula, didaktika" aria-label="Darslik qidiruvi" autocomplete="off">
+      <div class="lsearch" id="fOut"></div>
+    </div>
+  </div>
+</section>
+
+<div class="dlg" id="plDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="plDlgT">
+  <div class="kicker">kunlik reja</div>
+  <h3 id="plDlgT" style="font-size:21px">Tayyorgarlik rejasi</h3>
+  <label class="fld">Attestatsiya sanasi<input type="date" id="plDate"></label>
+  <label class="fld">Kunlik maqsad<select id="plGoal"><option value="10">10 savol (~10 daqiqa)</option><option value="20">20 savol (~20 daqiqa)</option><option value="30">30 savol (~30 daqiqa)</option><option value="50">50 savol (~45 daqiqa)</option></select></label>
+  <p class="note" id="plHint"></p>
+  <button class="btn" type="button" id="plSave">Saqlash</button>
+  <button class="btn2" type="button" id="plNo">Bekor qilish</button>
+</div></div>
+
+<div class="dlg" id="pDlg" hidden><div class="wide" role="dialog" aria-modal="true" aria-labelledby="pDlgT">
+  <div class="kicker">pilot · ishtirokchi</div>
+  <h3 id="pDlgT" style="font-size:21px">Pilot sinovida qatnashish</h3>
+  <p>Ilova 2 hafta davomida 5–10 oʻqituvchida sinab koʻriladi. Sizdan: haftasiga kamida 3 marta 15–20 daqiqa mashq, 2 ta toʻliq sinov va oxirida qisqa soʻrovnoma.</p>
+  <label class="fld">Ishtirokchi kodi (masalan, P03)<input id="pCode" maxlength="12" autocomplete="off" placeholder="Tashkilotchi bergan kod"></label>
+  <label class="fld">Toifangiz<select id="pCat"><option value="">Tanlang</option><option>Toifasiz</option><option>Ikkinchi toifa</option><option>Birinchi toifa</option><option>Oliy toifa</option></select></label>
+  <label class="fld">Pedagogik staj<select id="pExp"><option value="">Tanlang</option><option>0–3 yil</option><option>4–10 yil</option><option>11–20 yil</option><option>20 yildan koʻp</option></select></label>
+  <label class="fld">Oxirgi attestatsiya natijasi (ixtiyoriy)<input id="pLast" inputmode="numeric" maxlength="3" placeholder="masalan, 72"></label>
+  <label class="chk"><input type="checkbox" id="pOk"><span>Roziman: mashq va sinov natijalarim, AI-ustozga bergan savollarim va uning javoblari, soʻrovnoma javoblarim ilovani yaxshilash uchun pilot tashkilotchisiga koʻrinadi. Ism-familiya soʻralmaydi. Istalgan vaqtda qatnashishni toʻxtatishim mumkin.</span></label>
+  <p class="note" id="pErr" style="color:var(--bad)"></p>
+  <button class="btn" type="button" id="pSave">Qatnashaman</button>
+  <button class="btn2" type="button" id="pNo">Hozir emas</button>
+</div></div>
+
+<div class="dlg" id="sDlg" hidden><div class="wide" role="dialog" aria-modal="true" aria-labelledby="sDlgT">
+  <div class="kicker">pilot · soʻrovnoma</div>
+  <h3 id="sDlgT" style="font-size:21px">Ilova haqida fikringiz</h3>
+  <p class="note">1 — umuman qoʻshilmayman, 5 — toʻliq qoʻshilaman.</p>
+  <div id="sItems"></div>
+  <label class="fld" style="margin-top:6px">Eng foydali qism qaysi?<textarea id="sBest" rows="2" maxlength="600"></textarea></label>
+  <label class="fld">Nima xalaqit berdi yoki tushunarsiz boʻldi?<textarea id="sBad" rows="2" maxlength="600"></textarea></label>
+  <label class="fld">Ilovaga yana nima qoʻshish kerak?<textarea id="sAdd" rows="2" maxlength="600"></textarea></label>
+  <p class="note" id="sErr" style="color:var(--bad)"></p>
+  <button class="btn" type="button" id="sSave">Yuborish</button>
+  <button class="btn2" type="button" id="sNo">Bekor qilish</button>
+</div></div>
+
+<nav class="tabs" aria-label="Boʻlimlar"><div>
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Asosiy</button>
+  <button type="button" data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Mashq</button>
+  <button type="button" data-go="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Sinov</button>
+  <button type="button" data-go="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Kod</button>
+  <button type="button" data-go="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>AI-ustoz</button>
+</div></nav>
+</div>
+
+<script src="gen.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'inf86-v2';
+const SECS = [
+  ['1. Axborot va raqamli savodxonlik', 3], ['2. Kompyuter tizimlari va ofis', 7], ['3. Mantiq va algoritmlar', 8],
+  ["4. Dasturlash va ma'lumotlar", 8], ['5. Grafika va veb', 5], ['6. Tarmoqlar', 2], ['7. Xavfsizlik va raqamli xizmatlar', 2],
+  ['9. Kasb standarti', 5], ['10. Pedagogik mahorat', 10]];
+const CODE = { '9. Kasb standarti': 'KS', '10. Pedagogik mahorat': 'PM' };
+const secCode = s => CODE[s] || '0' + s[0];
+const short = s => s.replace(/^\d+\.\s*/, '');
+const DAY = 864e5, MIN = 6e4;
+let BANK = [], TRACES = [], LESSONS = [], st, quiz = null, tick = null;
+
+// --- Mavzu (yorug'/qorong'i)
+$('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('inf86-theme', root.dataset.theme); } catch (e) {}
+});
+
+const blank = () => ({ th: {}, nth: {}, it: {}, hist: [], exams: [], plan: null, diag: null, saved: 0 });
+const load = () => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return blank(); } };
+const save = () => { st.saved = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} schedulePush(); };
+
+// --- Qurilmalararo sinxronlash (Claude maʼlumotlar bazasi, faqat foydalanuvchining oʻzi koʻradi)
+let sRef = null, pushT = null, pushing = false, dirty = false;
+const hhmm = t => new Date(t).toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit' });
+function syncMsg(t) { const el = document.getElementById('syncTxt'); if (el) { el.hidden = false; el.textContent = t; } }
+function schedulePush() { if (!sRef) return; dirty = true; clearTimeout(pushT); pushT = setTimeout(pushNow, 4000); }
+async function pushNow() {
+  if (!sRef || pushing || !dirty) return;
+  pushing = true; dirty = false;
+  const c = Object.assign({}, st, { hist: st.hist.slice(-1500) });
+  try { await sRef.set({ v: 1, saved: st.saved || Date.now(), s: JSON.stringify(c) }); syncMsg('☁ natijalar sinxronlandi · ' + hhmm(Date.now())); }
+  catch (e) { syncMsg('☁ sinxronlab boʻlmadi — natijalar shu qurilmada saqlanmoqda'); }
+  pushing = false;
+  if (dirty) pushT = setTimeout(pushNow, 4000);
+}
+function merge(a, b) {
+  const out = blank(), newer = (a.saved || 0) >= (b.saved || 0) ? a : b, older = newer === a ? b : a;
+  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag;
+  for (const id of new Set([...Object.keys(a.it), ...Object.keys(b.it)])) { const x = a.it[id], y = b.it[id]; out.it[id] = !x ? y : !y ? x : (x.last >= y.last ? x : y); }
+  const hm = new Map(); [...a.hist, ...b.hist].forEach(h => hm.set(h.t + ':' + h.id, h)); out.hist = [...hm.values()].sort((p, q) => p.t - q.t).slice(-3000);
+  const em = new Map(); [...a.exams, ...b.exams].forEach(e => em.set(e.t, e)); out.exams = [...em.values()].sort((p, q) => p.t - q.t);
+  out.saved = Math.max(a.saved || 0, b.saved || 0); return out;
+}
+async function initSync(db, uid) {
+  sRef = db.doc('data/users/' + uid + '/state');
+  try {
+    const snap = await sRef.get();
+    let remoteSaved = 0;
+    if (snap.exists) {
+      const d = snap.data() || {}; remoteSaved = d.saved || 0;
+      const r = Object.assign(blank(), JSON.parse(d.s || '{}'));
+      st = merge(st, r);
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+      if (!quiz) renderHome();
+    }
+    syncMsg('☁ natijalar sinxronlangan · ' + hhmm(Date.now()));
+    if ((st.saved || 0) > remoteSaved || !snap.exists && st.hist.length) { dirty = true; pushNow(); }
+  } catch (e) { sRef = null; }
+}
+st = load();
+
+// --- Model: Elo (Rasch) mahorat va savol qiyinligi
+const P = (th, b) => 1 / (1 + Math.exp(-(th - b)));
+const isTpl = id => typeof id === 'string' && id.startsWith('g-');
+const itm = id => st.it[id] || (st.it[id] = { b: (BANK[id] || {}).real ? 0.3 : 0, n: 0, c: 0, S: 0, last: 0 });
+const STUBS = window.GEN ? GEN.names.map(n => ({ id: 'g-' + n, sec: GEN.meta[n][0], real: false, tpl: n })) : [];
+const pool = sec => BANK.filter(q => q.sec === sec).concat(STUBS.filter(q => q.sec === sec));
+const mat = x => x && x.tpl && !x.q ? GEN.make(x.tpl) : x;
+const byId = id => isTpl(id) ? mat(STUBS.find(s => s.id === id)) : BANK[id];
+function update(q, ok) {
+  const it = itm(q.id), th = st.th[q.sec] || 0, n = st.nth[q.sec] || 0;
+  const p = P(th, it.b), K = Math.max(0.15, 0.6 / Math.sqrt(1 + n / 4));
+  st.th[q.sec] = th + K * ((ok ? 1 : 0) - p);
+  st.nth[q.sec] = n + 1;
+  it.b -= 0.2 * ((ok ? 1 : 0) - p);
+  it.n++; if (ok) it.c++;
+  // FSRS uslubidagi takrorlash: R(t) = (1 + 19/81 * t/S)^-0.5, R(S) = 0.9
+  const now = Date.now();
+  if (!it.S) it.S = ok ? 2 : 10 * MIN / DAY;
+  else {
+    const t = (now - it.last) / DAY, R = Math.pow(1 + 19 / 81 * t / it.S, -0.5);
+    it.S = ok ? it.S * (1.5 + 3 * (1 - R)) : Math.max(10 * MIN / DAY, it.S * 0.25);
+  }
+  it.last = now;
+  st.hist.push({ t: now, id: q.id, ok });
+  if (st.hist.length > 3000) st.hist.splice(0, st.hist.length - 3000);
+}
+const dueList = () => Object.entries(st.it).filter(([id, it]) => it.S && Date.now() >= it.last + it.S * DAY && (BANK[id] || (isTpl(id) && STUBS.some(s => s.id === id)))).map(([id]) => isTpl(id) ? id : +id);
+function secP(sec, th) {
+  const items = pool(sec);
+  return items.reduce((s, q) => s + P(th, st.it[q.id] ? st.it[q.id].b : (q.real ? 0.3 : 0)), 0) / items.length;
+}
+function forecast() {
+  let mid = 0, lo = 0, hi = 0;
+  for (const [sec, q] of SECS) {
+    const th = st.th[sec] || 0, se = 1.6 / Math.sqrt(1 + (st.nth[sec] || 0) / 3);
+    mid += 2 * q * secP(sec, th); lo += 2 * q * secP(sec, th - se); hi += 2 * q * secP(sec, th + se);
+  }
+  return { mid: Math.round(mid), lo: Math.round(lo), hi: Math.round(hi) };
+}
+
+// --- Ko'rinishlar
+const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan'];
+function show(v) {
+  for (const s of VIEWS) $(s).hidden = s !== v;
+  const tab = { vHome: 'home', vCode: 'code', vAI: 'ai' }[v] || (quiz ? quiz.mode : '');
+  for (const b of document.querySelectorAll('.tabs button')) { if (b.dataset.go === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  window.scrollTo(0, 0);
+}
+const col = p => p >= .8 ? 'var(--ok)' : p >= .55 ? 'var(--mid)' : 'var(--bad)';
+function renderHome() {
+  if (!BANK.length) return;
+  const f = forecast(), any = st.hist.length > 0;
+  $('hScore').textContent = any ? f.mid : '—';
+  $('hRange').textContent = any ? `/ 100 · ${f.lo}–${f.hi}` : '/ 100 · mashqdan keyin';
+  const w = any ? f.mid : 0;
+  $('hBar').style.width = w + '%';
+  $('hBand').style.left = (any ? f.lo : 0) + '%'; $('hBand').style.width = (any ? f.hi - f.lo : 0) + '%';
+  const ok = st.hist.filter(h => h.ok).length, due = dueList().length;
+  $('sAns').textContent = st.hist.length; $('sAcc').textContent = st.hist.length ? Math.round(ok / st.hist.length * 100) + '%' : '—';
+  $('sDue').textContent = due; $('tdRevN').textContent = due;
+  const sched = Object.values(st.it).filter(it => it.S).map(it => it.last + it.S * DAY).filter(t => t > Date.now()).sort((a, b) => a - b);
+  const inT = ms => ms < 36e5 ? Math.ceil(ms / MIN) + ' daqiqadan' : ms < DAY ? Math.ceil(ms / 36e5) + ' soatdan' : Math.ceil(ms / DAY) + ' kundan';
+  $('tdRev').textContent = due ? 'Unutish arafasidagi savollar' : sched.length ? `${sched.length} ta savol rejada · eng yaqini ${inT(sched[0] - Date.now())} keyin` : 'Navbat boʻsh — xato javoblar shu yerga tushadi';
+  const foc = weekFocus();
+  $('tdPr').textContent = foc.length ? `Bu hafta fokus: ${foc.map(short).join(', ')}` : `Eng zaif: ${short(weakest())} — 10 ta savol`;
+  $('tdDiag').hidden = !!st.diag; $('tdPlan').hidden = !st.diag;
+  if (st.diag) { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; $('tdPlanS').textContent = w ? (w.last ? 'Imtihon haftasi: toʻliq sinovlar' : `${weekIdx() + 1}-hafta · ${w.focus.map(short).join(' + ')}`) : 'Reja muddati tugadi — qayta diagnostika qiling'; }
+  renderDay();
+  $('mastery').innerHTML = SECS.map(([sec, q]) => {
+    const p = secP(sec, st.th[sec] || 0), n = st.nth[sec] || 0;
+    return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))} <small>· ${q} savol · ${n} javob</small></span><span class="p" style="color:${n ? col(p) : 'var(--ink2)'}">${n ? Math.round(p * 100) + '%' : '—'}</span><div class="tr"><i style="width:${n ? Math.max(3, p * 100) : 0}%;background:${col(p)}"></i></div></div>`;
+  }).join('');
+}
+// --- Kunlik reja
+const dayStart = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const cntDay = d => st.hist.filter(h => h.t >= d && h.t < d + DAY).length;
+const daysLeft = () => st.plan && st.plan.date ? Math.round((new Date(st.plan.date + 'T00:00').getTime() - dayStart()) / DAY) : null;
+function streak() {
+  const thr = Math.max(5, Math.round(((st.plan && st.plan.goal) || 20) / 2));
+  let d = dayStart(), k = 0;
+  if (cntDay(d) < thr) d -= DAY;
+  while (cntDay(d) >= thr && k < 400) { k++; d -= DAY; }
+  return k;
+}
+function renderDay() {
+  const goal = (st.plan && st.plan.goal) || 20, today = cntDay(dayStart()), pct = Math.min(100, Math.round(today / goal * 100));
+  $('dayRing').setAttribute('stroke-dasharray', `${pct} 100`); $('dayRing').setAttribute('stroke', pct >= 100 ? 'var(--ok)' : 'var(--acc)');
+  $('dayPct').textContent = pct + '%';
+  $('dayTxt').textContent = pct >= 100 ? `Bugungi maqsad bajarildi ✓ (${today})` : `Bugun ${today} / ${goal} savol`;
+  const k = streak(), dl = daysLeft(), parts = [];
+  if (k) parts.push(`🔥 ${k} kun ketma-ket`);
+  if (dl === null) parts.push('«Reja» orqali imtihon sanasini kiriting');
+  else if (dl > 0) parts.push(`imtihongacha ${dl} kun` + (dl <= 14 ? ' · har 2 kunda 1 ta toʻliq sinov' : ''));
+  else if (dl === 0) parts.push('imtihon bugun — omad!');
+  else parts.push('imtihon sanasi oʻtgan — yangilang');
+  $('daySub').textContent = parts.join(' · ');
+}
+function planHint() {
+  const v = $('plDate').value, g = +$('plGoal').value;
+  if (!v) { $('plHint').textContent = ''; return; }
+  const n = Math.round((new Date(v + 'T00:00').getTime() - dayStart()) / DAY);
+  $('plHint').textContent = n > 0 ? `${n} kun × ${g} savol ≈ ${n * g} ta mashq savoli. Oxirgi 2 haftada har 2 kunda bitta toʻliq sinov tavsiya etiladi.` : 'Kelajakdagi sanani tanlang.';
+}
+$('planBtn').addEventListener('click', () => {
+  $('plDate').min = new Date(Date.now() + DAY).toISOString().slice(0, 10);
+  $('plDate').value = (st.plan && st.plan.date) || ''; $('plGoal').value = String((st.plan && st.plan.goal) || 20);
+  planHint(); $('plDlg').hidden = false; $('plDate').focus();
+});
+$('plDate').addEventListener('input', planHint); $('plGoal').addEventListener('change', planHint);
+$('plNo').addEventListener('click', () => $('plDlg').hidden = true);
+$('plSave').addEventListener('click', () => {
+  const g = +$('plGoal').value, d = $('plDate').value || null, changedDate = !st.plan || st.plan.date !== d;
+  st.plan = Object.assign({}, st.plan, { date: d });
+  if (st.diag && changedDate) makePlan();
+  st.plan.goal = g; save(); $('plDlg').hidden = true; renderHome(); if (!$('vPlan').hidden) renderPlan();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('plDlg').hidden = true; });
+
+// --- Diagnostika va shaxsiy reja
+const MON = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const LEVELS = [[86, 'Maqsad darajasi (86+)'], [80, 'Oliy toifa chegarasida (80–85)'], [70, 'Birinchi toifa darajasi (70–79)'], [56, 'Oʻrta daraja (56–69)'], [0, 'Boshlangʻich daraja (55 dan past)']];
+const levelOf = f => LEVELS.find(l => f >= l[0])[1];
+const logit = p => Math.log(p / (1 - p));
+function finishDiag(res) {
+  const secs = {};
+  for (const [sec] of SECS) {
+    const rs = res.filter(r => r.q.sec === sec), ok = rs.filter(r => r.ok).length, n = rs.length;
+    const pool_ = pool(sec), avgb = pool_.reduce((a, q) => a + (st.it[q.id] ? st.it[q.id].b : (q.real ? .3 : 0)), 0) / pool_.length;
+    st.th[sec] = logit((ok + 1) / (n + 2)) + avgb; st.nth[sec] = n;
+    secs[secCode(sec)] = [n, ok, [...new Set(rs.filter(r => !r.ok).map(r => r.q.top))].slice(0, 3)];
+  }
+  const f = forecast();
+  st.diag = { t: Date.now(), raw: res.filter(r => r.ok).length, n: res.length, f: f.mid, lo: f.lo, hi: f.hi, secs, min: Math.round((Date.now() - quiz.t0) / MIN) };
+  makePlan();
+  save();
+  pilotLog('diag', { raw: st.diag.raw, n: st.diag.n, f: f.mid, secs: secStats(res) });
+  quiz = null; renderPlan(); show('vPlan');
+}
+function recGoal(f, dl) {
+  const gap = Math.max(0, 86 - f);
+  let g = gap >= 30 ? 40 : gap >= 18 ? 30 : gap >= 8 ? 20 : 15;
+  if (dl !== null && dl < 21) g += 10;
+  return Math.min(50, g);
+}
+function lossBy() { return SECS.map(([sec, q]) => [sec, 2 * q * (1 - secP(sec, st.th[sec] || 0))]).sort((a, b) => b[1] - a[1]); }
+function makePlan() {
+  const dl = daysLeft(), f = forecast().mid;
+  const W = dl !== null && dl > 0 ? Math.max(1, Math.min(16, Math.ceil(dl / 7))) : 8;
+  const order = lossBy().filter(x => x[1] >= 1).map(x => x[0]); if (!order.length) order.push(...lossBy().slice(0, 2).map(x => x[0]));
+  const weeks = [];
+  for (let w = 0; w < W; w++) {
+    const last = w === W - 1 && W > 1;
+    const focus = last ? [] : [order[(2 * w) % order.length], order[(2 * w + 1) % order.length]].filter((x, i, a) => x && a.indexOf(x) === i);
+    weeks.push({ focus, exam: last ? 3 : (w % 2 === 1 ? 1 : 0), last });
+  }
+  st.plan = Object.assign({}, st.plan, { goal: recGoal(f, dl), weeks, start: dayStart(), auto: true });
+}
+function weekIdx() { return st.plan && st.plan.start ? Math.floor((dayStart() - st.plan.start) / (7 * DAY)) : -1; }
+function weekFocus() { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; return w ? w.focus : []; }
+function lessonsFor(sec) {
+  if (!LESSONS.length) return [];
+  const code = secCode(sec), tops = st.diag && st.diag.secs[code] ? st.diag.secs[code][2] : [];
+  const ids = []; for (const t of (tops.length ? tops : [short(sec)])) for (const id of searchLessons(t, 2)) if (!ids.includes(id)) ids.push(id);
+  return ids.slice(0, 2).map(id => LESSONS[id]);
+}
+function renderPlan() {
+  const d = st.diag; if (!d) return;
+  const f = forecast(), dl = daysLeft();
+  $('plScore').textContent = f.mid; $('plRange').textContent = `/ 100 · ${f.lo}–${f.hi}`;
+  $('plLevel').textContent = levelOf(f.mid);
+  $('plMeta').textContent = `diagnostika: ${d.raw}/${d.n} toʻgʻri · ${new Date(d.t).getDate()}-${MON[new Date(d.t).getMonth()]} · ${d.f !== f.mid ? `oʻshanda ${d.f} → hozir ${f.mid}` : `${d.min} daqiqa`}`;
+  $('plSecs').innerHTML = lossBy().map(([sec, l]) => {
+    const p = secP(sec, st.th[sec] || 0), x = d.secs[secCode(sec)] || [0, 0, []];
+    return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))} <small>· diagnostika ${x[1]}/${x[0]}${x[2].length ? ' · xato: ' + esc(x[2].join(', ')) : ''}</small></span><span class="loss">−${l.toFixed(1)}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
+  }).join('');
+  const goal = (st.plan && st.plan.goal) || 20, gap = Math.max(0, 86 - f.mid), top3 = lossBy().slice(0, 3);
+  $('plRec').innerHTML = `<p style="margin:0"><b>Kuniga ${goal} ta savol</b> (taxminan ${Math.round(goal * 1.1)} daqiqa)${dl !== null && dl > 0 ? `, imtihongacha ${dl} kun` : ''}.</p>
+    <p class="note" style="margin-top:6px">${gap ? `Maqsadgacha ~${gap} ball. Eng koʻp ball yoʻqotilayotgan 3 boʻlim: ${top3.map(x => `${esc(short(x[0]))} (−${x[1].toFixed(0)})`).join(', ')} — ular birgalikda ~${top3.reduce((a, x) => a + x[1], 0).toFixed(0)} ball beradi.` : 'Prognoz maqsad darajasida. Asosiy vazifa — barqarorlik: haftada 2 ta toʻliq sinov va takrorlash.'}</p>
+    <p class="note" style="margin-top:6px">Har kuni: avval «Takrorlash» (navbatdagi savollar), keyin adaptiv mashq — u bu haftaning fokus boʻlimlariga 2 barobar koʻp savol beradi.${dl === null ? ' <b>Imtihon sanasini kiriting</b> — haftalar soni shunga moslashadi.' : ''}</p>`;
+  const wi = weekIdx(), start = st.plan.start;
+  $('plWeeks').innerHTML = (st.plan.weeks || []).map((w, k) => {
+    const from = new Date(start + k * 7 * DAY), to = new Date(start + (k * 7 + 6) * DAY);
+    const fmt = x => x.getDate() + '-' + MON[x.getMonth()];
+    const ls = w.focus.flatMap(lessonsFor).slice(0, 3);
+    const title = w.last ? 'Imtihon rejimi: 3 ta toʻliq sinov, xatolarni takrorlash' : `Fokus: ${w.focus.map(s => esc(short(s))).join(' + ')}`;
+    const sub = w.last ? 'Yangi mavzu emas — faqat sinov, tahlil va takrorlash.' : `Mashqning ~60% shu boʻlimlardan${w.exam ? ' · hafta oxirida 1 ta nazorat sinovi' : ''}${w.focus.some(s => /^[1-6]\./.test(s)) ? ' · hisob-kitob trenajyori' : ''}`;
+    return `<div class="wk${k === wi ? ' now' : ''}"><span class="n">${k === wi ? 'BU<br>HAFTA' : (k + 1) + '-h'}</span><div><b>${title}</b><small>${fmt(from)} – ${fmt(to)} · ${sub}</small>${ls.length ? '<ul>' + ls.map(l => `<li>${esc(l.b.replace(/ \(\d{4}\)$/, ''))}: ${esc(l.t)}${l.p ? ', ' + l.p + '-bet' : ''}</li>`).join('') + '</ul>' : ''}</div></div>`;
+  }).join('');
+}
+$('plEdit').addEventListener('click', () => $('planBtn').click());
+
+function weakest() {
+  return SECS.map(([sec, q]) => [sec, q * (1 - secP(sec, st.th[sec] || 0)) + (st.nth[sec] ? 0 : 1.5)]).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+// --- Savollar to'plamini tuzish
+const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+function pick(sec, n, avoid) {
+  const th = st.th[sec] || 0, recent = new Set(st.hist.slice(-60).map(h => h.id));
+  return shuffle(pool(sec).filter(q => !avoid.has(q.id)))
+    .sort((a, b) => (recent.has(a.id) - recent.has(b.id)) || (Math.abs(itm(a.id).b - th) - Math.abs(itm(b.id).b - th)) + (Math.random() - .5) * .8)
+    .slice(0, n).map(mat).filter(Boolean);
+}
+function buildExam() {
+  const avoid = new Set(), out = [];
+  for (const [sec, q] of SECS) {
+    const real = shuffle(BANK.filter(x => x.sec === sec && x.real)).slice(0, Math.ceil(q / 2));
+    real.forEach(x => avoid.add(x.id));
+    const rest = pick(sec, q - real.length, avoid); rest.forEach(x => avoid.add(x.id));
+    out.push(...shuffle([...real, ...rest]));
+  }
+  return out;
+}
+const DQ = { '1': 2, '2': 4, '3': 5, '4': 5, '5': 3, '6': 2, '7': 2, '9': 2, '10': 4 };
+function buildDiag() {
+  const out = [];
+  for (const [sec] of SECS) {
+    const n = DQ[sec.split('.')[0]], used = new Set(), list = [];
+    const real = shuffle(BANK.filter(q => q.sec === sec && q.real && q.t === 'Y1')).slice(0, Math.ceil(n / 2));
+    real.forEach(q => { list.push(q); used.add(q.id); });
+    const stubs = shuffle(STUBS.filter(x => x.sec === sec)).slice(0, Math.min(2, n - list.length - 1 >= 0 ? Math.max(1, Math.floor(n / 3)) : 0));
+    stubs.forEach(x => { const q = mat(x); if (q && list.length < n) { list.push(q); used.add(x.id); } });
+    list.push(...shuffle(BANK.filter(q => q.sec === sec && !used.has(q.id) && q.t === 'Y1')).slice(0, n - list.length));
+    out.push(...list);
+  }
+  return shuffle(out);
+}
+function buildCalc() {
+  const w = STUBS.map(s => [s, 1.25 - P(st.th[s.sec] || 0, itm(s.id).b)]);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const tot = w.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot, s = w[0][0];
+    for (const [x, v] of w) { if ((r -= v) <= 0) { s = x; break; } }
+    const q = mat(s); if (q) out.push(q);
+    const k = w.findIndex(x => x[0] === s); w[k] = [s, w[k][1] * .35];
+  }
+  return out;
+}
+function buildPractice() {
+  const foc = new Set(weekFocus()), weights = SECS.map(([sec, q]) => [sec, (q * (1.1 - secP(sec, st.th[sec] || 0)) + (st.nth[sec] ? 0 : 1)) * (foc.has(sec) ? 2 : 1)]);
+  const total = weights.reduce((s, w) => s + w[1], 0), avoid = new Set(), out = [];
+  for (let i = 0; i < 10; i++) {
+    let r = Math.random() * total, sec = weights[0][0];
+    for (const [s, w] of weights) { if ((r -= w) <= 0) { sec = s; break; } }
+    const q = pick(sec, 1, avoid)[0]; if (q) { avoid.add(q.id); out.push(q); }
+  }
+  return out;
+}
+
+// --- Savol ko'rinishi
+function qHtml(t) {
+  const lines = t.split('\n');
+  const codey = l => /[;{}=]|print\(|console\.|for |while |if |def |let |const /.test(l);
+  if (lines.length >= 2 && lines.slice(1).some(codey)) {
+    return esc(lines[0]) + '<pre>' + esc(lines.slice(1).join('\n').replace(/^\n+|\s+$/g, '')) + '</pre>';
+  }
+  return esc(t);
+}
+function startQuiz(mode) {
+  let items = mode === 'diag' ? buildDiag() : mode === 'exam' ? buildExam() : mode === 'review' ? shuffle(dueList()).slice(0, 20).map(byId).filter(Boolean) : mode === 'calc' ? buildCalc() : buildPractice();
+  quiz = { mode, items, cur: 0, ans: items.map(() => null), perm: items.map(q => q.t === 'Y1' ? shuffle([0, 1, 2, 3].slice(0, q.o.length)) : q.t === 'Y2' ? shuffle(q.R.map((_, i) => i)) : shuffle(q.L.map((_, i) => i))),
+           checked: items.map(() => false), t0: Date.now(), started: !EX(mode) };
+  show('vQuiz');
+  $('qTimer').textContent = ''; $('qGridBtn').hidden = !EX(mode); $('qEnd').textContent = EX(mode) ? 'Yakunlash' : 'Chiqish';
+  $('qGrid').hidden = true;
+  if (mode === 'review' && !items.length) {
+    $('qIntro').hidden = false; $('qBody').hidden = true;
+    $('qIntro').innerHTML = '<div class="card"><h2>Takrorlash navbati boʻsh</h2><p class="note" style="margin-top:6px">Xato javoblar 10 daqiqadan keyin, toʻgʻri javoblar 2 kundan keyin shu yerga qaytadi. Har safar toʻgʻri javob bersangiz, keyingi takrorlash oraligʻi uzayadi.</p></div><button class="btn" type="button" data-go="practice">Mashqni boshlash</button>';
+    $('qCount').textContent = 'takrorlash'; return;
+  }
+  if (mode === 'diag') {
+    $('qIntro').hidden = false; $('qBody').hidden = true;
+    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: diagnostika</div><h2 style="margin-top:4px">Darajani aniqlash</h2><p class="note" style="margin-top:6px">${items.length} ta savol, barcha 9 boʻlimdan (imtihon ulushiga mos). Vaqt cheklanmagan, odatda 30–40 daqiqa. Javoblar oxirida koʻrsatiladi. Bilmagan savolni oʻtkazib yuboring — taxmin qilmang, shunda reja aniqroq chiqadi.</p><div class="secs">${SECS.map(([s]) => `<span>${esc(short(s))}</span><span>${items.filter(q => q.sec === s).length}</span>`).join('')}</div></div>
+      <label class="fld">Attestatsiya sanasi (reja shunga qarab tuziladi)<input type="date" id="dgDate" min="${new Date(Date.now() + DAY).toISOString().slice(0, 10)}" value="${(st.plan && st.plan.date) || ''}"></label>
+      <button class="btn" type="button" id="qStart">Boshlash</button>`;
+    $('qCount').textContent = items.length + ' savol';
+    $('qStart').addEventListener('click', () => { const d = $('dgDate').value; if (d) st.plan = Object.assign({}, st.plan, { date: d }); quiz.started = true; quiz.t0 = Date.now(); $('qIntro').hidden = true; $('qBody').hidden = false; renderGrid(); renderQ(); });
+    return;
+  }
+  if (mode === 'exam') {
+    $('qIntro').hidden = false; $('qBody').hidden = true;
+    const real = items.filter(q => q.real).length;
+    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: imtihon</div><h2 style="margin-top:4px">Real formatdagi sinov</h2><p class="note" style="margin-top:6px">50 savol, 120 daqiqa, har toʻgʻri javob 2 ball. Test turlari: yagona javob, moslashtirish, ketma-ketlik. Oldingi savollarga qaytish mumkin. ${real} ta savol real imtihondan.</p><div class="secs">${SECS.map(([s, q]) => `<span>${esc(short(s))}</span><span>${q}</span>`).join('')}</div></div><button class="btn" type="button" id="qStart">Boshlash</button>`;
+    $('qCount').textContent = '50 savol'; $('qStart').addEventListener('click', () => { quiz.started = true; quiz.t0 = Date.now(); $('qIntro').hidden = true; $('qBody').hidden = false; startTimer(); renderGrid(); renderQ(); });
+    return;
+  }
+  $('qIntro').hidden = true; $('qBody').hidden = false; renderQ();
+}
+function startTimer() {
+  clearInterval(tick);
+  const upd = () => {
+    const left = Math.max(0, 120 * MIN - (Date.now() - quiz.t0));
+    $('qTimer').textContent = `${Math.floor(left / MIN)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+    $('qTimer').classList.toggle('low', left < 10 * MIN);
+    if (left <= 0) finishExam();
+  };
+  upd(); tick = setInterval(upd, 1000);
+}
+const EX = m => m === 'exam' || m === 'diag';
+const TYPE = { Y1: 'yagona javob', Y2: 'moslashtirish', Y3: 'ketma-ketlik' };
+const AI_ON = !!(window.claude && window.claude.use);
+const AI_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>';
+function renderQ() {
+  const i = quiz.cur, q = quiz.items[i], a = quiz.ans[i], exam = EX(quiz.mode), done = quiz.checked[i];
+  $('qCount').textContent = `${String(i + 1).padStart(2, '0')} / ${quiz.items.length}`;
+  $('qProg').style.width = (quiz.ans.filter(x => x !== null).length / quiz.items.length * 100) + '%';
+  $('qTag').innerHTML = `<span>${secCode(q.sec)} · ${esc(short(q.sec))}</span><span>${TYPE[q.t]}</span>` + (q.real ? `<span class="real">${esc(q.src)}</span>` : '') + (q.gen ? '<span class="gen">∞ generator</span>' : '');
+  $('qText').innerHTML = qHtml(q.q);
+  const perm = quiz.perm[i];
+  if (exam && q.t === 'Y3' && a === null) quiz.ans[i] = perm.slice();
+  if (q.t === 'Y1') {
+    $('qAns').innerHTML = '<div class="opts" role="radiogroup" aria-labelledby="qText">' + perm.map((oi, k) => {
+      let cls = ''; if (done) cls = oi === q.a ? ' right' : (a === oi ? ' wrong' : '');
+      return `<button type="button" class="opt${cls}" role="radio" aria-checked="${a === oi}" data-o="${oi}" ${done ? 'disabled' : ''}><span>${'ABCD'[k]}</span>${esc(q.o[oi])}</button>`;
+    }).join('') + '</div>';
+  } else if (q.t === 'Y2') {
+    const cur = a || q.L.map(() => '');
+    $('qAns').innerHTML = '<div class="match">' + q.L.map((l, li) => `<label>${li + 1}) ${esc(l)}<select data-li="${li}" ${done ? 'disabled' : ''}><option value="">Tanlang</option>${perm.map((ri, k) => `<option value="${ri}" ${String(cur[li]) === String(ri) ? 'selected' : ''}>${'abcdef'[k]}) ${esc(q.R[ri].slice(0, 60))}</option>`).join('')}</select></label>`).join('') +
+      '</div><div class="rlist">' + perm.map((ri, k) => `<div><b>${'abcdef'[k]})</b> ${esc(q.R[ri])}</div>`).join('') + '</div>';
+  } else {
+    const order = a || perm;
+    $('qAns').innerHTML = '<p class="note">Elementlarni ↑ ↓ tugmalari bilan toʻgʻri tartibga keltiring.</p><div class="seq" style="margin-top:8px">' + order.map((li, k) =>
+      `<div><b>${k + 1}</b><span>${esc(q.L[li])}</span><button type="button" data-mv="${k}" data-d="-1" aria-label="Yuqoriga" ${done || k === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mv="${k}" data-d="1" aria-label="Pastga" ${done || k === order.length - 1 ? 'disabled' : ''}>↓</button></div>`).join('') + '</div>';
+  }
+  $('qFb').innerHTML = done ? fbHtml(q, isRight(q, a), i) : '';
+  $('qPrev').hidden = !exam; $('qPrev').disabled = i === 0;
+  $('qNext').textContent = exam ? (i === quiz.items.length - 1 ? 'Yakunlash' : 'Keyingi') : (done ? (i === quiz.items.length - 1 ? 'Natija' : 'Keyingisi') : 'Tekshirish');
+  for (const b of $('qGrid').children) { const k = +b.dataset.i; b.classList.toggle('done', quiz.ans[k] !== null); b.classList.toggle('cur', k === i); }
+}
+function isRight(q, a) {
+  if (a === null || a === undefined) return false;
+  if (q.t === 'Y1') return a === q.a;
+  return a.length === q.a.length && a.every((x, k) => String(x) === String(q.a[k]));
+}
+function rightText(q) {
+  if (q.t === 'Y1') return q.o[q.a];
+  if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${q.R[q.a[i]]}`).join('; ');
+  return q.a.map(i => q.L[i]).join(' → ');
+}
+function ansText(q, a) {
+  if (a === null || a === undefined) return 'javob berilmagan';
+  if (q.t === 'Y1') return q.o[a];
+  if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${a[i] === '' ? '?' : q.R[a[i]]}`).join('; ');
+  return a.map(i => q.L[i]).join(' → ');
+}
+const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
+  (AI_ON ? `<button type="button" class="askai" data-ask="q" data-qi="${i}">${AI_IC}${ok ? 'AI-ustoz: chuqurroq tushuntir' : 'AI-ustoz: nega xato?'}</button>` : '');
+$('qAns').addEventListener('click', e => {
+  const i = quiz.cur;
+  const o = e.target.closest('.opt'); if (o) { quiz.ans[i] = +o.dataset.o; renderQ(); return; }
+  const mv = e.target.closest('[data-mv]');
+  if (mv) {
+    const order = (quiz.ans[i] || quiz.perm[i]).slice(), k = +mv.dataset.mv, d = +mv.dataset.d;
+    [order[k], order[k + d]] = [order[k + d], order[k]]; quiz.ans[i] = order; renderQ();
+    const btn = document.querySelector(`[data-mv="${k + d}"][data-d="${d}"]`) || document.querySelector(`[data-mv="${k + d}"]`); if (btn) btn.focus();
+  }
+});
+$('qAns').addEventListener('change', e => {
+  const s = e.target.closest('select'); if (!s) return;
+  const i = quiz.cur, q = quiz.items[i], cur = (quiz.ans[i] || q.L.map(() => '')).slice();
+  cur[+s.dataset.li] = s.value === '' ? '' : +s.value;
+  quiz.ans[i] = cur.every(x => x === '') ? null : cur; renderQ();
+});
+$('qNext').addEventListener('click', () => {
+  const i = quiz.cur, q = quiz.items[i];
+  if (EX(quiz.mode)) { if (i < quiz.items.length - 1) { quiz.cur++; renderQ(); window.scrollTo(0, 0); } else askEnd(); return; }
+  if (!quiz.checked[i]) {
+    if (quiz.ans[i] === null && q.t !== 'Y3') { $('qFb').innerHTML = '<p class="note" style="margin-top:10px">Avval javobni tanlang.</p>'; return; }
+    if (q.t === 'Y3' && quiz.ans[i] === null) quiz.ans[i] = quiz.perm[i];
+    quiz.checked[i] = true; update(q, isRight(q, quiz.ans[i])); save(); renderQ(); return;
+  }
+  if (i < quiz.items.length - 1) { quiz.cur++; renderQ(); window.scrollTo(0, 0); }
+  else { const ok = quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, n = quiz.items.length, wasRev = quiz.mode === 'review';
+    const md_ = quiz.mode;
+    pilotLog(wasRev ? 'review' : md_ === 'calc' ? 'calc' : 'practice', { n, ok, secs: secStats(quiz.items.map((q, k) => ({ q, ok: isRight(q, quiz.ans[k]) }))), min: Math.round((Date.now() - quiz.t0) / MIN) }); quiz = null; renderHome(); show('vHome'); $(wasRev ? 'tdRev' : md_ === 'calc' ? 'tdCalc' : 'tdPr').textContent = `Oxirgi ${wasRev ? 'takrorlash' : 'mashq'}: ${n} tadan ${ok} ta toʻgʻri`; }
+});
+$('qPrev').addEventListener('click', () => { if (quiz.cur > 0) { quiz.cur--; renderQ(); } });
+function renderGrid() { $('qGrid').innerHTML = quiz.items.map((_, k) => `<button type="button" data-i="${k}" aria-label="${k + 1}-savol">${k + 1}</button>`).join(''); }
+$('qGridBtn').addEventListener('click', () => { const g = $('qGrid'); g.hidden = !g.hidden; $('qGridBtn').setAttribute('aria-expanded', !g.hidden); });
+$('qGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; quiz.cur = +b.dataset.i; $('qGrid').hidden = true; renderQ(); });
+$('qEnd').addEventListener('click', () => { if (!quiz) return; if (EX(quiz.mode) && quiz.started) askEnd(); else { quiz = null; clearInterval(tick); renderHome(); show('vHome'); } });
+function askEnd() { const left = quiz.ans.filter(a => a === null).length; $('qDlgP').textContent = left ? `${left} ta savolga javob berilmagan — ular 0 ball.` : 'Barcha savollarga javob berdingiz.'; $('qDlg').hidden = false; $('qDlgY').focus(); }
+$('qDlgN').addEventListener('click', () => $('qDlg').hidden = true);
+$('qDlgY').addEventListener('click', () => { $('qDlg').hidden = true; finishExam(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('qDlg').hidden = true; });
+let lastRes = [];
+function finishExam() {
+  clearInterval(tick);
+  const res = quiz.items.map((q, k) => ({ q, a: quiz.ans[k], ok: isRight(q, quiz.ans[k]) }));
+  res.forEach(r => update(r.q, r.ok));
+  lastRes = res;
+  if (quiz.mode === 'diag') { finishDiag(res); return; }
+  const score = res.filter(r => r.ok).length * 2;
+  st.exams.push({ t: Date.now(), score }); save();
+  pilotLog('exam', { score, unanswered: res.filter(r => r.a === null).length, min: Math.round((Date.now() - quiz.t0) / MIN), secs: secStats(res) });
+  $('rScore').textContent = score;
+  $('rVerdict').textContent = score >= 86 ? 'Maqsad darajasida! Endi barqarorlik: ketma-ket 3 ta sinovda 86+.' : score >= 80 ? `Oliy toifa chegarasidasiz. 86 gacha ${86 - score} ball.` : score >= 70 ? `Birinchi toifa darajasi. Oliy toifaga ${80 - score}, maqsadga ${86 - score} ball.` : `Maqsadga ${86 - score} ball qoldi. Zaif boʻlimlardan adaptiv mashq qiling.`;
+  $('rSecs').innerHTML = SECS.map(([sec]) => {
+    const rs = res.filter(r => r.q.sec === sec), ok = rs.filter(r => r.ok).length, p = rs.length ? ok / rs.length : 0;
+    return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))}</span><span class="p" style="color:${col(p)}">${ok}/${rs.length}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
+  }).join('');
+  $('rReview').innerHTML = res.map((r, k) => ({ r, k })).filter(x => !x.r.ok).map(({ r, k }) =>
+    `<div class="rv"><div class="h"><span>#${k + 1} · ${secCode(r.q.sec)}</span><span>${r.a === null ? 'javobsiz' : '✗ xato'}</span></div><div class="q">${esc(r.q.q.slice(0, 400))}</div><div class="a">Toʻgʻri javob: ${esc(rightText(r.q))}</div>${r.q.e ? `<div class="e">${esc(r.q.e)}</div>` : ''}${r.q.m ? `<div class="e">Manba: ${esc(r.q.m)}</div>` : ''}${AI_ON ? `<button type="button" class="askai" data-ask="r" data-qi="${k}">${AI_IC}AI-ustoz: tushuntir</button>` : ''}</div>`).join('') || '<p class="note">Xato yoʻq!</p>';
+  quiz = null; show('vResult');
+}
+
+// --- Kod trenajyori
+let tr = null, ti = 0;
+function renderCodeList() {
+  $('cItems').innerHTML = TRACES.map((t, k) => `<button type="button" data-k="${k}"><span>${esc(t.title)}<br><small>${esc(t.lang)} · ${t.steps.length - 1} qadam</small></span><span class="lv" aria-label="Qiyinlik ${t.level} / 3">${'■'.repeat(t.level)}${'□'.repeat(3 - t.level)}</span></button>`).join('');
+}
+$('cItems').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; openTrace(+b.dataset.k); });
+function openTrace(k) {
+  tr = Object.assign({}, TRACES[k], { logged: false }); ti = 0; $('cList').hidden = true; $('cRun').hidden = false; $('cTrace').hidden = true; $('cGuessBox').hidden = false;
+  $('cLang').textContent = tr.lang.toLowerCase() === 'python' ? 'main.py' : tr.lang.toLowerCase().startsWith('java') ? 'main.js' : tr.lang; $('cTitle').textContent = tr.title; $('cGuess').value = ''; $('cVerdict').innerHTML = '';
+  renderCode(0);
+}
+function renderCode(line) { $('cCode').innerHTML = tr.code.split('\n').map((l, i) => `<div class="${i + 1 === line ? 'cur' : ''}"><i>${i + 1}</i>${esc(l)}</div>`).join(''); }
+function renderStep() {
+  const s = tr.steps[ti], prev = ti ? tr.steps[ti - 1].v : {};
+  renderCode(s.l);
+  const vs = Object.entries(s.v);
+  $('cVars').innerHTML = vs.length ? vs.map(([k, v]) => `<tr class="${JSON.stringify(prev[k]) !== JSON.stringify(v) ? 'chg' : ''}"><td>${esc(k)}</td><td>${esc(JSON.stringify(v))}</td></tr>`).join('') : '<tr><td colspan="2">—</td></tr>';
+  $('cOut').textContent = s.o || '';
+  $('cStep').textContent = s.end ? `// dastur tugadi · ${tr.steps.length - 1} qadam` : `// ${ti + 1}-qadam: ${s.l}-qator bajarilmoqda`;
+  $('cPrev').disabled = ti === 0; $('cNext').disabled = ti === tr.steps.length - 1; $('cEndB').disabled = ti === tr.steps.length - 1;
+  if (s.end) {
+    const g = $('cGuess').value.trim().replace(/\s+/g, ' '), real = tr.out.trim().replace(/\s+/g, ' ');
+    if (!tr.logged) { tr.logged = true; pilotLog('code', { title: tr.title, ok: g === real }); }
+    $('cVerdict').innerHTML = `<div class="fb${g === real ? '' : ' bad'}"><b>${g === real ? '✓ Taxminingiz toʻgʻri' : '✗ Taxmin mos kelmadi'}</b><p>Natija: <code>${esc(tr.out.trim())}</code>${g && g !== real ? ` · Sizning taxmin: <code>${esc(g)}</code>` : ''}</p><p class="src">Oʻzgargan oʻzgaruvchilar qizil rangda. Qayta koʻrish uchun «Orqaga» tugmasini bosing.</p></div>` +
+      (AI_ON ? `<button type="button" class="askai" data-ask="c">${AI_IC}AI-ustoz: kodni tushuntir</button>` : '');
+  } else $('cVerdict').innerHTML = '';
+}
+$('cGo').addEventListener('click', () => { $('cGuessBox').hidden = true; $('cTrace').hidden = false; ti = 0; renderStep(); });
+$('cGuess').addEventListener('keydown', e => { if (e.key === 'Enter') $('cGo').click(); });
+$('cNext').addEventListener('click', () => { if (ti < tr.steps.length - 1) { ti++; renderStep(); } });
+$('cPrev').addEventListener('click', () => { if (ti > 0) { ti--; renderStep(); } });
+$('cEndB').addEventListener('click', () => { ti = tr.steps.length - 1; renderStep(); });
+$('cBack').addEventListener('click', () => { $('cRun').hidden = true; $('cList').hidden = false; });
+
+// =====================================================================
+// --- AI-ustoz: darsliklar indeksi (kitob, dars nomi, bet) + Claude
+// =====================================================================
+const norm = s => String(s).toLowerCase().replace(/[ʻʼ‘’`´]/g, "'").replace(/o'/g, 'o').replace(/g'/g, 'g').replace(/[^a-z0-9а-яё+#]+/g, ' ');
+const STOP = new Set('va bu bilan uchun qanday nima nega qaysi qanaqa ham yoki da ga ni dan bir haqida tushuntir tushuntiring menga kerak qilib qiling misol bering izoh the of'.split(' '));
+const toks = s => norm(s).split(' ').filter(w => w.length > 1 && !STOP.has(w));
+// O'zbek tili qo'shimchalari uchun: so'z boshi (o'zak) bo'yicha moslik + sinonimlar
+const SYN = { sikl: ['takror', 'for', 'while', 'loop'], takror: ['sikl'], loop: ['sikl', 'takror'], while: ['sikl', 'takror'], shart: ['tarmoql', 'if', 'mantiq'], if: ['tarmoql', 'shart'],
+  ip: ['tarmoq', 'internet', 'manzil'], mac: ['tarmoq'], tarmoq: ['internet'], excel: ['jadval', 'elektron'], jadval: ['excel'], formula: ['excel', 'jadval'], word: ['matn'], matn: ['word'],
+  powerpoint: ['taqdimot'], standart: ['kasb'], kasb: ['standart'], taqdimot: ['powerpoint'], html: ['veb', 'sahifa', 'teg'], veb: ['html', 'sayt'], sayt: ['veb', 'html'], css: ['stil', 'uslub'], python: ['dastur'], dastur: ['python'],
+  massiv: ['royxat', 'list'], royxat: ['list', 'massiv'], list: ['royxat'], funksiya: ['def', 'protsedura'], virus: ['xavfsiz'], parol: ['xavfsiz'], shifr: ['xavfsiz', 'kriptograf'],
+  ikkilik: ['sanoq'], sanoq: ['ikkilik'], bayt: ['olchov', 'hajm'], bit: ['olchov', 'kodlash'], algoritm: ['blok', 'sxema'], baza: ['access', 'malumotlar'], sql: ['sorov', 'baza'],
+  dars: ['dars'], metod: ['usul', 'metod'], usul: ['metod'], baholash: ['nazorat', 'baho'], tarbiya: ['tarbiya'], didaktika: ['talim', 'didaktika'] };
+const root = w => w.length >= 4 ? w.slice(0, Math.min(w.length, 6)) : w;
+let LIDX = [];
+function buildIndex() {
+  LIDX = LESSONS.map((l, id) => ({ id, title: toks(l.t), meta: toks(l.k + ' ' + l.s) }));
+}
+const hit = (arr, r) => arr.some(w => r.length < 4 ? w === r : w.startsWith(r));
+function searchLessons(q, n = 6) {
+  const base = [...new Set(toks(q))];
+  if (!base.length) return [];
+  const terms = base.map(w => [root(w), 1]);
+  for (const w of base) for (const [k, v] of Object.entries(SYN)) if (w.startsWith(k)) v.forEach(x => terms.push([root(x), .5]));
+  return LIDX.map(x => {
+    let s = 0;
+    for (const [r, wt] of terms) { if (hit(x.title, r)) s += 3 * wt; else if (hit(x.meta, r)) s += 1.5 * wt; }
+    return [x.id, s];
+  }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, n).map(x => x[0]);
+}
+const lessonLine = id => { const l = LESSONS[id]; return `[${id}] ${l.b}${l.u ? ', ' + l.u : ''}: «${l.t}»${l.p ? ', ' + l.p + '-bet' : ''} (${l.s}; ${l.k})`; };
+const lessonHtml = id => { const l = LESSONS[id]; return `<div class="lsn"><span class="bk">${esc(l.b.replace(/ \(\d{4}\)$/, ''))}</span><span>${esc(l.t)}</span><small>${l.u ? esc(l.u) + ' · ' : ''}${l.p ? esc(l.p) + '-bet · ' : ''}${esc(l.k)}</small></div>`; };
+
+// Xavfsiz minimal markdown: avval HTML qochiriladi, keyin faqat oddiy belgilar
+function md(src) {
+  const out = []; const parts = String(src).split(/```[a-zA-Z0-9]*\n?/);
+  parts.forEach((p, k) => {
+    if (k % 2) { out.push('<pre><code>' + esc(p.replace(/\n$/, '')) + '</code></pre>'); return; }
+    let list = null;
+    for (const raw of p.split('\n')) {
+      const line = raw.trimEnd();
+      const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      const ul = line.match(/^\s*[-*•]\s+(.*)/), ol = line.match(/^\s*\d+[.)]\s+(.*)/), h = line.match(/^#{1,4}\s+(.*)/);
+      if (ul || ol) {
+        const tag = ul ? 'ul' : 'ol';
+        if (list !== tag) { if (list) out.push(`</${list}>`); out.push(`<${tag}>`); list = tag; }
+        out.push('<li>' + inl((ul || ol)[1]) + '</li>'); continue;
+      }
+      if (list) { out.push(`</${list}>`); list = null; }
+      if (h) out.push('<h4>' + inl(h[1]) + '</h4>');
+      else if (line.trim()) out.push('<p>' + inl(line) + '</p>');
+    }
+    if (list) out.push(`</${list}>`);
+  });
+  return out.join('');
+}
+
+const SYS = `Sen «AI-ustoz»san — Oʻzbekistondagi informatika oʻqituvchilarini attestatsiyaga (86+ ball) tayyorlaydigan ilova ichidagi yordamchi.
+Imtihon: 50 test (fan 35, kasb standarti 5, pedagogik mahorat 10), har biri 2 ball, 120 daqiqa. Darajalar: birinchi toifa 70, oliy toifa 80, maqsad 86+.
+Qoidalar:
+- Faqat oʻzbek tilida (lotin yozuvi) javob ber. Atamalarni oʻzbekcha ber, kerak boʻlsa qavsda inglizcha.
+- Qisqa va aniq: 4–10 gap yoki qisqa roʻyxat. Avval asosiy javob, keyin tushuntirish, oxirida bitta «Eslab qoling:» qatori.
+- Kod boʻlsa, qadamba-qadam bajarib oʻzgaruvchilar qiymatini koʻrsat. Hisob-kitobni tekshirib yoz.
+- Test savoli berilsa: toʻgʻri javob nega toʻgʻri, foydalanuvchi tanlagan javob nega xato ekanini va shunga oʻxshash savolni tez yechish usulini ayt.
+- Bilmasang yoki ishonching komil boʻlmasa, shuni ochiq ayt. Faktlarni toʻqima.
+- Darslik matnini koʻchirma, oʻz soʻzlaring bilan tushuntir.
+- Senga «Darsliklar indeksi» beriladi: [raqam] kitob, dars nomi, bet. Faqat shu roʻyxatdagi darslarga tayan; bet raqamlarini oʻzingdan toʻqima. Kerak boʻlsa «darslik_qidir» vositasi bilan qoʻshimcha qidir.
+- Javobning eng oxirgi qatori aynan shunday boʻlsin: MANBALAR: 12, 40 (oʻqishni tavsiya qiladigan 1–3 ta dars raqami). Mos dars boʻlmasa: MANBALAR: yoʻq`;
+
+let sample = null, aiHist = [], aiBusy = false, aiAbort = null;
+const SUGG = ['Ikkilik sanoq sistemasidan oʻnlikka oʻtkazishni misol bilan tushuntir', 'Python’da for va while sikllarining farqi', 'IP-manzil va MAC-manzil farqi nima?', 'Excel’da nisbiy va absolyut murojaat', 'Didaktika tamoyillarini qisqacha ayt', 'Kasb standartida oʻqituvchining asosiy vazifalari'];
+$('aiSugg').innerHTML = SUGG.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+$('aiSugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.dataset.s); });
+
+function setMode(find) {
+  $('mChat').setAttribute('aria-pressed', !find); $('mFind').setAttribute('aria-pressed', find);
+  $('aiChatBox').hidden = find; $('aiFindBox').hidden = !find;
+  if (find) { $('fIn').focus(); renderFind(); }
+}
+$('mChat').addEventListener('click', () => setMode(false));
+$('mFind').addEventListener('click', () => setMode(true));
+function renderFind() {
+  const v = $('fIn').value.trim();
+  if (!v) { $('fOut').innerHTML = `<p class="note">Indeksda ${LESSONS.length} ta dars: 5–11-sinf darsliklari, Cambridge 10–11, Mavlonova «Umumiy pedagogika», kasb standarti konspekti. Darslik matni emas — faqat dars nomi va beti.</p>`; return; }
+  const ids = searchLessons(v, 12);
+  $('fOut').innerHTML = ids.length ? ids.map(lessonHtml).join('') : '<p class="note">Mos dars topilmadi. Boshqa soʻz bilan qidiring.</p>';
+}
+$('fIn').addEventListener('input', renderFind);
+
+const ta = $('aiIn');
+ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight) + 'px'; });
+ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('aiForm').requestSubmit(); } });
+$('aiForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (aiBusy) { if (aiAbort) aiAbort.abort(); return; }
+  const v = ta.value.trim(); if (!v) return;
+  ta.value = ''; ta.style.height = 'auto'; ask(v);
+});
+function setBusy(b) {
+  aiBusy = b;
+  $('aiSend').setAttribute('aria-label', b ? 'Toʻxtatish' : 'Yuborish');
+  $('aiSend').innerHTML = b ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+}
+function addMsg(role, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + role;
+  if (role === 'u') d.textContent = html; else d.innerHTML = html;
+  $('aiChat').append(d); return d;
+}
+const splitSrc = text => {
+  const m = text.match(/\n?\s*MANBALAR:\s*([^\n]*)\s*$/i);
+  if (!m) return { body: text.replace(/\n?\s*MANBALAR:?[^\n]*$/i, ''), ids: null };
+  const ids = (m[1].match(/\d+/g) || []).map(Number).filter(i => i >= 0 && i < LESSONS.length);
+  return { body: text.slice(0, m.index), ids: [...new Set(ids)].slice(0, 3) };
+};
+
+async function ask(text, display) {
+  if (aiBusy) return;
+  if (!sample) { addMsg('u', display || text); addMsg('a err', '<p>AI-ustoz hozir ulanmagan. «Darslik qidiruvi» rejimidan foydalaning.</p>'); return; }
+  $('aiSugg').hidden = true; $('aiIntro').hidden = true;
+  addMsg('u', display || text);
+  const found = searchLessons(text, 6);
+  const ctx = found.length ? found.map(lessonLine).join('\n') : '(mos dars topilmadi)';
+  const userTurn = `Darsliklar indeksi (soʻrovga eng yaqin darslar):\n${ctx}\n\nFoydalanuvchi savoli:\n${text}`;
+  const msgs = [{ role: 'user', content: SYS + '\n\n' + (aiHist.length ? 'Suhbat davom etmoqda.' : 'Suhbat boshlanmoqda.') }, { role: 'assistant', content: 'Tushundim. Savolni kutyapman.' }, ...aiHist.slice(-8), { role: 'user', content: userTurn }];
+  const box = addMsg('a', `<div class="who">${AI_IC.replace('<svg', '<svg width="16" height="16"')}AI-ustoz</div><div class="md typing">Oʻylayapman</div><div class="srcs" hidden></div>`);
+  const mdEl = box.querySelector('.md'), srcEl = box.querySelector('.srcs');
+  const used = new Set(found);
+  aiAbort = new AbortController(); setBusy(true);
+  try {
+    const res = await sample(msgs, {
+      signal: aiAbort.signal, cache: false, modelTier: 'default',
+      tools: [{
+        name: 'darslik_qidir', description: 'Darsliklar indeksidan (kitob, dars nomi, bet) mavzu boʻyicha qidiradi. Kalit soʻzlarni oʻzbekcha bering.',
+        inputSchema: { type: 'object', properties: { soz: { type: 'string', description: 'Qidiruv soʻzlari, masalan: sikl while' } }, required: ['soz'] },
+        execute: ({ soz }) => { const ids = searchLessons(String(soz || ''), 6); ids.forEach(i => used.add(i)); return ids.length ? ids.map(lessonLine).join('\n') : 'Topilmadi'; }
+      }],
+      onText: ({ text: t }) => { mdEl.classList.remove('typing'); mdEl.innerHTML = md(splitSrc(t).body); }
+    });
+    const { body, ids } = splitSrc(res.text || '');
+    mdEl.classList.remove('typing'); mdEl.innerHTML = md(body) + (res.truncated ? '<p class="note">(javob qisqartirildi)</p>' : '');
+    const rec = (ids || []).filter(i => used.has(i));
+    if (rec.length) { srcEl.hidden = false; srcEl.innerHTML = '<div class="kicker">oʻqishga tavsiya</div>' + rec.map(lessonHtml).join(''); }
+    aiHist.push({ role: 'user', content: userTurn }, { role: 'assistant', content: res.text || '' });
+    pilotAI(box, display || text, text, body);
+  } catch (err) {
+    mdEl.classList.remove('typing');
+    const c = err && err.code;
+    if (c === 'not_granted') { box.className = 'msg a err'; mdEl.innerHTML = '<p>AI-ustozga ruxsat berilmadi. «Darslik qidiruvi» rejimi ishlayveradi.</p>'; }
+    else if (c === 'rate_limited') { box.className = 'msg a err'; mdEl.innerHTML = '<p>Soʻrovlar limiti tugadi. Birozdan keyin qayta urinib koʻring.</p>'; }
+    else if (err && err.name === 'AbortError' || c === 'aborted') { mdEl.innerHTML = (err.text ? md(splitSrc(err.text).body) : '') + '<p class="note">(toʻxtatildi)</p>'; }
+    else { box.className = 'msg a err'; mdEl.innerHTML = (err && err.text ? md(splitSrc(err.text).body) : '') + '<p>Javob olishda xato yuz berdi. Qayta urinib koʻring.</p>'; }
+  } finally { setBusy(false); aiAbort = null; box.scrollIntoView({ block: 'nearest' }); }
+}
+
+function qPrompt(q, a) {
+  let s = `Attestatsiya test savoli (${short(q.sec)}, ${TYPE[q.t]}):\n${q.q}\n`;
+  if (q.t === 'Y1') s += q.o.map((o, k) => `${'ABCD'[k]}) ${o}`).join('\n') + '\n';
+  else if (q.t === 'Y2') s += 'Chap ustun: ' + q.L.join(' | ') + '\nOʻng ustun: ' + q.R.join(' | ') + '\n';
+  else s += 'Elementlar: ' + q.L.join(' | ') + '\n';
+  s += `Mening javobim: ${ansText(q, a)}\nToʻgʻri javob: ${rightText(q)}\n`;
+  if (q.e) s += `Ilovadagi izoh: ${q.e}\n`;
+  s += isRight(q, a) ? 'Javobim toʻgʻri. Mavzuni chuqurroq tushuntir va shunga oʻxshash qiyinroq savolda nimaga eʼtibor berishni ayt.' : 'Nega mening javobim xato va toʻgʻri javobni qanday topish kerak?';
+  return s;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ask]'); if (!b) return;
+  let text, disp;
+  if (b.dataset.ask === 'q') { const i = +b.dataset.qi, q = quiz.items[i]; text = qPrompt(q, quiz.ans[i]); disp = `Savol: «${q.q.split('\n')[0].slice(0, 90)}…» — tushuntirib bering.`; }
+  else if (b.dataset.ask === 'r') { const r = lastRes[+b.dataset.qi]; text = qPrompt(r.q, r.a); disp = `Savol: «${r.q.q.split('\n')[0].slice(0, 90)}…» — tushuntirib bering.`; }
+  else { text = `Quyidagi ${tr.lang} dasturini qadamba-qadam tushuntir, oʻzgaruvchilar qiymatini kuzat. Natija: ${tr.out.trim()}\nMening taxminim: ${$('cGuess').value.trim() || '(taxmin yozmadim)'}\n\`\`\`\n${tr.code}\n\`\`\``; disp = `«${tr.title}» dasturini tushuntirib bering.`; }
+  openAI(); setMode(false); ask(text, disp);
+});
+function openAI() { show('vAI'); }
+
+// =====================================================================
+// --- Pilot sinov: rozilik, jurnal, AI javoblarini baholash, soʻrovnoma
+// =====================================================================
+let pdb = null, puid = null, pjoined = false, pOwner = false;
+const PKEY = 'inf86-pilot-off';
+const secStats = rs => { const o = {}; for (const r of rs) { const c = secCode(r.q.sec); o[c] = o[c] || [0, 0]; o[c][0]++; if (r.ok) o[c][1]++; } return o; };
+const pRef = () => pdb.doc('pilot/' + puid);
+async function pilotLog(type, data) {
+  if (!pjoined) return null;
+  try { const r = pRef().collection('ev').doc(Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); await r.set(Object.assign({ type, t: Date.now() }, data)); return r; } catch (e) { return null; }
+}
+async function pilotAI(box, shown, full, answer) {
+  if (!pjoined) return;
+  const ref = await pilotLog('ai', { q: String(shown).slice(0, 300), ctx: String(full).slice(0, 1500), a: String(answer).slice(0, 4000), rating: null });
+  if (!ref) return;
+  const d = document.createElement('div'); d.className = 'rate';
+  d.innerHTML = '<span>javob:</span><button type="button" data-r="up" aria-pressed="false">👍 Foydali</button><button type="button" data-r="down" aria-pressed="false">👎 Tushunarsiz</button><button type="button" data-r="xato" aria-pressed="false">⚠ Xato bor</button>';
+  d.addEventListener('click', async e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    for (const x of d.querySelectorAll('[data-r]')) x.setAttribute('aria-pressed', x === b);
+    try { await ref.update({ rating: b.dataset.r }); } catch (err) {}
+  });
+  box.append(d);
+}
+function pilotUI() {
+  let off = false; try { off = localStorage.getItem(PKEY) === '1'; } catch (e) {}
+  $('pJoin').hidden = !pdb || !puid || pjoined || off || pOwner;
+  $('pFb').hidden = !pjoined;
+}
+$('pJoin').addEventListener('click', () => { $('pErr').textContent = ''; $('pDlg').hidden = false; $('pCode').focus(); });
+$('pNo').addEventListener('click', () => { $('pDlg').hidden = true; try { localStorage.setItem(PKEY, '1'); } catch (e) {} pilotUI(); });
+$('pSave').addEventListener('click', async () => {
+  if (!$('pOk').checked) { $('pErr').textContent = 'Qatnashish uchun rozilik belgisini qoʻying.'; return; }
+  if (!$('pCat').value || !$('pExp').value) { $('pErr').textContent = 'Toifa va stajni tanlang.'; return; }
+  const last = parseInt($('pLast').value, 10);
+  $('pSave').disabled = true;
+  try {
+    await pRef().set({ code: $('pCode').value.trim().slice(0, 12), cat: $('pCat').value, exp: $('pExp').value, last: last >= 0 && last <= 100 ? last : null, consent: true, joined: Date.now(),
+      baseline: { answers: st.hist.length, forecast: st.hist.length ? forecast().mid : null } });
+    pjoined = true; $('pDlg').hidden = true; pilotUI(); pilotLog('join', {});
+  } catch (e) { $('pErr').textContent = 'Saqlab boʻlmadi. Sizda ushbu sahifaga «Contributor» (ishtirokchi) huquqi boʻlishi kerak.'; }
+  $('pSave').disabled = false;
+});
+const SUS = ['Bu ilovadan muntazam foydalanishni xohlayman.', 'Ilova keragidan ortiq murakkab.', 'Ilovadan foydalanish oson.', 'Ilovadan foydalanish uchun boshqa birovning yordami kerak boʻladi.', 'Ilovaning boʻlimlari bir-biri bilan yaxshi bogʻlangan.', 'Ilovada bir-biriga mos kelmaydigan joylar koʻp.', 'Koʻpchilik oʻqituvchilar bu ilovani tez oʻrganib oladi.', 'Ilovadan foydalanish noqulay.', 'Ilovadan foydalanishda oʻzimni ishonchli his qildim.', 'Ishlashni boshlashdan oldin koʻp narsani oʻrganishim kerak boʻldi.', 'Ilova attestatsiyaga tayyorlanishimga yordam berdi.', 'AI-ustoz tushuntirishlari foydali boʻldi.'];
+$('sItems').innerHTML = SUS.map((t, i) => `<fieldset class="likert" style="border:0;margin:0;padding:10px 0"><p>${i + 1}. ${esc(t)}</p><div>${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="s${i}" value="${v}">${v}</label>`).join('')}</div></fieldset>`).join('');
+$('pFb').addEventListener('click', () => { $('sErr').textContent = ''; $('sDlg').hidden = false; });
+$('sNo').addEventListener('click', () => $('sDlg').hidden = true);
+$('sSave').addEventListener('click', async () => {
+  const ans = SUS.map((_, i) => { const r = document.querySelector(`input[name=s${i}]:checked`); return r ? +r.value : null; });
+  if (ans.slice(0, 10).some(a => a === null)) { $('sErr').textContent = 'Birinchi 10 ta bandga javob bering.'; return; }
+  const sus = ans.slice(0, 10).reduce((s, a, i) => s + (i % 2 ? 5 - a : a - 1), 0) * 2.5;
+  $('sSave').disabled = true;
+  const r = await pilotLog('survey', { ans, sus, best: $('sBest').value.trim().slice(0, 600), bad: $('sBad').value.trim().slice(0, 600), add: $('sAdd').value.trim().slice(0, 600), forecast: forecast().mid });
+  $('sSave').disabled = false;
+  if (!r) { $('sErr').textContent = 'Yuborib boʻlmadi. Qayta urinib koʻring.'; return; }
+  $('sDlg').hidden = true; $('pFbS').textContent = 'Rahmat! Javobingiz qabul qilindi.';
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('pDlg').hidden = true; $('sDlg').hidden = true; } });
+
+// --- Egasi uchun: pilot natijalari paneli
+async function renderOwner() {
+  const body = $('ownBody'); body.innerHTML = '<p class="note">Yuklanmoqda…</p>';
+  try {
+    const ps = await pdb.collection('pilot').get();
+    if (ps.empty) { body.innerHTML = '<p class="note">Hali ishtirokchi yoʻq. Sahifani oʻqituvchilarga «Contributor» huquqi bilan ulashing.</p>'; return; }
+    const rows = [], flags = []; let ai = 0, up = 0, down = 0, bad = 0, susL = [], exL = [];
+    for (const p of ps.docs) {
+      const d = p.data() || {}, ev = (await pdb.collection('pilot/' + p.id + '/ev').get()).docs.map(x => x.data());
+      const ex = ev.filter(e => e.type === 'exam'), pr = ev.filter(e => e.type === 'practice' || e.type === 'review'), a = ev.filter(e => e.type === 'ai'), sv = ev.filter(e => e.type === 'survey');
+      const days = new Set(ev.map(e => new Date(e.t).toDateString())).size;
+      ai += a.length; up += a.filter(x => x.rating === 'up').length; down += a.filter(x => x.rating === 'down').length;
+      a.filter(x => x.rating === 'xato' || x.rating === 'down').forEach(x => flags.push({ who: d.code || '—', x }));
+      bad += a.filter(x => x.rating === 'xato').length;
+      if (sv.length) susL.push(sv[sv.length - 1].sus);
+      ex.forEach(x => exL.push(x.score));
+      rows.push(`<tr><td>${esc(d.code || '—')}<br><small class="note">${esc(d.cat || '')}</small></td><td class="n">${days}</td><td class="n">${pr.reduce((s, x) => s + x.n, 0)}</td><td class="n">${ex.length ? ex.map(x => x.score).join(' → ') : '—'}</td><td class="n">${a.length}</td><td class="n">${sv.length ? sv[sv.length - 1].sus : '—'}</td></tr>`);
+    }
+    const avg = l => l.length ? Math.round(l.reduce((s, x) => s + x, 0) / l.length) : '—';
+    body.innerHTML = `<div class="kpis"><div><b>${ps.size}</b>ishtirokchi</div><div><b>${avg(exL)}</b>oʻrtacha sinov balli</div><div><b>${avg(susL)}</b>SUS (68+ — yaxshi)</div><div><b>${ai ? Math.round(up / ai * 100) + '%' : '—'}</b>AI javob «foydali»</div></div>
+      <table><thead><tr><th>kod</th><th>kun</th><th>savol</th><th>sinovlar</th><th>AI</th><th>SUS</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+      <h3 style="font-size:17px;margin:18px 0 4px">Tekshirilishi kerak AI javoblari (${flags.length})</h3>
+      <p class="note">«Xato bor» yoki «Tushunarsiz» deb belgilanganlar. Ekspert koʻrib chiqsin.</p>` +
+      (flags.slice(-20).reverse().map(f => `<div class="flag"><div class="h">${esc(f.who)} · ${f.x.rating === 'xato' ? '⚠ xato bor' : '👎 tushunarsiz'} · ${new Date(f.x.t).toLocaleDateString('uz')}</div><p style="margin:6px 0 4px"><b>Soʻrov:</b> ${esc(f.x.q)}</p><details><summary>AI javobi</summary><div class="md">${md(f.x.a)}</div></details></div>`).join('') || '<p class="note">Hozircha yoʻq.</p>');
+  } catch (e) { body.innerHTML = '<p class="note">Natijalarni yuklab boʻlmadi.</p>'; }
+}
+$('ownRef').addEventListener('click', renderOwner);
+
+(async () => {
+  if (!(window.claude && typeof window.claude.use === 'function')) return;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  if (!db || !user) return;
+  pdb = db; puid = await user.id();
+  if (puid) initSync(db, puid);
+  pOwner = (await user.isOwner()) || false;
+  if (pOwner) { $('ownPanel').hidden = false; renderOwner(); }
+  if (!puid) return;
+  try { const s = await pRef().get(); pjoined = !!(s.exists && (s.data() || {}).consent); } catch (e) {}
+  pilotUI();
+})();
+
+// --- Navigatsiya
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const g = b.dataset.go;
+  if (g === 'ai') { openAI(); return; }
+  if (g === 'plan') { renderPlan(); show('vPlan'); return; }
+  if (quiz && EX(quiz.mode) && quiz.started && g !== quiz.mode) { clearInterval(tick); quiz = null; }
+  clearInterval(tick);
+  if (g === 'home') { quiz = null; renderHome(); show('vHome'); }
+  else if (g === 'code') { quiz = null; $('cRun').hidden = true; $('cList').hidden = false; show('vCode'); }
+  else startQuiz(g);
+});
+
+renderHome();
+Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r => r.json()), fetch('lessons.json').then(r => r.json())]).then(([b, t, l]) => {
+  BANK = b; TRACES = t; LESSONS = l; buildIndex(); renderHome(); renderCodeList(); renderFind();
+}).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab boʻlmadi. Sahifani yangilang.</p>'; });
+
+// AI-ustoz imkoniyati (Claude ichida ochilganda)
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('sample').then(s => { sample = s; $('aiOff').hidden = !!s; if (!s) { $('aiSugg').hidden = true; } }).catch(() => { $('aiOff').hidden = false; });
+} else {
+  // Mustaqil ilova (PWA/Android): Claude ulanmagan — AI-suhbat o'rniga darslik qidiruvi
+  $('aiOff').textContent = "AI-suhbat hozircha faqat Claude ichida ishlaydi. Ilovada «Darslik qidiruvi» to'liq ishlaydi: mavzu bo'yicha kitob, dars va betni topadi.";
+  $('aiOff').hidden = false; $('aiSugg').hidden = true; $('aiForm').hidden = true; $('aiIntro').hidden = true;
+  setTimeout(() => setMode(true), 0);
+  for (const b of document.querySelectorAll('.askai')) b.hidden = true;
+}
+// Oflayn ishlash (faqat mustaqil ilovada; Claude oynasida service worker yo'q)
+if ('serviceWorker' in navigator && !(window.claude && window.claude.use) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+}
+</script>
+</body>
+</html>
