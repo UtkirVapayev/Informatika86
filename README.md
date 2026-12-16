@@ -19,12 +19,21 @@ Informatika o'qituvchilarini attestatsiyaga (86+ ball) tayyorlovchi ilova.
 - Android avtomatik zaxirasi (Google hisobi) ham yoqilgan.
 
 ## Sozlamalar
-Mavzu, matn o'lchami, kunlik maqsad, imtihon sanasi, mashqdagi savollar soni, izohlar, generator savollari, sinov taymeri, tebranish, kunlik eslatma, zaxira/tiklash/tozalash va **Qat'iy rejim**.
+Mavzu, matn o'lchami, kunlik XP maqsadi (30/50/100/200), imtihon sanasi, mashqdagi savollar soni, izohlar, generator savollari, sinov taymeri, tebranish, kunlik eslatma, zaxira/tiklash/tozalash va### XP
+XP faqat to'g'ri javob uchun beriladi: 2 XP, darajangizdan qiyin savol — 3 XP. Xato javob va bugun allaqachon to'g'ri yechilgan savolni qayta yechish XP bermaydi.
 
 ### Qat'iy rejim
-Yoqilsa, kunlik maqsad bajarilmaguncha ilova Android'ning «Ilovani mahkamlash» (screen pinning, lock task) rejimiga o'tadi: «Bosh ekran» va «Ilovalar» tugmalari ishlamaydi, «Orqaga» tugmasi ilovadan chiqarmaydi. Ekran odatdagidek o'chadi; yoqilganda yana shu ilova ochiladi. Maqsad bajarilishi bilan rejim avtomatik o'chadi va ertasi kuni yana yoqiladi. Rejim faol paytda uni o'chirib yoki maqsadni kamaytirib bo'lmaydi.
+- **Qulf vaqtlari (har kuni):** shu vaqtlarda ilova o'zi ochiladi va ekranga mahkamlanadi (Android lock task).
+- **Qulf qachon ochiladi:** kunlik XP maqsadi bajarilganda yoki qulfdan keyin +20/+30/+50 XP to'planganda.
+- **Maksimal qulf vaqti:** 30/60/90/120 daqiqa yoki cheksiz.
+- **Yaqinda mashq qilgan bo'lsa, o'tkazib yuborish:** yo'q/30/60/120 daqiqa.
+- **Favqulodda:** 112 ga qo'ng'iroq tugmasi va «Favqulodda ochish» (3 soniya bosib turish + tasdiq, soni hisoblanadi).
+- Ekran odatdagidek o'chadi. Ilovadan chiqib ketilsa, «Boshqa ilovalar ustidan ko'rsatish» ruxsati bo'lsa ilova qaytariladi.
+- Kerakli ruxsatlar: «Boshqa ilovalar ustidan ko'rsatish», «Signal va eslatmalar» (Android 12+), bildirishnomalar, «Ilovani mahkamlash».
 
-Cheklov: oddiy telefonda Android tizimi favqulodda chiqish yo'lini qoldiradi («Orqaga» va «Ilovalar» tugmalarini birga uzoq bosish). Uni to'liq yopib bo'lmaydi, lekin telefon sozlamalarida «Chiqishda PIN so'rash»ni yoqsangiz, chiqish uchun ekran qulfi kodi kerak bo'ladi.
+Cheklov: oddiy telefonda Android tizimi favqulodda chiqish yo'lini qoldiradi («Orqaga» va «Ilovalar» tugmalarini birga uzoq bosish). «Chiqishda PIN so'rash»ni yoqish tavsiya etiladi.
+
+odi kerak bo'ladi.
 
 ## Imzo kalitlari
 - `android/app/signing/sideload.jks` — Releases'dagi APK uchun doimiy kalit. U ataylab ochiq repoda turadi: har yig'ish bir xil imzoga ega bo'lishi va eski versiya ustidan o'rnatilishi uchun. Kamchiligi: kalit ochiq bo'lgani uchun boshqa birov ham shu imzo bilan APK yasashi mumkin — ilovani faqat shu repo Releases sahifasidan yuklang.

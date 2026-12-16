@@ -114,8 +114,102 @@ public class AppBridge {
 
     @JavascriptInterface
     public void openSecuritySettings() {
+        act.allowLeave(120_000);
         act.runOnUiThread(() -> {
             try { act.startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS)); } catch (Exception ignored) { }
+        });
+    }
+
+    // ---------- Qat'iy rejim: jadval, qulf holati, ruxsatlar
+    /** cfg: {on, times:["07:00",...], max (daqiqa, 0=cheksiz), skip (daqiqa), need (0=kunlik maqsad, N=+N XP)} */
+    @JavascriptInterface
+    public String setStrictConfig(String json) {
+        try {
+            JSONObject o = new JSONObject(json);
+            StringBuilder ts = new StringBuilder();
+            org.json.JSONArray arr = o.optJSONArray("times");
+            if (arr != null) for (int i = 0; i < arr.length() && i < LockManager.MAX_TIMES; i++) {
+                String t = arr.optString(i, "");
+                if (!t.matches("\\d{1,2}:\\d{2}")) continue;
+                if (ts.length() > 0) ts.append(',');
+                ts.append(t);
+            }
+            boolean on = o.optBoolean("on", false);
+            prefs().edit().putBoolean("strict_on", on).putString("lock_times", ts.toString())
+                    .putInt("lock_max", o.optInt("max", 60)).putInt("lock_skip", o.optInt("skip", 30))
+                    .putInt("lock_need", o.optInt("need", 0)).apply();
+            if (!on) LockManager.clear(act);
+            LockManager.scheduleAll(act);
+            if (on && Build.VERSION.SDK_INT >= 33
+                    && act.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                act.runOnUiThread(() -> act.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, MainActivity.REQ_NOTIF));
+            }
+            act.runOnUiThread(act::applyLock);
+        } catch (Exception ignored) { }
+        return lockState();
+    }
+
+    @JavascriptInterface
+    public String lockState() {
+        JSONObject o = LockManager.state(act);
+        try { o.put("pinned", isPinned()); } catch (Exception ignored) { }
+        return o.toString();
+    }
+
+    /** Qulfni hozir boshlash (sinab ko'rish yoki o'z xohishi bilan). */
+    @JavascriptInterface
+    public String lockNow() {
+        if (prefs().getBoolean("strict_on", false) && !LockManager.isActive(act)) LockManager.begin(act);
+        act.runOnUiThread(act::applyLock);
+        return lockState();
+    }
+
+    /** Favqulodda ochish: joriy qulfni yechadi va hisoblagichni oshiradi. */
+    @JavascriptInterface
+    public String emergencyUnlock() {
+        if (LockManager.isActive(act)) {
+            prefs().edit().putInt("emerg_count", prefs().getInt("emerg_count", 0) + 1).apply();
+            LockManager.clear(act);
+        }
+        act.runOnUiThread(act::applyLock);
+        return lockState();
+    }
+
+    /** 112 ga qo'ng'iroq: mahkamlash vaqtincha yechiladi, qaytganda qulf yana yoqiladi. */
+    @JavascriptInterface
+    public void dialEmergency() {
+        act.allowLeave(15 * 60_000L);
+        act.runOnUiThread(() -> {
+            try { act.stopLockTask(); } catch (Exception ignored) { }
+            try { act.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:112"))); } catch (Exception ignored) { }
+        });
+    }
+
+    /** Har bir javobda: «yaqinda mashq qilgan» sharti uchun. */
+    @JavascriptInterface
+    public void practiced() { prefs().edit().putLong("last_practice", System.currentTimeMillis()).apply(); }
+
+    @JavascriptInterface
+    public void openOverlaySettings() {
+        if (Build.VERSION.SDK_INT < 23) return;
+        act.allowLeave(120_000);
+        act.runOnUiThread(() -> {
+            try {
+                act.startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + act.getPackageName())));
+            } catch (Exception e) {
+                try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception ignored) { }
+            }
+        });
+    }
+
+    @JavascriptInterface
+    public void openExactAlarmSettings() {
+        if (Build.VERSION.SDK_INT < 31) return;
+        act.allowLeave(120_000);
+        act.runOnUiThread(() -> {
+            try {
+                act.startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + act.getPackageName())));
+            } catch (Exception ignored) { }
         });
     }
 
@@ -133,8 +227,11 @@ public class AppBridge {
 
     /** JS bugungi holatni xabar qiladi: maqsad bajarilgan bo'lsa, eslatma yuborilmaydi. */
     @JavascriptInterface
-    public void setDayStatus(String day, int done, int goal) {
+    public boolean setDayStatus(String day, int done, int goal) {
         prefs().edit().putString("day", day).putInt("done", done).putInt("goal", goal).apply();
+        boolean active = LockManager.isActive(act);
+        act.runOnUiThread(act::applyLock);
+        return active;
     }
 
     // ---------- Zaxira nusxa: faylni ulashish (Telegram, Drive, Fayllar...)
@@ -151,6 +248,7 @@ public class AppBridge {
             send.putExtra(Intent.EXTRA_STREAM, uri);
             send.putExtra(Intent.EXTRA_SUBJECT, "Informatika 86+ zaxira nusxasi");
             send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            act.allowLeave(120_000);
             act.runOnUiThread(() -> act.startActivity(Intent.createChooser(send, "Zaxira nusxani saqlash")));
             return true;
         } catch (Exception e) {

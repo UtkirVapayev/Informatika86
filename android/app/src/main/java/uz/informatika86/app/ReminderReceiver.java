@@ -56,7 +56,7 @@ public class ReminderReceiver extends BroadcastReceiver {
     static void notifyIfNeeded(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences("i86", Context.MODE_PRIVATE);
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-        int goal = p.getInt("goal", 20);
+        int goal = p.getInt("goal", 50);
         int done = today.equals(p.getString("day", "")) ? p.getInt("done", 0) : 0;
         if (done >= goal) return;
 
@@ -70,8 +70,8 @@ public class ReminderReceiver extends BroadcastReceiver {
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         PendingIntent content = PendingIntent.getActivity(ctx, 2, open, flags);
         String text = done == 0
-                ? "Bugun hali mashq qilmadingiz. Maqsad: " + goal + " ta savol."
-                : "Bugun " + done + " / " + goal + " savol. Yana " + (goal - done) + " ta qoldi!";
+                ? "Bugun hali mashq qilmadingiz. Maqsad: " + goal + " XP."
+                : "Bugun " + done + " / " + goal + " XP. Yana " + (goal - done) + " XP qoldi!";
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat_notify)
                 .setContentTitle("Informatika 86+")

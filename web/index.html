@@ -306,6 +306,24 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .strict b{display:block;font-size:15.5px}
 .strict small{color:var(--ink2);font-size:13px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:92vw;background:var(--head);color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:4px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:14.5px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button:disabled{opacity:.5}
+.srow.col{grid-template-columns:1fr}
+.tlist{display:grid;gap:8px;grid-column:1/-1;margin-top:4px}
+.tl{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--surface2);font:600 20px "JetBrains Mono",monospace}
+.tl span{flex:1}
+.tl button{min-height:40px;min-width:44px;background:none;color:var(--ink2);font-size:18px}
+.tadd{display:flex;gap:8px;grid-column:1/-1}
+.perm{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.perm .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);flex:none}
+.perm .dot.ok{background:var(--ok)}
+.strict .sb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.strict .sb button{min-height:40px;font-size:14px;padding:0 12px}
+.holdbtn{position:relative;overflow:hidden}
+.holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--bad) 25%,transparent);pointer-events:none}
+.xpb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--ok);color:#fff;font:600 12.5px "JetBrains Mono",monospace}
 .ver{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2)}
 [hidden]{display:none!important}
 </style>
@@ -336,7 +354,8 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     <div class="stats"><div><strong id="sAns">0</strong>javob</div><div><strong id="sAcc">—</strong>toʻgʻri</div><div><strong id="sDue">0</strong>takror</div></div>
   </div>
   <div class="pad">
-    <div class="card strict" id="strictBar" hidden><span class="lk" id="strictIc">🔒</span><div><b id="strictT"></b><small id="strictS"></small></div></div>
+    <div class="card strict" id="strictBar" hidden><span class="lk" id="strictIc">🔒</span><div style="flex:1"><b id="strictT"></b><small id="strictS"></small>
+      <div class="sb" id="strictBtns"><button class="btn2" type="button" id="lkDial">📞 112</button><button class="btn2 holdbtn" type="button" id="lkEmerg"><i></i>Favqulodda ochish (3 s bosib turing)</button></div></div></div>
     <div class="card day" id="dayCard">
       <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface2)" stroke-width="4"/><circle id="dayRing" cx="18" cy="18" r="15" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/><text id="dayPct" x="18" y="21.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="currentColor">0%</text></svg>
       <div><b id="dayTxt">Bugun 0 / 20 savol</b><small id="daySub">Imtihon sanasini kiriting — kunlik reja tuziladi</small></div>
@@ -476,7 +495,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     </div></div>
 
     <div class="sgroup"><div class="kicker">o'qish</div><div class="card">
-      <div class="srow"><b>Kunlik maqsad</b><select id="sGoal"><option value="10">10 savol</option><option value="20">20 savol</option><option value="30">30 savol</option><option value="50">50 savol</option><option value="80">80 savol</option></select><small id="sGoalNote"></small></div>
+      <div class="srow col"><b>🎯 Kunlik XP maqsadi</b><span></span><div class="chips" id="sGoal"><button type="button" data-v="30">Yengil · 30 XP</button><button type="button" data-v="50">Oddiy · 50 XP</button><button type="button" data-v="100">Jiddiy · 100 XP</button><button type="button" data-v="200">Kuchli · 200 XP</button></div><small id="sGoalNote"></small></div>
       <div class="srow"><b>Attestatsiya sanasi</b><input type="date" id="sDate"></div>
       <div class="srow"><b>Bitta mashqdagi savollar</b><select id="sPracN"><option value="10">10 ta</option><option value="15">15 ta</option><option value="20">20 ta</option><option value="30">30 ta</option></select></div>
       <div class="srow"><b>Javobdan keyin izoh</b><label class="sw"><input type="checkbox" id="sExplain"><span></span></label><small>O'chirilsa, faqat to'g'ri javob ko'rsatiladi — imtihonga yaqin sharoit.</small></div>
@@ -485,10 +504,25 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
       <div class="srow"><b>Xato javobda tebranish</b><label class="sw"><input type="checkbox" id="sVib"><span></span></label></div>
     </div></div>
 
-    <div class="sgroup" id="sStrictGroup"><div class="kicker">intizom</div><div class="card">
+    <div class="sgroup" id="sStrictGroup"><div class="kicker">qat'iy rejim</div><div class="card">
       <div class="srow"><b>Qat'iy rejim</b><label class="sw"><input type="checkbox" id="sStrict"><span></span></label>
-        <small id="sStrictNote">Yoqilsa, kunlik maqsad bajarilmaguncha ilova ekranga mahkamlanadi: «Bosh ekran» va «Ilovalar» tugmalari ishlamaydi, boshqa ilovaga o'tib bo'lmaydi. Ekran odatdagidek o'chadi (uxlash rejimi ishlaydi), yoqilganda yana shu ilova chiqadi. Maqsad bajarilishi bilan rejim o'zi o'chadi. Ishonchliroq bo'lishi uchun telefonda «Ilovani mahkamlash → Chiqishda PIN so'rash»ni yoqing.</small></div>
-      <div class="srow" id="sPinRow"><b>Ilovani mahkamlash sozlamasi</b><button class="btn2" type="button" id="sPinBtn">Ochish</button><small>Ba'zi telefonlarda bu funksiya avval yoqilishi kerak: Sozlamalar → Xavfsizlik → «Ilovani mahkamlash» (App pinning).</small></div>
+        <small>Har kuni belgilangan vaqtda ilova o'zi ochiladi va shart bajarilguncha ekranga mahkamlanadi: «Bosh ekran», «Ilovalar» va «Orqaga» tugmalari ilovadan chiqarmaydi. Ekran odatdagidek o'chadi (uxlash rejimi ishlaydi).</small></div>
+      <div class="srow col"><b>Qulf vaqtlari (har kuni)</b>
+        <div class="tlist" id="sTimes"></div>
+        <div class="tadd"><input type="time" id="sTimeNew" value="20:00"><button class="btn2" type="button" id="sTimeAdd">＋ Vaqt qo'shish</button></div></div>
+      <div class="srow col"><b>Qulf qachon ochiladi</b>
+        <div class="chips" id="sNeed"><button type="button" data-v="0">Kunlik maqsad bajarilganda</button><button type="button" data-v="20">+20 XP</button><button type="button" data-v="30">+30 XP</button><button type="button" data-v="50">+50 XP</button></div>
+        <small id="sNeedNote"></small></div>
+      <div class="srow col"><b>Maksimal qulf vaqti (xavfsizlik uchun)</b>
+        <div class="chips" id="sMax"><button type="button" data-v="30">30 daq</button><button type="button" data-v="60">60 daq</button><button type="button" data-v="90">90 daq</button><button type="button" data-v="120">120 daq</button><button type="button" data-v="0">♾ Cheksiz</button></div>
+        <small id="sMaxNote"></small></div>
+      <div class="srow col"><b>Yaqinda mashq qilgan bo'lsa, qulfni o'tkazib yuborish</b>
+        <div class="chips" id="sSkip"><button type="button" data-v="0">Yo'q</button><button type="button" data-v="30">30 daq</button><button type="button" data-v="60">60 daq</button><button type="button" data-v="120">120 daq</button></div></div>
+      <div class="srow col" id="sPerms"><b>Ruxsatlar</b>
+        <div class="perm"><span class="dot" id="pOverlay"></span><span style="flex:1">Ilovani o'zi ochishi va chiqib ketilganda qaytarishi uchun «Boshqa ilovalar ustidan ko'rsatish»</span><button class="btn2" type="button" id="pOverlayBtn">Berish</button></div>
+        <div class="perm" id="pExactRow"><span class="dot" id="pExact"></span><span style="flex:1">Qulf aynan belgilangan daqiqada yoqilishi uchun «Signal va eslatmalar»</span><button class="btn2" type="button" id="pExactBtn">Berish</button></div>
+        <div class="perm"><span class="dot ok"></span><span style="flex:1">«Ilovani mahkamlash» (App pinning) — ba'zi telefonlarda avval yoqish kerak. «Chiqishda PIN so'rash»ni ham yoqing.</span><button class="btn2" type="button" id="sPinBtn">Ochish</button></div></div>
+      <div class="srow"><b>Hozir qulflash</b><button class="btn2" type="button" id="sLockNow">Boshlash</button><small id="sLockInfo"></small></div>
     </div></div>
 
     <div class="sgroup" id="sRemGroup"><div class="kicker">eslatma</div><div class="card">
@@ -543,7 +577,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
   <div class="kicker">kunlik reja</div>
   <h3 id="plDlgT" style="font-size:21px">Tayyorgarlik rejasi</h3>
   <label class="fld">Attestatsiya sanasi<input type="date" id="plDate"></label>
-  <label class="fld">Kunlik maqsad<select id="plGoal"><option value="10">10 savol (~10 daqiqa)</option><option value="20">20 savol (~20 daqiqa)</option><option value="30">30 savol (~30 daqiqa)</option><option value="50">50 savol (~45 daqiqa)</option></select></label>
+  <label class="fld">Kunlik maqsad<select id="plGoal"><option value="30">Yengil · 30 XP (~15 daqiqa)</option><option value="50">Oddiy · 50 XP (~25 daqiqa)</option><option value="100">Jiddiy · 100 XP (~50 daqiqa)</option><option value="200">Kuchli · 200 XP (~1,5 soat)</option></select></label>
   <p class="note" id="plHint"></p>
   <button class="btn" type="button" id="plSave">Saqlash</button>
   <button class="btn2" type="button" id="plNo">Bekor qilish</button>
@@ -604,7 +638,7 @@ let BANK = [], TRACES = [], LESSONS = [], st, quiz = null, tick = null;
 // --- Platforma: Android ilova (window.AndroidApp ko'prigi) yoki brauzer
 const NATIVE = window.AndroidApp || null;
 let NINFO = {}; try { NINFO = NATIVE ? JSON.parse(NATIVE.info()) : {}; } catch (e) {}
-const SET_DEF = { theme: 'auto', scale: 1, pracN: 10, explain: true, gen: true, timer: true, vib: true, strict: false, rem: false, remT: '19:00' };
+const SET_DEF = { theme: 'auto', scale: 1, pracN: 10, explain: true, gen: true, timer: true, vib: true, strict: false, lockTimes: ['20:00'], lockNeed: 0, lockMax: 60, lockSkip: 30, rem: false, remT: '19:00' };
 
 const blank = () => ({ th: {}, nth: {}, it: {}, hist: [], exams: [], plan: null, diag: null, set: Object.assign({}, SET_DEF), saved: 0 });
 const parse = s => { try { const o = JSON.parse(s); return o && typeof o === 'object' ? Object.assign(blank(), o) : null; } catch (e) { return null; } };
@@ -614,6 +648,8 @@ function load() {
   let file = null; try { if (NATIVE) file = parse(NATIVE.loadState()); } catch (e) {}
   let s = local && file ? merge(local, file) : (local || file || blank());
   s.set = Object.assign({}, SET_DEF, s.set || {});
+  // Eski versiya: maqsad savollar sonida edi -> XP
+  if (s.plan && s.plan.goal && !s.plan.xp) { const v = s.plan.goal * 1.6; s.plan.xp = [30, 50, 100, 200].reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); }
   return s;
 }
 let nTimer = null;
@@ -629,14 +665,14 @@ window.appFlush = flushNative;
 
 // --- Qurilmalararo sinxronlash (Claude maʼlumotlar bazasi, faqat foydalanuvchining oʻzi koʻradi)
 let sRef = null, pushT = null, pushing = false, dirty = false;
-const hhmm = t => new Date(t).toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit' });
+const clk = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function syncMsg(t) { const el = document.getElementById('syncTxt'); if (el) { el.hidden = false; el.textContent = t; } }
 function schedulePush() { if (!sRef) return; dirty = true; clearTimeout(pushT); pushT = setTimeout(pushNow, 4000); }
 async function pushNow() {
   if (!sRef || pushing || !dirty) return;
   pushing = true; dirty = false;
   const c = Object.assign({}, st, { hist: st.hist.slice(-1500) });
-  try { await sRef.set({ v: 1, saved: st.saved || Date.now(), s: JSON.stringify(c) }); syncMsg('☁ natijalar sinxronlandi · ' + hhmm(Date.now())); }
+  try { await sRef.set({ v: 1, saved: st.saved || Date.now(), s: JSON.stringify(c) }); syncMsg('☁ natijalar sinxronlandi · ' + clk(Date.now())); }
   catch (e) { syncMsg('☁ sinxronlab boʻlmadi — natijalar shu qurilmada saqlanmoqda'); }
   pushing = false;
   if (dirty) pushT = setTimeout(pushNow, 4000);
@@ -661,7 +697,7 @@ async function initSync(db, uid) {
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
       if (!quiz) renderHome();
     }
-    syncMsg('☁ natijalar sinxronlangan · ' + hhmm(Date.now()));
+    syncMsg('☁ natijalar sinxronlangan · ' + clk(Date.now()));
     if ((st.saved || 0) > remoteSaved || !snap.exists && st.hist.length) { dirty = true; pushNow(); }
   } catch (e) { sRef = null; }
 }
@@ -678,7 +714,12 @@ const mat = x => x && x.tpl && !x.q ? GEN.make(x.tpl) : x;
 const byId = id => isTpl(id) ? mat(STUBS.find(s => s.id === id)) : BANK[id];
 function update(q, ok) {
   const it = itm(q.id), th = st.th[q.sec] || 0, n = st.nth[q.sec] || 0;
-  const p = P(th, it.b), K = Math.max(0.15, 0.6 / Math.sqrt(1 + n / 4));
+  const p = P(th, it.b);
+  // XP: faqat to'g'ri javob uchun. 2 XP, darajangizdan qiyin savol (ehtimol < 50%) — 3 XP.
+  // Bugun allaqachon to'g'ri yechilgan savolni qayta yechish XP bermaydi (generator savollari har safar yangi).
+  let x = ok ? (p < 0.5 ? 3 : 2) : 0;
+  if (x && !isTpl(q.id)) { const d0 = dayStart(); if (st.hist.some(h => h.t >= d0 && h.id === q.id && xpOf(h) > 0)) x = 0; }
+  const K = Math.max(0.15, 0.6 / Math.sqrt(1 + n / 4));
   st.th[q.sec] = th + K * ((ok ? 1 : 0) - p);
   st.nth[q.sec] = n + 1;
   it.b -= 0.2 * ((ok ? 1 : 0) - p);
@@ -691,8 +732,10 @@ function update(q, ok) {
     it.S = ok ? it.S * (1.5 + 3 * (1 - R)) : Math.max(10 * MIN / DAY, it.S * 0.25);
   }
   it.last = now;
-  st.hist.push({ t: now, id: q.id, ok });
+  st.hist.push({ t: now, id: q.id, ok, x });
   if (st.hist.length > 3000) st.hist.splice(0, st.hist.length - 3000);
+  try { if (NATIVE) NATIVE.practiced(); } catch (e) {}
+  return x;
 }
 const dueList = () => Object.entries(st.it).filter(([id, it]) => it.S && Date.now() >= it.last + it.S * DAY && (BANK[id] || (isTpl(id) && STUBS.some(s => s.id === id)))).map(([id]) => isTpl(id) ? id : +id);
 function secP(sec, th) {
@@ -746,19 +789,24 @@ function renderHome() {
 // --- Kunlik reja
 const dayStart = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const cntDay = d => st.hist.filter(h => h.t >= d && h.t < d + DAY).length;
+const xpOf = h => h.x != null ? h.x : (h.ok ? 2 : 0);
+const xpDay = d => st.hist.reduce((s, h) => h.t >= d && h.t < d + DAY ? s + xpOf(h) : s, 0);
+const XP_PRESETS = [30, 50, 100, 200];
+const nearXP = v => XP_PRESETS.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+const goalXP = () => (st.plan && st.plan.xp) || 50;
 const daysLeft = () => st.plan && st.plan.date ? Math.round((new Date(st.plan.date + 'T00:00').getTime() - dayStart()) / DAY) : null;
 function streak() {
-  const thr = Math.max(5, Math.round(((st.plan && st.plan.goal) || 20) / 2));
+  const thr = Math.max(10, Math.round(goalXP() / 2));
   let d = dayStart(), k = 0;
-  if (cntDay(d) < thr) d -= DAY;
-  while (cntDay(d) >= thr && k < 400) { k++; d -= DAY; }
+  if (xpDay(d) < thr) d -= DAY;
+  while (xpDay(d) >= thr && k < 400) { k++; d -= DAY; }
   return k;
 }
 function renderDay() {
-  const goal = (st.plan && st.plan.goal) || 20, today = cntDay(dayStart()), pct = Math.min(100, Math.round(today / goal * 100));
+  const goal = goalXP(), today = xpDay(dayStart()), pct = Math.min(100, Math.round(today / goal * 100));
   $('dayRing').setAttribute('stroke-dasharray', `${pct} 100`); $('dayRing').setAttribute('stroke', pct >= 100 ? 'var(--ok)' : 'var(--acc)');
   $('dayPct').textContent = pct + '%';
-  $('dayTxt').textContent = pct >= 100 ? `Bugungi maqsad bajarildi ✓ (${today})` : `Bugun ${today} / ${goal} savol`;
+  $('dayTxt').textContent = pct >= 100 ? `Bugungi maqsad bajarildi ✓ (${today} XP)` : `Bugun ${today} / ${goal} XP`;
   const k = streak(), dl = daysLeft(), parts = [];
   if (k) parts.push(`🔥 ${k} kun ketma-ket`);
   if (dl === null) parts.push('«Reja» orqali imtihon sanasini kiriting');
@@ -771,11 +819,11 @@ function planHint() {
   const v = $('plDate').value, g = +$('plGoal').value;
   if (!v) { $('plHint').textContent = ''; return; }
   const n = Math.round((new Date(v + 'T00:00').getTime() - dayStart()) / DAY);
-  $('plHint').textContent = n > 0 ? `${n} kun × ${g} savol ≈ ${n * g} ta mashq savoli. Oxirgi 2 haftada har 2 kunda bitta toʻliq sinov tavsiya etiladi.` : 'Kelajakdagi sanani tanlang.';
+  $('plHint').textContent = n > 0 ? `${n} kun × ${g} XP. XP faqat toʻgʻri javob uchun beriladi (2–3 XP). Oxirgi 2 haftada har 2 kunda bitta toʻliq sinov tavsiya etiladi.` : 'Kelajakdagi sanani tanlang.';
 }
 $('planBtn').addEventListener('click', () => {
   $('plDate').min = new Date(Date.now() + DAY).toISOString().slice(0, 10);
-  $('plDate').value = (st.plan && st.plan.date) || ''; $('plGoal').value = String((st.plan && st.plan.goal) || 20);
+  $('plDate').value = (st.plan && st.plan.date) || ''; $('plGoal').value = String(goalXP());
   planHint(); $('plDlg').hidden = false; $('plDate').focus();
 });
 $('plDate').addEventListener('input', planHint); $('plGoal').addEventListener('change', planHint);
@@ -784,7 +832,7 @@ $('plSave').addEventListener('click', () => {
   const g = +$('plGoal').value, d = $('plDate').value || null, changedDate = !st.plan || st.plan.date !== d;
   st.plan = Object.assign({}, st.plan, { date: d });
   if (st.diag && changedDate) makePlan();
-  if (!strictNeed()) st.plan.goal = g; else if (!st.plan.goal) st.plan.goal = 20;
+  if (!lockActive()) st.plan.xp = g; else if (!st.plan.xp) st.plan.xp = 50;
   save(); $('plDlg').hidden = true; renderHome(); if (!$('vPlan').hidden) renderPlan();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('plDlg').hidden = true; });
@@ -826,7 +874,8 @@ function makePlan() {
     const focus = last ? [] : [order[(2 * w) % order.length], order[(2 * w + 1) % order.length]].filter((x, i, a) => x && a.indexOf(x) === i);
     weeks.push({ focus, exam: last ? 3 : (w % 2 === 1 ? 1 : 0), last });
   }
-  st.plan = Object.assign({}, st.plan, { goal: recGoal(f, dl), weeks, start: dayStart(), auto: true });
+  const rg = recGoal(f, dl);
+  st.plan = Object.assign({}, st.plan, { goal: rg, xp: lockActive() && st.plan && st.plan.xp ? st.plan.xp : nearXP(rg * 1.6), weeks, start: dayStart(), auto: true });
 }
 function weekIdx() { return st.plan && st.plan.start ? Math.floor((dayStart() - st.plan.start) / (7 * DAY)) : -1; }
 function weekFocus() { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; return w ? w.focus : []; }
@@ -846,8 +895,8 @@ function renderPlan() {
     const p = secP(sec, st.th[sec] || 0), x = d.secs[secCode(sec)] || [0, 0, []];
     return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))} <small>· diagnostika ${x[1]}/${x[0]}${x[2].length ? ' · xato: ' + esc(x[2].join(', ')) : ''}</small></span><span class="loss">−${l.toFixed(1)}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
   }).join('');
-  const goal = (st.plan && st.plan.goal) || 20, gap = Math.max(0, 86 - f.mid), top3 = lossBy().slice(0, 3);
-  $('plRec').innerHTML = `<p style="margin:0"><b>Kuniga ${goal} ta savol</b> (taxminan ${Math.round(goal * 1.1)} daqiqa)${dl !== null && dl > 0 ? `, imtihongacha ${dl} kun` : ''}.</p>
+  const goal = goalXP(), gap = Math.max(0, 86 - f.mid), top3 = lossBy().slice(0, 3);
+  $('plRec').innerHTML = `<p style="margin:0"><b>Kuniga ${goal} XP</b> (~${Math.round(goal / 2.3)} ta toʻgʻri javob, taxminan ${Math.round(goal / 2)} daqiqa)${dl !== null && dl > 0 ? `, imtihongacha ${dl} kun` : ''}.</p>
     <p class="note" style="margin-top:6px">${gap ? `Maqsadgacha ~${gap} ball. Eng koʻp ball yoʻqotilayotgan 3 boʻlim: ${top3.map(x => `${esc(short(x[0]))} (−${x[1].toFixed(0)})`).join(', ')} — ular birgalikda ~${top3.reduce((a, x) => a + x[1], 0).toFixed(0)} ball beradi.` : 'Prognoz maqsad darajasida. Asosiy vazifa — barqarorlik: haftada 2 ta toʻliq sinov va takrorlash.'}</p>
     <p class="note" style="margin-top:6px">Har kuni: avval «Takrorlash» (navbatdagi savollar), keyin adaptiv mashq — u bu haftaning fokus boʻlimlariga 2 barobar koʻp savol beradi.${dl === null ? ' <b>Imtihon sanasini kiriting</b> — haftalar soni shunga moslashadi.' : ''}</p>`;
   const wi = weekIdx(), start = st.plan.start;
@@ -1020,7 +1069,7 @@ function ansText(q, a) {
   if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${a[i] === '' ? '?' : q.R[a[i]]}`).join('; ');
   return a.map(i => q.L[i]).join(' → ');
 }
-const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
+const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}${quiz && quiz.xp && quiz.xp[i] ? `<span class="xpb">+${quiz.xp[i]} XP</span>` : ''}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
   (AI_ON ? `<button type="button" class="askai" data-ask="q" data-qi="${i}">${AI_IC}${ok ? 'AI-ustoz: chuqurroq tushuntir' : 'AI-ustoz: nega xato?'}</button>` : '');
 $('qAns').addEventListener('click', e => {
   const i = quiz.cur;
@@ -1044,7 +1093,7 @@ $('qNext').addEventListener('click', () => {
   if (!quiz.checked[i]) {
     if (quiz.ans[i] === null && q.t !== 'Y3') { $('qFb').innerHTML = '<p class="note" style="margin-top:10px">Avval javobni tanlang.</p>'; return; }
     if (q.t === 'Y3' && quiz.ans[i] === null) quiz.ans[i] = quiz.perm[i];
-    quiz.checked[i] = true; const okA = isRight(q, quiz.ans[i]); update(q, okA); save(); renderQ(); if (!okA) vib(); return;
+    quiz.checked[i] = true; const okA = isRight(q, quiz.ans[i]); (quiz.xp = quiz.xp || {})[i] = update(q, okA); save(); renderQ(); if (!okA) vib(); return;
   }
   if (i < quiz.items.length - 1) { quiz.cur++; renderQ(); window.scrollTo(0, 0); }
   else { const ok = quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, n = quiz.items.length, wasRev = quiz.mode === 'review';
@@ -1417,36 +1466,59 @@ $('themeBtn').addEventListener('click', () => {
   st.set.theme = dark ? 'light' : 'dark'; applySettings(); save();
 });
 
-// ---------- Qat'iy rejim: kunlik maqsad bajarilmaguncha ilova ekranga mahkamlanadi (faqat Android ilovada)
-let strictOn = false;
-try { strictOn = !!(NATIVE && NATIVE.isPinned()); } catch (e) {}
-const goalNow = () => ({ goal: (st.plan && st.plan.goal) || 20, done: cntDay(dayStart()) });
-const strictNeed = () => { const g = goalNow(); return !!(st.set.strict && NATIVE && g.done < g.goal); };
+// ---------- Qat'iy rejim (faqat Android ilovada). Qulf holatini Android tomoni saqlaydi va boshqaradi:
+// belgilangan vaqtda ilova ochiladi, shart bajarilguncha (kunlik XP maqsadi yoki +N XP) ekranga mahkamlanadi.
+let LK = { active: false };
+const lockActive = () => !!(NATIVE && LK.active);
+function readLock() { try { if (NATIVE) LK = JSON.parse(NATIVE.lockState()) || { active: false }; } catch (e) { LK = { active: false }; } }
+function pushStrict() {
+  if (!NATIVE) return;
+  const c = { on: !!st.set.strict, times: st.set.lockTimes || [], max: st.set.lockMax, skip: st.set.lockSkip, need: st.set.lockNeed };
+  try { LK = JSON.parse(NATIVE.setStrictConfig(JSON.stringify(c))) || LK; } catch (e) {}
+}
+const lockLeft = () => {
+  const xp = xpDay(dayStart());
+  return LK.need > 0 ? Math.max(0, LK.need - (xp - (LK.xp0 || 0))) : Math.max(0, goalXP() - xp);
+};
 function strictCheck() {
   if (!BANK.length && !st.hist.length) return;
-  const { goal, done } = goalNow(), need = strictNeed();
-  if (NATIVE) {
-    try { NATIVE.setDayStatus(dayKey(), done, goal); } catch (e) {}
-    if (need && !strictOn) {
-      strictOn = true; try { NATIVE.startStrict(); } catch (e) {}
-      setTimeout(() => { try { if (strictNeed() && !NATIVE.isPinned()) pinHelp(); } catch (e) {} }, 3000);
-    } else if (!need && strictOn) {
-      strictOn = false; try { NATIVE.stopStrict(); } catch (e) {}
-      if (st.set.strict) toast("✓ Bugungi maqsad bajarildi! Qat'iy rejim o'chdi — endi ilovadan chiqishingiz mumkin.", 6000);
-    }
-  }
+  const was = lockActive();
+  if (NATIVE) { try { NATIVE.setDayStatus(dayKey(), xpDay(dayStart()), goalXP()); } catch (e) {} readLock(); }
+  if (was && !lockActive()) toast('🔓 Qulf ochildi! Endi ilovadan bemalol chiqishingiz mumkin.', 6000);
   const bar = $('strictBar');
-  if (!st.set.strict || !NATIVE) { bar.hidden = true; return; }
-  bar.hidden = false; bar.classList.toggle('ok', !need);
-  $('strictIc').textContent = need ? '🔒' : '✅';
-  $('strictT').textContent = need ? `Qat'iy rejim: yana ${goal - done} ta savol` : "Bugungi maqsad bajarildi";
-  $('strictS').textContent = need ? `Kunlik maqsad ${goal} ta savol bajarilgach, ilovadan chiqish ochiladi.` : "Ilovadan bemalol chiqishingiz mumkin. Ertaga rejim yana yoqiladi.";
+  if (!NATIVE || !st.set.strict) { bar.hidden = true; return; }
+  bar.hidden = false; bar.classList.toggle('ok', !lockActive()); $('strictBtns').hidden = !lockActive();
+  if (lockActive()) {
+    $('strictIc').textContent = '🔒';
+    $('strictT').textContent = `Qulf faol: yana ${lockLeft()} XP`;
+    $('strictS').textContent = (LK.need > 0 ? `Qulf ${LK.need} XP to'plangach ochiladi. ` : `Qulf kunlik maqsad (${goalXP()} XP) bajarilgach ochiladi. `) +
+      (LK.max > 0 ? `Eng kechi bilan ${clk(Date.now() + LK.remainMs)} da avtomatik ochiladi.` : '');
+  } else {
+    const done = xpDay(dayStart()) >= goalXP();
+    $('strictIc').textContent = done ? '✅' : '🛡';
+    $('strictT').textContent = done ? 'Bugungi maqsad bajarildi' : "Qat'iy rejim yoqilgan";
+    $('strictS').textContent = (st.set.lockTimes || []).length ? (LK.next ? `Keyingi qulf: ${clk(LK.next)}` + (new Date(LK.next).getDate() !== new Date().getDate() ? ' (ertaga)' : '') + '.' : '') : "Qulf vaqti qo'shilmagan — Sozlamalarda vaqt qo'shing.";
+  }
 }
-function pinHelp() {
-  gDialog("Ilovani mahkamlash yoqilmagan", "Qat'iy rejim ishlashi uchun telefon sozlamalarida «Ilovani mahkamlash» (App pinning / Закрепление приложений) funksiyasini yoqing. Odatda u Sozlamalar → Xavfsizlik bo'limida bo'ladi.",
-    [{ t: 'Sozlamalarni ochish', cls: 'btn', fn: () => { try { NATIVE.openSecuritySettings(); } catch (e) {} } }, { t: 'Keyinroq' }]);
-}
-window.appResume = () => { try { if (NATIVE) strictOn = !!NATIVE.isPinned(); strictCheck(); if (!$('vHome').hidden) renderHome(); } catch (e) {} };
+setInterval(() => { if (NATIVE && st.set.strict) strictCheck(); }, 30000);
+window.appResume = () => { try { strictCheck(); if (!$('vHome').hidden) renderHome(); if (!$('vSettings').hidden) renderSettings(); } catch (e) {} };
+$('lkDial').addEventListener('click', () => { try { NATIVE.dialEmergency(); } catch (e) {} });
+// Favqulodda ochish: 3 soniya bosib turish + tasdiq
+(() => {
+  const btn = $('lkEmerg'), bar = btn.querySelector('i'); let t0 = 0, raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); t0 = 0; bar.style.width = '0'; };
+  const step = () => {
+    const k = Math.min(1, (Date.now() - t0) / 3000); bar.style.width = k * 100 + '%';
+    if (k < 1) { raf = requestAnimationFrame(step); return; }
+    stop();
+    gDialog('Favqulodda ochish', `Qulf hozir yechiladi. Bu holat hisobga olinadi (shu paytgacha: ${LK.emerg || 0} marta). Davom etasizmi?`, [
+      { t: 'Ha, ochish', cls: 'btn', fn: () => { try { LK = JSON.parse(NATIVE.emergencyUnlock()); } catch (e) {} strictCheck(); toast('Qulf favqulodda ochildi'); } },
+      { t: 'Yo\'q, mashqni davom ettiraman' }]);
+  };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); t0 = Date.now(); raf = requestAnimationFrame(step); });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+})();
 // Android «Orqaga» tugmasi: true — ilova ichida qaytildi, false — ilovadan chiqish mumkin
 window.appBack = () => {
   for (const id of ['gDlg', 'qDlg', 'plDlg', 'pDlg', 'sDlg']) if (!$(id).hidden) { $(id).hidden = true; return true; }
@@ -1456,39 +1528,80 @@ window.appBack = () => {
   }
   if (!$('vCode').hidden && !$('cRun').hidden) { $('cRun').hidden = true; $('cList').hidden = false; return true; }
   if ($('vHome').hidden) { renderHome(); show('vHome'); return true; }
-  return strictNeed();
+  readLock(); return lockActive();
 };
 
 // ---------- Sozlamalar ko'rinishi
 function segSet(id, v) { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === String(v))); }
+function segDis(id, d) { for (const b of $(id).querySelectorAll('button')) b.disabled = d; }
 function renderSettings() {
+  if (NATIVE) readLock();
   segSet('sTheme', st.set.theme); segSet('sScale', st.set.scale);
-  const locked = strictNeed();
-  $('sGoal').value = String((st.plan && st.plan.goal) || 20); $('sGoal').disabled = locked;
-  $('sGoalNote').textContent = locked ? "Qat'iy rejim faol: maqsadni bugungi maqsad bajarilgach o'zgartirish mumkin." : '';
+  const locked = lockActive();
+  segSet('sGoal', goalXP()); segDis('sGoal', locked);
+  $('sGoalNote').textContent = (locked ? "Qulf faol: maqsadni qulf ochilgach o'zgartirish mumkin. " : '') +
+    "XP faqat to'g'ri javob uchun: 2 XP, darajangizdan qiyin savol — 3 XP. Xato javob va bugun to'g'ri yechilgan savolni qayta yechish XP bermaydi.";
   $('sDate').value = (st.plan && st.plan.date) || ''; $('sDate').min = new Date(Date.now() + DAY).toISOString().slice(0, 10);
   $('sPracN').value = String(st.set.pracN || 10);
   $('sExplain').checked = st.set.explain; $('sGen').checked = st.set.gen; $('sTimer').checked = st.set.timer; $('sVib').checked = st.set.vib;
-  $('sStrict').checked = st.set.strict; $('sStrict').disabled = locked;
   $('sStrictGroup').hidden = !NATIVE; $('sRemGroup').hidden = !NATIVE;
+  // Qat'iy rejim
+  $('sStrict').checked = st.set.strict; $('sStrict').disabled = locked;
+  const times = st.set.lockTimes || [];
+  $('sTimes').innerHTML = times.length ? times.map((t, i) => `<div class="tl">⏰ <span>${esc(t)}</span><button type="button" data-i="${i}" aria-label="${esc(t)} ni o'chirish"${locked ? ' disabled' : ''}>🗑</button></div>`).join('')
+    : `<p class="note" style="margin:0">Hali vaqt qo'shilmagan.</p>`;
+  $('sTimeAdd').disabled = locked || times.length >= 12;
+  segSet('sNeed', st.set.lockNeed); segDis('sNeed', locked);
+  $('sNeedNote').textContent = st.set.lockNeed > 0 ? `Har bir qulfda ${st.set.lockNeed} XP to'plash kerak (kunlik maqsad bajarilgan bo'lsa ham).` : "Kunlik maqsad allaqachon bajarilgan bo'lsa, qulf yoqilmaydi.";
+  segSet('sMax', st.set.lockMax); segDis('sMax', locked);
+  $('sMaxNote').textContent = st.set.lockMax > 0 ? `Qulf ${st.set.lockMax} daqiqadan keyin, shart bajarilmagan bo'lsa ham, o'zi ochiladi.` : "Cheksiz: qulf faqat shart bajarilgach ochiladi. Favqulodda ochish va 112 ga qo'ng'iroq baribir ishlaydi.";
+  segSet('sSkip', st.set.lockSkip);
+  $('pOverlay').classList.toggle('ok', !!LK.overlay); $('pOverlayBtn').hidden = !!LK.overlay;
+  $('pExact').classList.toggle('ok', !!LK.exact); $('pExactRow').hidden = !!LK.exact && (NINFO.sdk || 0) < 31; $('pExactBtn').hidden = !!LK.exact;
+  $('sLockNow').disabled = !st.set.strict || locked;
+  $('sLockInfo').textContent = locked ? `Qulf faol: yana ${lockLeft()} XP.` : (st.set.strict ? "Qulfni hozir yoqish (sinab ko'rish yoki o'zingizni majburlash uchun)." : "Avval Qat'iy rejimni yoqing.") +
+    (LK.emerg ? ` Favqulodda ochishlar: ${LK.emerg} marta.` : '');
   $('sRem').checked = st.set.rem; $('sRemT').value = st.set.remT || '19:00';
   $('sVer').textContent = NINFO.versionName ? 'v' + NINFO.versionName : 'veb-versiya';
   $('sAbout').textContent = `Savollar bazasi: ${BANK.length} ta savol va ${STUBS.length} ta generator shabloni. Javoblar soni: ${st.hist.length}. ` +
     (NATIVE ? `Natijalar telefon xotirasida saqlanadi va yangi versiya o'rnatilganda ham qoladi. ${NINFO.model ? 'Qurilma: ' + NINFO.model + '.' : ''}` : "Natijalar shu brauzerda saqlanadi.");
 }
-$('sTheme').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.set.theme = b.dataset.v; applySettings(); save(); renderSettings(); });
-$('sScale').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.set.scale = +b.dataset.v; applySettings(); save(); renderSettings(); });
-$('sGoal').addEventListener('change', () => { if (strictNeed()) { renderSettings(); return; } st.plan = Object.assign({}, st.plan, { goal: +$('sGoal').value }); save(); renderSettings(); toast('Kunlik maqsad: ' + $('sGoal').value + ' ta savol'); });
-$('sDate').addEventListener('change', () => { st.plan = Object.assign({}, st.plan, { date: $('sDate').value || null }); if (st.diag) { const g = st.plan.goal; makePlan(); if (g) st.plan.goal = g; } save(); toast('Imtihon sanasi saqlandi'); });
+const segClick = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; fn(b.dataset.v); save(); renderSettings(); });
+segClick('sTheme', v => { st.set.theme = v; applySettings(); });
+segClick('sScale', v => { st.set.scale = +v; applySettings(); });
+segClick('sGoal', v => { if (lockActive()) return; st.plan = Object.assign({}, st.plan, { xp: +v }); toast(`Kunlik maqsad: ${v} XP`); });
+segClick('sNeed', v => { if (lockActive()) return; st.set.lockNeed = +v; pushStrict(); });
+segClick('sMax', v => { if (lockActive()) return; st.set.lockMax = +v; pushStrict(); });
+segClick('sSkip', v => { st.set.lockSkip = +v; pushStrict(); });
+$('sDate').addEventListener('change', () => { st.plan = Object.assign({}, st.plan, { date: $('sDate').value || null }); if (st.diag) { const g = st.plan.xp; makePlan(); if (g) st.plan.xp = g; } save(); toast('Imtihon sanasi saqlandi'); });
 $('sPracN').addEventListener('change', () => { st.set.pracN = +$('sPracN').value; save(); });
 for (const [id, k] of [['sExplain', 'explain'], ['sGen', 'gen'], ['sTimer', 'timer'], ['sVib', 'vib']]) $(id).addEventListener('change', () => { st.set[k] = $(id).checked; save(); });
 $('sStrict').addEventListener('change', () => {
-  if (!$('sStrict').checked && strictNeed()) { $('sStrict').checked = true; return; }
+  if (!$('sStrict').checked && lockActive()) { $('sStrict').checked = true; return; }
   if ($('sStrict').checked) {
-    gDialog("Qat'iy rejimni yoqasizmi?", `Bugungi maqsad (${goalNow().goal} ta savol) bajarilmaguncha ilovadan chiqib bo'lmaydi va maqsadni o'zgartirib bo'lmaydi. Ekran odatdagidek o'chadi. Har kuni avtomatik yoqiladi.`,
-      [{ t: 'Ha, yoqish', cls: 'btn', fn: () => { st.set.strict = true; save(); renderSettings(); } }, { t: 'Bekor qilish', fn: () => { $('sStrict').checked = false; } }]);
-  } else { st.set.strict = false; save(); renderSettings(); }
+    const ts = (st.set.lockTimes || []).join(', ') || "(vaqt qo'shilmagan)";
+    gDialog("Qat'iy rejimni yoqasizmi?", `Har kuni ${ts} da ilova ochiladi va shart bajarilmaguncha undan chiqib bo'lmaydi. Qulf faol paytda rejimni o'chirib, maqsadni kamaytirib bo'lmaydi. Ekran odatdagidek o'chadi.`,
+      [{ t: 'Ha, yoqish', cls: 'btn', fn: () => { st.set.strict = true; pushStrict(); save(); renderSettings(); if (!LK.overlay) toast("Ilova o'zi ochilishi uchun «Boshqa ilovalar ustidan» ruxsatini bering", 6000); } },
+       { t: 'Bekor qilish', fn: () => { $('sStrict').checked = false; } }]);
+  } else { st.set.strict = false; pushStrict(); save(); renderSettings(); }
 });
+$('sTimeAdd').addEventListener('click', () => {
+  const v = $('sTimeNew').value; if (!/^\d{2}:\d{2}$/.test(v) || lockActive()) return;
+  const ts = new Set(st.set.lockTimes || []); ts.add(v); st.set.lockTimes = [...ts].sort().slice(0, 12);
+  pushStrict(); save(); renderSettings(); toast(`Qulf vaqti qo'shildi: ${v}`);
+});
+$('sTimes').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b || lockActive()) return;
+  st.set.lockTimes = (st.set.lockTimes || []).filter((_, i) => i !== +b.dataset.i); pushStrict(); save(); renderSettings();
+});
+$('sLockNow').addEventListener('click', () => {
+  if (!st.set.strict) return;
+  gDialog('Qulfni hozir yoqasizmi?', st.set.lockNeed > 0 ? `${st.set.lockNeed} XP to'plamaguncha ilovadan chiqib bo'lmaydi.` : `Kunlik maqsad (${goalXP()} XP) bajarilmaguncha ilovadan chiqib bo'lmaydi.`, [
+    { t: 'Ha, qulflash', cls: 'btn', fn: () => { try { LK = JSON.parse(NATIVE.lockNow()); } catch (e) {} strictCheck(); renderSettings(); if (!lockActive()) toast("Bugungi maqsad bajarilgan — qulf kerak emas"); } },
+    { t: 'Bekor qilish' }]);
+});
+$('pOverlayBtn').addEventListener('click', () => { try { NATIVE.openOverlaySettings(); } catch (e) {} });
+$('pExactBtn').addEventListener('click', () => { try { NATIVE.openExactAlarmSettings(); } catch (e) {} });
 $('sPinBtn').addEventListener('click', () => { try { NATIVE.openSecuritySettings(); } catch (e) {} });
 function remApply() { const [h, m] = (st.set.remT || '19:00').split(':').map(Number); try { NATIVE.setReminder(!!st.set.rem, h || 0, m || 0); } catch (e) {} }
 $('sRem').addEventListener('change', () => { st.set.rem = $('sRem').checked; save(); remApply(); if (st.set.rem) toast('Eslatma har kuni ' + st.set.remT + ' da keladi'); });
@@ -1522,6 +1635,8 @@ $('sReset').addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('gDlg').hidden = true; });
 applySettings();
+// Avtomatik sinovlar uchun ichki holatga kirish
+window.__i86 = { get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome };
 
 // --- Navigatsiya
 document.addEventListener('click', e => {
@@ -1541,6 +1656,7 @@ renderHome();
 Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r => r.json()), fetch('lessons.json').then(r => r.json())]).then(([b, t, l]) => {
   BANK = b; TRACES = t; LESSONS = l; buildIndex(); renderHome(); renderCodeList(); renderFind();
   if (NATIVE && st.set.rem) remApply();
+  if (NATIVE) { pushStrict(); strictCheck(); }
 }).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab boʻlmadi. Sahifani yangilang.</p>'; });
 
 // AI-ustoz imkoniyati (Claude ichida ochilganda)
