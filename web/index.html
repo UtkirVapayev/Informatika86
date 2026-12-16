@@ -123,6 +123,12 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .qt{font-size:18px;font-weight:500;margin:12px 0 16px;white-space:pre-wrap}
 .qt pre,.md pre{font-size:14px;line-height:1.55;background:var(--codebg);color:var(--codeink);border-radius:10px;padding:12px 14px;margin:10px 0 0;overflow-x:auto;white-space:pre}
 .opts{display:grid;gap:10px}
+.fig{margin:12px 0 4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;justify-content:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;max-height:340px}
+.opts.pic{grid-template-columns:1fr 1fr}
+.opt.pic{flex-direction:column;align-items:stretch;padding:8px}
+.opt.pic .osvg{background:#fff;border-radius:8px;display:flex;justify-content:center;padding:4px}
+.opt.pic .osvg svg{width:100%;height:auto;max-height:150px}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:500;white-space:pre-wrap}
 .opt:hover:not(:disabled){border-color:var(--acc)}
 .opt span{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:var(--surface2);font:700 14px "JetBrains Mono",monospace}
@@ -1053,10 +1059,10 @@ function buildPractice() {
 }
 
 // --- Savol ko'rinishi
-function qHtml(t) {
+function qHtml(t, pre) {
   const lines = t.split('\n');
   const codey = l => /[;{}=]|print\(|console\.|for |while |if |def |let |const /.test(l);
-  if (lines.length >= 2 && lines.slice(1).some(codey)) {
+  if (lines.length >= 2 && (pre || lines.slice(1).some(codey))) {
     return esc(lines[0]) + '<pre>' + esc(lines.slice(1).join('\n').replace(/^\n+|\s+$/g, '')) + '</pre>';
   }
   return esc(t);
@@ -1066,7 +1072,7 @@ function startQuiz(mode) {
   if (!isPrem() && mode === 'exam' && st.exams.length >= (SHOP.free.exams || 1)) { paywall('exam'); return; }
   if (!isPrem() && !EX(mode) && freeLeft() <= 0) { paywall('daily'); return; }
   let items = mode === 'diag' ? buildDiag() : mode === 'exam' ? buildExam() : mode === 'review' ? shuffle(dueList()).slice(0, 20).map(byId).filter(Boolean) : mode === 'calc' ? buildCalc() : buildPractice();
-  quiz = { mode, items, cur: 0, ans: items.map(() => null), perm: items.map(q => q.t === 'Y1' ? shuffle([0, 1, 2, 3].slice(0, q.o.length)) : q.t === 'Y2' ? shuffle(q.R.map((_, i) => i)) : shuffle(q.L.map((_, i) => i))),
+  quiz = { mode, items, cur: 0, ans: items.map(() => null), perm: items.map(q => q.t === 'Y1' ? (q.os ? q.o.map((_, i) => i) : shuffle([0, 1, 2, 3].slice(0, q.o.length))) : q.t === 'Y2' ? shuffle(q.R.map((_, i) => i)) : shuffle(q.L.map((_, i) => i))),
            checked: items.map(() => false), t0: Date.now(), started: !EX(mode) };
   show('vQuiz');
   $('qTimer').textContent = ''; $('qGridBtn').hidden = !EX(mode); $('qEnd').textContent = EX(mode) ? 'Yakunlash' : 'Chiqish';
@@ -1117,13 +1123,14 @@ function renderQ() {
   $('qCount').textContent = `${String(i + 1).padStart(2, '0')} / ${quiz.items.length}`;
   $('qProg').style.width = (quiz.ans.filter(x => x !== null).length / quiz.items.length * 100) + '%';
   $('qTag').innerHTML = `<span>${secCode(q.sec)} · ${esc(short(q.sec))}</span><span>${TYPE[q.t]}</span>` + (q.real ? `<span class="real">${esc(q.src)}</span>` : '') + (q.gen ? '<span class="gen">∞ generator</span>' : '');
-  $('qText').innerHTML = qHtml(q.q);
+  $('qText').innerHTML = qHtml(q.q, q.pre) + (q.h ? `<p class="note" style="margin-top:8px;font-weight:400">${esc(q.h)}</p>` : '') + (q.svg ? `<div class="fig" role="img" aria-label="Savol rasmi">${q.svg}</div>` : '');
   const perm = quiz.perm[i];
   if (exam && q.t === 'Y3' && a === null) quiz.ans[i] = perm.slice();
   if (q.t === 'Y1') {
-    $('qAns').innerHTML = '<div class="opts" role="radiogroup" aria-labelledby="qText">' + perm.map((oi, k) => {
-      let cls = ''; if (done) cls = oi === q.a ? ' right' : (a === oi ? ' wrong' : '');
-      return `<button type="button" class="opt${cls}" role="radio" aria-checked="${a === oi}" data-o="${oi}" ${done ? 'disabled' : ''}><span>${'ABCD'[k]}</span>${esc(q.o[oi])}</button>`;
+    const pic = !!q.os;
+    $('qAns').innerHTML = `<div class="opts${pic ? ' pic' : ''}" role="radiogroup" aria-labelledby="qText">` + perm.map((oi, k) => {
+      let cls = pic ? ' pic' : ''; if (done) cls += oi === q.a ? ' right' : (a === oi ? ' wrong' : '');
+      return `<button type="button" class="opt${cls}" role="radio" aria-checked="${a === oi}" data-o="${oi}" ${done ? 'disabled' : ''}><span>${'ABCD'[k]}</span>${pic ? `<div class="osvg">${q.os[oi]}</div>` : esc(q.o[oi])}</button>`;
     }).join('') + '</div>';
   } else if (q.t === 'Y2') {
     const cur = a || q.L.map(() => '');
@@ -1213,7 +1220,7 @@ function finishExam() {
     return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))}</span><span class="p" style="color:${col(p)}">${ok}/${rs.length}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
   }).join('');
   $('rReview').innerHTML = res.map((r, k) => ({ r, k })).filter(x => !x.r.ok).map(({ r, k }) =>
-    `<div class="rv"><div class="h"><span>#${k + 1} · ${secCode(r.q.sec)}</span><span>${r.a === null ? 'javobsiz' : '✗ xato'}</span></div><div class="q">${esc(r.q.q.slice(0, 400))}</div><div class="a">Toʻgʻri javob: ${esc(rightText(r.q))}</div>${r.q.e ? `<div class="e">${esc(r.q.e)}</div>` : ''}${r.q.m ? `<div class="e">Manba: ${esc(r.q.m)}</div>` : ''}${AI_ON ? `<button type="button" class="askai" data-ask="r" data-qi="${k}">${AI_IC}AI-ustoz: tushuntir</button>` : ''}</div>`).join('') || '<p class="note">Xato yoʻq!</p>';
+    `<div class="rv"><div class="h"><span>#${k + 1} · ${secCode(r.q.sec)}</span><span>${r.a === null ? 'javobsiz' : '✗ xato'}</span></div><div class="q">${esc(r.q.q.slice(0, 400))}</div>${r.q.svg ? `<div class="fig">${r.q.svg}</div>` : ''}${r.q.os ? `<div class="fig">${r.q.os[r.q.a]}</div>` : ''}<div class="a">Toʻgʻri javob: ${esc(rightText(r.q))}</div>${r.q.e ? `<div class="e">${esc(r.q.e)}</div>` : ''}${r.q.m ? `<div class="e">Manba: ${esc(r.q.m)}</div>` : ''}${AI_ON ? `<button type="button" class="askai" data-ask="r" data-qi="${k}">${AI_IC}AI-ustoz: tushuntir</button>` : ''}</div>`).join('') || '<p class="note">Xato yoʻq!</p>';
   quiz = null; show('vResult');
 }
 
@@ -1823,7 +1830,7 @@ $('sReset').addEventListener('click', () => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('gDlg').hidden = true; });
 applySettings();
 // Avtomatik sinovlar uchun ichki holatga kirish
-window.__i86 = { get LIC() { return LIC; }, devId, decodeLic, freeLeft, get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome };
+window.__i86 = { get LIC() { return LIC; }, devId, decodeLic, freeLeft, get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome, renderQ };
 
 
 // =====================================================================
