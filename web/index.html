@@ -398,7 +398,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
       <div id="ownBody"><p class="note">Yuklanmoqda…</p></div>
     </div>
     <p class="sync" id="syncTxt" hidden></p>
-    <p class="note" style="margin-top:14px">Prototip. Savollar: real imtihon (kuzgi 2025–2026), tekshirilgan baza va original savollar. Hisob-kitob savollari generatorda yaratiladi, javoblari kod bilan hisoblanadi.</p>
+    <p class="note" style="margin-top:14px">Savollar attestatsiya spetsifikatsiyasi va darsliklar asosida tuzilgan original savollar. Hisob-kitob savollari generatorda yaratiladi, javoblari kod bilan hisoblanadi.</p>
   </div>
 </section>
 
@@ -753,9 +753,9 @@ const P = (th, b) => 1 / (1 + Math.exp(-(th - b)));
 const isTpl = id => typeof id === 'string' && id.startsWith('g-');
 const itm = id => st.it[id] || (st.it[id] = { b: (BANK[id] || {}).real ? 0.3 : 0, n: 0, c: 0, S: 0, last: 0 });
 const STUBS = window.GEN ? GEN.names.map(n => ({ id: 'g-' + n, sec: GEN.meta[n][0], real: false, tpl: n })) : [];
-const pool = sec => BANK.filter(q => q.sec === sec).concat(st.set.gen ? STUBS.filter(q => q.sec === sec) : []);
+const pool = sec => BANK.filter(q => q.sec === sec && !q.hide).concat(st.set.gen ? STUBS.filter(q => q.sec === sec) : []);
 const mat = x => x && x.tpl && !x.q ? GEN.make(x.tpl) : x;
-const byId = id => isTpl(id) ? mat(STUBS.find(s => s.id === id)) : BANK[id];
+const byId = id => isTpl(id) ? mat(STUBS.find(s => s.id === id)) : (BANK[id] && BANK[id].hide && BANK[id].by != null ? BANK[BANK[id].by] : BANK[id]);
 function update(q, ok) {
   const it = itm(q.id), th = st.th[q.sec] || 0, n = st.nth[q.sec] || 0;
   const p = P(th, it.b);
@@ -781,7 +781,7 @@ function update(q, ok) {
   try { if (NATIVE) NATIVE.practiced(); } catch (e) {}
   return x;
 }
-const dueList = () => Object.entries(st.it).filter(([id, it]) => it.S && Date.now() >= it.last + it.S * DAY && (BANK[id] || (isTpl(id) && STUBS.some(s => s.id === id)))).map(([id]) => isTpl(id) ? id : +id);
+const dueList = () => Object.entries(st.it).filter(([id, it]) => it.S && Date.now() >= it.last + it.S * DAY && ((BANK[id] && !BANK[id].hide) || (isTpl(id) && STUBS.some(s => s.id === id)))).map(([id]) => isTpl(id) ? id : +id);
 function secP(sec, th) {
   const items = pool(sec);
   return items.reduce((s, q) => s + P(th, st.it[q.id] ? st.it[q.id].b : (q.real ? 0.3 : 0)), 0) / items.length;
@@ -971,7 +971,7 @@ function pick(sec, n, avoid) {
 function buildExam() {
   const avoid = new Set(), out = [];
   for (const [sec, q] of SECS) {
-    const real = shuffle(BANK.filter(x => x.sec === sec && x.real)).slice(0, Math.ceil(q / 2));
+    const real = shuffle(BANK.filter(x => x.sec === sec && x.real && !x.hide)).slice(0, Math.ceil(q / 2));
     real.forEach(x => avoid.add(x.id));
     const rest = pick(sec, q - real.length, avoid); rest.forEach(x => avoid.add(x.id));
     out.push(...shuffle([...real, ...rest]));
@@ -983,11 +983,11 @@ function buildDiag() {
   const out = [];
   for (const [sec] of SECS) {
     const n = DQ[sec.split('.')[0]], used = new Set(), list = [];
-    const real = shuffle(BANK.filter(q => q.sec === sec && q.real && q.t === 'Y1')).slice(0, Math.ceil(n / 2));
+    const real = shuffle(BANK.filter(q => q.sec === sec && q.real && !q.hide && q.t === 'Y1')).slice(0, Math.ceil(n / 2));
     real.forEach(q => { list.push(q); used.add(q.id); });
     const stubs = shuffle(STUBS.filter(x => x.sec === sec)).slice(0, Math.min(2, n - list.length - 1 >= 0 ? Math.max(1, Math.floor(n / 3)) : 0));
     stubs.forEach(x => { const q = mat(x); if (q && list.length < n) { list.push(q); used.add(x.id); } });
-    list.push(...shuffle(BANK.filter(q => q.sec === sec && !used.has(q.id) && q.t === 'Y1')).slice(0, n - list.length));
+    list.push(...shuffle(BANK.filter(q => q.sec === sec && !q.hide && !used.has(q.id) && q.t === 'Y1')).slice(0, n - list.length));
     out.push(...list);
   }
   return shuffle(out);
@@ -1050,7 +1050,7 @@ function startQuiz(mode) {
   if (mode === 'exam') {
     $('qIntro').hidden = false; $('qBody').hidden = true;
     const real = items.filter(q => q.real).length;
-    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: imtihon</div><h2 style="margin-top:4px">Real formatdagi sinov</h2><p class="note" style="margin-top:6px">50 savol, 120 daqiqa, har toʻgʻri javob 2 ball. Test turlari: yagona javob, moslashtirish, ketma-ketlik. Oldingi savollarga qaytish mumkin. ${real} ta savol real imtihondan.</p><div class="secs">${SECS.map(([s, q]) => `<span>${esc(short(s))}</span><span>${q}</span>`).join('')}</div></div><button class="btn" type="button" id="qStart">Boshlash</button>`;
+    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: imtihon</div><h2 style="margin-top:4px">Real formatdagi sinov</h2><p class="note" style="margin-top:6px">50 savol, 120 daqiqa, har toʻgʻri javob 2 ball. Test turlari: yagona javob, moslashtirish, ketma-ketlik. Oldingi savollarga qaytish mumkin. Savollar spetsifikatsiya asosida tuzilgan.</p><div class="secs">${SECS.map(([s, q]) => `<span>${esc(short(s))}</span><span>${q}</span>`).join('')}</div></div><button class="btn" type="button" id="qStart">Boshlash</button>`;
     $('qCount').textContent = '50 savol'; $('qStart').addEventListener('click', () => { quiz.started = true; quiz.t0 = Date.now(); $('qIntro').hidden = true; $('qBody').hidden = false; startTimer(); renderGrid(); renderQ(); });
     return;
   }
@@ -1710,7 +1710,7 @@ function renderSettings() {
     (LK.emerg ? ` Favqulodda ochishlar: ${LK.emerg} marta.` : '');
   $('sRem').checked = st.set.rem; $('sRemT').value = st.set.remT || '19:00';
   $('sVer').textContent = NINFO.versionName ? 'v' + NINFO.versionName : 'veb-versiya';
-  $('sAbout').textContent = `Savollar bazasi: ${BANK.length} ta savol va ${STUBS.length} ta generator shabloni. Javoblar soni: ${st.hist.length}. ` +
+  $('sAbout').textContent = `Savollar bazasi: ${BANK.filter(q => !q.hide).length} ta savol va ${STUBS.length} ta generator shabloni. Javoblar soni: ${st.hist.length}. ` +
     (NATIVE ? `Natijalar telefon xotirasida saqlanadi va yangi versiya o'rnatilganda ham qoladi. ${NINFO.model ? 'Qurilma: ' + NINFO.model + '.' : ''}` : "Natijalar shu brauzerda saqlanadi.");
 }
 const segClick = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; fn(b.dataset.v); save(); renderSettings(); });
@@ -1804,7 +1804,11 @@ document.addEventListener('click', e => {
 renderHome();
 fetch('shop.json').then(r => r.ok ? r.json() : null).then(j => { if (j) SHOP = Object.assign(SHOP, j, { free: Object.assign({}, SHOP.free, j.free || {}) }); }).catch(() => {}).finally(() => { try { refreshLic(); if (!$('vPremium').hidden) renderPremium(); } catch (e) {} });
 Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r => r.json()), fetch('lessons.json').then(r => r.json())]).then(([b, t, l]) => {
-  BANK = b; TRACES = t; LESSONS = l; buildIndex(); renderHome(); renderCodeList(); renderFind();
+  BANK = b; TRACES = t; LESSONS = l;
+  // Qayta yozilgan savollar: eski savolning takrorlash holati yangisiga o'tkaziladi
+  let mv = 0; for (const q of BANK) if (q.hide && q.by != null && st.it[q.id] && !st.it[q.by]) { st.it[q.by] = Object.assign({}, st.it[q.id], { b: 0 }); mv++; }
+  if (mv) save();
+  buildIndex(); renderHome(); renderCodeList(); renderFind();
   if (NATIVE && st.set.rem) remApply();
   if (NATIVE) { pushStrict(); strictCheck(); }
 }).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab boʻlmadi. Sahifani yangilang.</p>'; });

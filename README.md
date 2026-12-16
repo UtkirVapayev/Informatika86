@@ -49,7 +49,9 @@ odi kerak bo'ladi.
 **Settings → Pages → Source: GitHub Actions** yoqilsa, `web/` o'zgarishida sayt `https://<foydalanuvchi>.github.io/<repo>/` manziliga joylanadi. Android ilova uchun bu shart emas.
 
 ## Savollar bazasi
-1503 ta savol (9 bo'lim, Y1/Y2/Y3) + 24 ta generator shabloni. Hisob-kitob savollari va kod natijalari dasturiy tekshirilgan.
+Faol savollar: 1503 ta (9 bo'lim, Y1/Y2/Y3) + 24 ta generator shabloni. Hisob-kitob savollari va kod natijalari dasturiy tekshirilgan.
+
+Mualliflik huquqi: eski to'plamlardan (313) va real imtihondan (34) olingan savollar `hide: true` bilan yashirilgan va ilovada ko'rsatilmaydi. Ularning o'rniga 347 ta qayta yozilgan original savol qo'shilgan (`src: "Qayta yozilgan (Claude)"`, `rw` — almashtirilgan savol id'si, eski savolda `by` — yangi savol id'si). Id'lar o'zgarmaydi, foydalanuvchi natijalari saqlanadi. Qayta yozilgan savollar inson ekspert tekshiruvidan o'tishi kerak.
 
 ## Litsenziyalar
 Shriftlar: IBM Plex Sans, JetBrains Mono — SIL Open Font License (`web/fonts/`).
