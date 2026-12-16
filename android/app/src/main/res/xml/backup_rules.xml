@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google zaxira nusxasi: natijalar fayli va WebView ma'lumotlari -->
+<full-backup-content>
+    <include domain="file" path="state.json" />
+    <include domain="root" path="app_webview/" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

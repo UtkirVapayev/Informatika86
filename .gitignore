@@ -5,3 +5,6 @@ android/local.properties
 *.jks
 *.keystore
 .DS_Store
+
+# Doimiy (sideload) imzo kaliti ataylab repoda saqlanadi — yangilanishda ma'l umotlar saqlanishi uchun
+!android/app/signing/sideload.jks

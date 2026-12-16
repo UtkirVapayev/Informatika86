@@ -3,7 +3,7 @@ name: Android ilovani yig'ish (APK / AAB)
 on:
   push:
     branches: [main]
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', 'web/**', '.github/workflows/android.yml']
     tags: ['v*']
   workflow_dispatch:
 
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERSION_CODE: ${{ github.run_number }}
-      VERSION_NAME: 0.1.${{ github.run_number }}
+      VERSION_NAME: 0.2.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,8 +47,10 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          gradle --no-daemon assembleDebug
-          if [ -n "$KEYSTORE_FILE" ]; then gradle --no-daemon assembleRelease bundleRelease; fi
+          gradle --no-daemon assembleRelease
+          if [ -n "$KEYSTORE_FILE" ]; then gradle --no-daemon bundleRelease; fi
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/*.apk "../dist/Informatika86-v${VERSION_NAME}.apk"
 
       - name: Imzo barmoq izi (assetlinks.json uchun)
         if: env.KEYSTORE_FILE != ''
@@ -61,15 +63,21 @@ jobs:
         with:
           name: informatika86-android-${{ github.run_number }}
           path: |
-            android/app/build/outputs/apk/debug/*.apk
-            android/app/build/outputs/apk/release/*.apk
+            dist/*.apk
             android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 
-      - name: Reliz (faqat v* teg bo'lsa)
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Har bir yig'ish GitHub Releases'ga chiqadi: telefondan APK ni to'g'ridan-to'g'ri yuklab olish mumkin
+      - name: Reliz (APK ni Releases sahifasiga joylash)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', env.VERSION_NAME) }}
+          name: Informatika 86+ ${{ env.VERSION_NAME }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            Telefonga o'rnatish: quyidagi **Informatika86-v${{ env.VERSION_NAME }}.apk** faylini yuklab oling va oching.
+            Eski versiya ustiga o'rnatiladi — natijalaringiz saqlanib qoladi.
           files: |
-            android/app/build/outputs/apk/release/*.apk
-            android/app/build/outputs/bundle/release/*.aab
+            dist/*.apk

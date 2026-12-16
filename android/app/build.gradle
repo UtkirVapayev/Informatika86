@@ -2,10 +2,6 @@ plugins {
     id 'com.android.application'
 }
 
-def twaHost = project.findProperty('twaHost') ?: 'utkirvapayev.github.io'
-def twaPath = project.findProperty('twaPath') ?: '/Informatika86/'
-def launchUrl = "https://${twaHost}${twaPath}?source=twa"
-
 android {
     namespace 'uz.informatika86.app'
     compileSdk 34
@@ -14,24 +10,21 @@ android {
         applicationId 'uz.informatika86.app'
         minSdk 21
         targetSdk 34
+        // Har bir yig'ishda versiya raqami oshadi — yangi APK eskisining ustiga o'rnatiladi
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
-        versionName System.getenv('VERSION_NAME') ?: '0.1.0'
-
-        manifestPlaceholders = [
-            hostName       : twaHost,
-            pathPrefix     : twaPath,
-            defaultUrl     : launchUrl,
-            launcherName   : 'Informatika 86+',
-            themeColor     : '#0A1222',
-            backgroundColor: '#0A1222'
-        ]
-        resValue 'string', 'app_name', 'Informatika 86+'
-        // Digital Asset Links: sayt bilan ilova bog'liqligi (manzil satrini yashirish uchun)
-        resValue 'string', 'asset_statements', """[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://${twaHost}"}}]"""
+        versionName System.getenv('VERSION_NAME') ?: '0.2.0'
     }
 
     signingConfigs {
-        release {
+        // Doimiy kalit: barcha APK lar bir xil imzolanadi, shuning uchun yangilanishda ma'lumotlar saqlanadi.
+        // Play Market uchun alohida kalit Secrets orqali beriladi (KEYSTORE_FILE).
+        sideload {
+            storeFile file('signing/sideload.jks')
+            storePassword 'i86sideload'
+            keyAlias 'informatika86'
+            keyPassword 'i86sideload'
+        }
+        play {
             def ks = System.getenv('KEYSTORE_FILE')
             if (ks) {
                 storeFile file(ks)
@@ -43,9 +36,19 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.sideload
+        }
         release {
             minifyEnabled false
-            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.play : signingConfigs.sideload
+        }
+    }
+
+    // Veb-ilova (../../web) APK ichiga assets/www sifatida joylanadi
+    sourceSets {
+        main {
+            assets.srcDirs += ["$buildDir/generated/webassets"]
         }
     }
 
@@ -55,6 +58,14 @@ android {
     }
 }
 
+tasks.register('copyWebAssets', Copy) {
+    from "${rootDir}/../web"
+    into "$buildDir/generated/webassets/www"
+    exclude 'sw.js'
+}
+preBuild.dependsOn 'copyWebAssets'
+
 dependencies {
-    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
 }
