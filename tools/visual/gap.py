@@ -11,7 +11,7 @@ SEC_SLOTS = {'1': 3, '2': 7, '3': 8, '4': 8, '5': 5, '6': 2, '7': 2, '9': 5, '10
 
 # (bo'lim, mavzu, baza regex, darslar sarlavhasi regex, rasm turi yoki '', 2026 rasmli namunada bormi)
 S = [
- ('1', "Axborot tushunchasi va xossalari", r"axborot(ning)? (xossa|turlari|tushuncha)|ma.lumot.*bilim", r"axborot va|informatika fani|axborot tushun", '', 0),
+ ('1', "Axborot tushunchasi va xossalari", r"axborot(ning)? (xossa|turlari|tushuncha)|ma.lumot.*bilim|axborotning qaysi xossa|axborot jarayon|qaysi jarayon", r"axborot va|informatika fani|axborot tushun", '', 0),
  ('1', "O'lchov birliklari, hajmni hisoblash", r"\bbayt|kilobayt|megabayt|\bkb\b|\bmb\b|gigabayt|bit\b", r"o.lchov birlik", '', 0),
  ('1', "Kodlash: ASCII/Unicode, matn hajmi", r"ascii|unicode|utf|kodlash|kodlan", r"kodlash", '', 0),
  ('1', "Grafik/tovush axboroti hajmi (piksel, palitra)", r"piksel|palitra|rang chuqurligi|diskretlash|chastota.*(gs|hz)|tovush", r"grafik axborot|tovush", '', 0),
@@ -63,7 +63,7 @@ S = [
  ('5', "CSS: selektorlar va xossalar", r"\bcss\b|color\s*:|font-|selektor|\{.*:.*;", r"css|stil", '', 0),
  ('5', "CSS: box model, float, joylashuv", r"float|margin|padding|border|position|display", r"$^", 'sahifa joylashuvi', 1),
 
- ('6', "Tarmoq turlari, topologiyalar", r"\blan\b|\bwan\b|\bman\b|topologiya|yulduz|shina|halqa", r"tarmoq turlari|topologiya|lokal tarmoq", 'topologiya sxemasi', 1),
+ ('6', "Tarmoq turlari, topologiyalar", r"\blan\b|\bwan\b|\bman\b|topologiya|yulduz|shina|halqa|rasmdagi tarmoqda", r"tarmoq turlari|topologiya|lokal tarmoq", 'topologiya sxemasi', 1),
  ('6', "IP manzil, niqob, quyi tarmoq", r"\bip\b|niqob|maska|255\.255|/2\d\b|ipv", r"ip manzil|ip.adres", '', 1),
  ('6', "URL, DNS, protokollar", r"\burl\b|\bdns\b|http|ftp|smtp|protokol|domen", r"protokol|internet", '', 0),
  ('6', "Elektron pochta, internet xizmatlari", r"elektron pochta|e-mail|email|pochta", r"elektron pochta", '', 0),
