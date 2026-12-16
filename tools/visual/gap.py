@@ -47,7 +47,7 @@ S = [
  ('4', "Python: funksiyalar", r"\bdef |lambda|return", r"funksiya", '', 0),
  ('4', "JavaScript", r"javascript|console\.log|\blet |document\.|\bvar ", r"javascript", '', 0),
  ('4', "Scratch: bloklar, harakat, koordinata", r"scratch|sprayt|sahna", r"scratch", 'Scratch bloklari', 1),
- ('4', "Scratch: Pen (qalam) bilan chizish", r"scratch.*(qalam|pen|chiz)|pen.*scratch", r"pen|qalam", 'chizilgan shakl', 1),
+ ('4', "Scratch: Pen (qalam) bilan chizish", r"scratch.*(qalam|pen|chiz)|pen.*scratch|sprayt.*qalam.*chiz", r"pen|qalam", 'chizilgan shakl', 1),
  ('4', "LOGO (toshbaqa)", r"\blogo\b|repeat\s*\d|\bfd\s*\d", r"logo", 'chizilgan shakl', 1),
  ('4', "MBBT tushunchalari, kalit maydon, bog'lanish", r"mbbt|ma.lumotlar bazasi|kalit maydon|birlamchi kalit|relyatsion|yozuv|bog.lanish", r"ma.lumotlar bazasi|mbbt", 'jadvallar bog\'lanishi', 0),
  ('4', "Access: obyektlar, maydon turlari", r"access|forma|hisobot|maydon turi|accdb", r"access", 'Access oynasi', 0),
@@ -82,7 +82,7 @@ PED = [('9', 'Kasb standarti'), ('10', 'Blum taksonomiyasi va baholash'), ('10',
 
 
 def text(q):
-    return (q['q'] + ' ' + ' '.join(q.get('o') or []) + ' ' + ' '.join(q.get('L') or []) + ' ' + ' '.join(q.get('R') or [])).lower()
+    return (q['q'] + ' ' + q.get('h', '') + ' ' + ' '.join(q.get('o') or []) + ' ' + ' '.join(q.get('L') or []) + ' ' + ' '.join(q.get('R') or [])).lower()
 
 
 def secn(s):

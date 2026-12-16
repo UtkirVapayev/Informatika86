@@ -140,8 +140,8 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opt.wrong span{background:var(--bad);color:#fff}
 .match{display:grid;gap:12px}
-.match label{display:grid;gap:6px;font-weight:600;font-size:16px}
-.match select{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:16px}
+.match label{display:grid;gap:6px;font-weight:600;font-size:16px;min-width:0}
+.match select{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:16px;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 .rlist{display:grid;gap:6px;margin-top:12px}
 .rlist div{font-size:15px;color:var(--ink2)}
 .rlist b{font-family:"JetBrains Mono",monospace;color:var(--acc)}
