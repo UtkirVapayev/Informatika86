@@ -35,6 +35,12 @@ Cheklov: oddiy telefonda Android tizimi favqulodda chiqish yo'lini qoldiradi («
 
 odi kerak bo'ladi.
 
+## Premium litsenziya
+- Bepul: diagnostika va reja, kuniga 25 ta savol (mashq, takrorlash, hisob-kitob), 1 ta to'liq sinov, kod trenajyori, darslik qidiruvi. Qat'iy rejim — Premium.
+- Narxlar, bepul chegaralar va sotuvchi kontakti `web/shop.json` faylida (kodni o'zgartirmasdan tahrirlanadi).
+- Premium kodi Ed25519 bilan imzolanadi va telefonning **Ilova ID**'siga bog'lanadi (Sozlamalar → Tarif → Premium). Ilova kodni internetsiz tekshiradi.
+- Kod yaratish: `tools/license/kod-generator.html` (brauzerda, internetsiz) yoki `tools/license/gen_code.py`. Ikkalasiga ham **yopiq kalit** kerak — u repoda yo'q va bo'lmasligi kerak.
+
 ## Imzo kalitlari
 - `android/app/signing/sideload.jks` — Releases'dagi APK uchun doimiy kalit. U ataylab ochiq repoda turadi: har yig'ish bir xil imzoga ega bo'lishi va eski versiya ustidan o'rnatilishi uchun. Kamchiligi: kalit ochiq bo'lgani uchun boshqa birov ham shu imzo bilan APK yasashi mumkin — ilovani faqat shu repo Releases sahifasidan yuklang.
 - Play Market uchun alohida maxfiy kalit ishlatiladi: repo **Secrets**'ga `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` qo'shilsa, CI imzolangan AAB ham yig'adi.

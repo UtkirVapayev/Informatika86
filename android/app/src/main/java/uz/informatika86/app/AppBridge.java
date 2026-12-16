@@ -32,6 +32,22 @@ public class AppBridge {
 
     private SharedPreferences prefs() { return act.getSharedPreferences("i86", Context.MODE_PRIVATE); }
 
+    /** Ilova ID: ANDROID_ID dan olingan qisqa xesh (8 belgi, Crockford base32).
+     *  Shu telefonda va shu imzo bilan qayta o'rnatilganda o'zgarmaydi. Litsenziya kodi shunga bog'lanadi. */
+    String appId() {
+        try {
+            String aid = Settings.Secure.getString(act.getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (aid == null) aid = "";
+            byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(("i86:" + aid).getBytes(StandardCharsets.UTF_8));
+            String abc = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+            long v = 0;
+            for (int i = 0; i < 5; i++) v = (v << 8) | (h[i] & 0xff);
+            StringBuilder sb = new StringBuilder();
+            for (int i = 7; i >= 0; i--) sb.append(abc.charAt((int) ((v >> (i * 5)) & 31)));
+            return sb.toString();
+        } catch (Exception e) { return ""; }
+    }
+
     @JavascriptInterface
     public String info() {
         try {
@@ -42,6 +58,7 @@ public class AppBridge {
             o.put("versionCode", Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode);
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("model", Build.MANUFACTURER + " " + Build.MODEL);
+            o.put("aid", appId());
             return o.toString();
         } catch (Exception e) {
             return "{\"platform\":\"android\"}";

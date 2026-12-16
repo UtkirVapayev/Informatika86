@@ -1,0 +1,12 @@
+{
+  "contact": {
+    "telegram": "",
+    "phone": "",
+    "note": "To'lovdan keyin Ilova ID va chek rasmini yuboring — Premium kodi shu kuni yuboriladi."
+  },
+  "plans": [
+    { "id": "mavsum", "name": "Premium · Mavsum", "period": "3 oy", "price": "79 000 so'm", "days": 92 },
+    { "id": "yil", "name": "Premium · Yil", "period": "12 oy, ikki attestatsiya mavsumi", "price": "149 000 so'm", "days": 366 }
+  ],
+  "free": { "daily": 25, "exams": 1 }
+}

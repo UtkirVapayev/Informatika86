@@ -324,6 +324,17 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .holdbtn{position:relative;overflow:hidden}
 .holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--bad) 25%,transparent);pointer-events:none}
 .xpb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--ok);color:#fff;font:600 12.5px "JetBrains Mono",monospace}
+.prem{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font:600 12.5px "JetBrains Mono",monospace;background:var(--surface2);color:var(--ink2)}
+.prem.on{background:color-mix(in srgb,var(--mid) 22%,transparent);color:var(--ink)}
+.plan-c{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}
+.plan-c b{font-size:16px}.plan-c .pr{font:700 17px "JetBrains Mono",monospace;text-align:right}.plan-c small{color:var(--ink2);font-size:13.5px;grid-column:1/-1}
+.feat{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.aid{display:flex;align-items:center;gap:10px;font:700 22px "JetBrains Mono",monospace;letter-spacing:.06em}
+.steps3{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps3>li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps3>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
+#lCode{width:100%;min-height:88px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font:500 13px "JetBrains Mono",monospace;resize:vertical}
+.why{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--mid) 14%,var(--surface));border:1px solid var(--mid);margin-bottom:14px;font-size:15px}
 .ver{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2)}
 [hidden]{display:none!important}
 </style>
@@ -344,6 +355,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     <div class="topbar">
       <div class="logo"><span class="chip">&lt;/&gt;</span>informatika<b>86+</b></div>
       <div class="sp"></div>
+      <button class="prem" type="button" data-go="premium" id="hPrem" style="border:0;min-height:32px;cursor:pointer">BEPUL</button>
       <button class="iconbtn" type="button" data-go="settings" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="iconbtn" type="button" id="themeBtn" aria-label="Yorugʻ yoki qorongʻi mavzu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
@@ -489,6 +501,10 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     <div class="kicker">sozlamalar</div>
     <h2 class="s" style="font-size:24px">Sozlamalar</h2>
 
+    <div class="sgroup"><div class="kicker">tarif</div><div class="card">
+      <div class="srow"><b>Tarif: <span id="sPlan">Bepul</span></b><button class="btn" type="button" data-go="premium" style="min-height:40px;font-size:14px;padding:0 14px" id="sPlanBtn">Premium</button><small id="sPlanNote"></small></div>
+    </div></div>
+
     <div class="sgroup"><div class="kicker">ko'rinish</div><div class="card">
       <div class="srow"><b>Mavzu</b><div class="seg3" id="sTheme"><button type="button" data-v="auto">Tizim</button><button type="button" data-v="light">Yorug'</button><button type="button" data-v="dark">Qorong'i</button></div></div>
       <div class="srow"><b>Matn o'lchami</b><div class="seg3" id="sScale"><button type="button" data-v="1">Oddiy</button><button type="button" data-v="1.12">Katta</button><button type="button" data-v="1.25">Juda katta</button></div></div>
@@ -538,6 +554,33 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 
     <div class="sgroup"><div class="kicker">ilova haqida</div><div class="card">
       <div class="srow"><b>Informatika 86+</b><span class="ver" id="sVer"></span><small id="sAbout"></small></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="vPremium" hidden>
+  <div class="pad">
+    <div class="kicker">tarif</div>
+    <h2 class="s" style="font-size:24px">Premium</h2>
+    <div class="why" id="pmWhy" hidden></div>
+    <div class="card" style="padding:14px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b id="pmState">Bepul tarif</b><span class="prem" id="pmBadge">BEPUL</span></div><p class="note" id="pmUse" style="margin:6px 0 0"></p></div>
+    <div class="sgroup"><div class="kicker">premium nima beradi</div><div class="card" style="padding:14px">
+      <ul class="feat">
+        <li>Cheksiz mashq, takrorlash va hisob-kitob trenajyori</li>
+        <li>Cheksiz real formatdagi sinov (50 savol, 120 daqiqa)</li>
+        <li>Qat'iy rejim — maqsadga erishmaguncha telefon ilovadan chiqmaydi</li>
+        <li>Bo'limlar bo'yicha prognoz va shaxsiy reja doimiy yangilanadi</li>
+        <li>Yangi savollar va keyingi mavsum spetsifikatsiyasiga moslash</li>
+      </ul>
+      <p class="note" style="margin:10px 0 0">Bepul: diagnostika va reja, kuniga <span id="pmFreeN">25</span> ta savol, <span id="pmFreeE">1</span> ta to'liq sinov, darslik qidiruvi.</p>
+    </div></div>
+    <div class="sgroup"><div class="kicker">narxlar</div><div id="pmPlans"></div></div>
+    <div class="sgroup"><div class="kicker">qanday sotib olinadi</div><div class="card" style="padding:14px">
+      <ol class="steps3">
+        <li><div><b>Ilova ID'ni nusxalang</b><div class="aid"><span id="pmAid">—</span><button class="btn2" type="button" id="pmCopy" style="min-height:38px;font-size:14px">Nusxa olish</button></div><small class="note">Kod faqat shu telefonda ishlaydi.</small></div></li>
+        <li><div><b>To'lov qiling va ID'ni yuboring</b><p class="note" id="pmContact" style="margin:4px 0 0"></p><div id="pmContactBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div></li>
+        <li><div><b>Olingan kodni kiriting</b><textarea id="lCode" placeholder="I86-…" spellcheck="false" autocapitalize="characters" autocomplete="off"></textarea><button class="btn" type="button" id="lApply" style="margin-top:8px">Faollashtirish</button><p class="note" id="lMsg" style="margin:6px 0 0"></p></div></li>
+      </ol>
     </div></div>
   </div>
 </section>
@@ -620,6 +663,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 </div>
 
 <script src="gen.js"></script>
+<script src="nacl.min.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -679,7 +723,7 @@ async function pushNow() {
 }
 function merge(a, b) {
   const out = blank(), newer = (a.saved || 0) >= (b.saved || 0) ? a : b, older = newer === a ? b : a;
-  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set);
+  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set); out.lic = newer.lic || older.lic;
   for (const id of new Set([...Object.keys(a.it), ...Object.keys(b.it)])) { const x = a.it[id], y = b.it[id]; out.it[id] = !x ? y : !y ? x : (x.last >= y.last ? x : y); }
   const hm = new Map(); [...a.hist, ...b.hist].forEach(h => hm.set(h.t + ':' + h.id, h)); out.hist = [...hm.values()].sort((p, q) => p.t - q.t).slice(-3000);
   const em = new Map(); [...a.exams, ...b.exams].forEach(e => em.set(e.t, e)); out.exams = [...em.values()].sort((p, q) => p.t - q.t);
@@ -752,7 +796,7 @@ function forecast() {
 }
 
 // --- Ko'rinishlar
-const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan', 'vSettings'];
+const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan', 'vSettings', 'vPremium'];
 function show(v) {
   for (const s of VIEWS) $(s).hidden = s !== v;
   const tab = { vHome: 'home', vCode: 'code', vAI: 'ai' }[v] || (quiz ? quiz.mode : '');
@@ -780,6 +824,7 @@ function renderHome() {
   if (st.diag) { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; $('tdPlanS').textContent = w ? (w.last ? 'Imtihon haftasi: toʻliq sinovlar' : `${weekIdx() + 1}-hafta · ${w.focus.map(short).join(' + ')}`) : 'Reja muddati tugadi — qayta diagnostika qiling'; }
   renderDay();
   const cb = document.querySelector('.todo [data-go="calc"]'); if (cb) cb.hidden = !st.set.gen;
+  try { refreshLic(); const hp = $('hPrem'); hp.textContent = isPrem() ? 'PREMIUM' : `BEPUL · ${freeLeft()}`; hp.classList.toggle('on', isPrem()); hp.title = isPrem() ? 'Premium faol' : `Bugun yana ${freeLeft()} ta bepul savol`; } catch (e) {}
   strictCheck();
   $('mastery').innerHTML = SECS.map(([sec, q]) => {
     const p = secP(sec, st.th[sec] || 0), n = st.nth[sec] || 0;
@@ -979,6 +1024,9 @@ function qHtml(t) {
   return esc(t);
 }
 function startQuiz(mode) {
+  refreshLic();
+  if (!isPrem() && mode === 'exam' && st.exams.length >= (SHOP.free.exams || 1)) { paywall('exam'); return; }
+  if (!isPrem() && !EX(mode) && freeLeft() <= 0) { paywall('daily'); return; }
   let items = mode === 'diag' ? buildDiag() : mode === 'exam' ? buildExam() : mode === 'review' ? shuffle(dueList()).slice(0, 20).map(byId).filter(Boolean) : mode === 'calc' ? buildCalc() : buildPractice();
   quiz = { mode, items, cur: 0, ans: items.map(() => null), perm: items.map(q => q.t === 'Y1' ? shuffle([0, 1, 2, 3].slice(0, q.o.length)) : q.t === 'Y2' ? shuffle(q.R.map((_, i) => i)) : shuffle(q.L.map((_, i) => i))),
            checked: items.map(() => false), t0: Date.now(), started: !EX(mode) };
@@ -1093,7 +1141,8 @@ $('qNext').addEventListener('click', () => {
   if (!quiz.checked[i]) {
     if (quiz.ans[i] === null && q.t !== 'Y3') { $('qFb').innerHTML = '<p class="note" style="margin-top:10px">Avval javobni tanlang.</p>'; return; }
     if (q.t === 'Y3' && quiz.ans[i] === null) quiz.ans[i] = quiz.perm[i];
-    quiz.checked[i] = true; const okA = isRight(q, quiz.ans[i]); (quiz.xp = quiz.xp || {})[i] = update(q, okA); save(); renderQ(); if (!okA) vib(); return;
+    if (!isPrem() && freeLeft() <= 0) { save(); paywall('daily'); return; }
+    quiz.checked[i] = true; const okA = isRight(q, quiz.ans[i]); (quiz.xp = quiz.xp || {})[i] = update(q, okA); if (!isPrem()) st.hist.at(-1).p = 1; save(); renderQ(); if (!okA) vib(); return;
   }
   if (i < quiz.items.length - 1) { quiz.cur++; renderQ(); window.scrollTo(0, 0); }
   else { const ok = quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, n = quiz.items.length, wasRev = quiz.mode === 'review';
@@ -1466,6 +1515,100 @@ $('themeBtn').addEventListener('click', () => {
   st.set.theme = dark ? 'light' : 'dark'; applySettings(); save();
 });
 
+// =====================================================================
+// --- Premium litsenziya: Ed25519 bilan imzolangan, Ilova ID'ga bog'langan kod. Internetsiz tekshiriladi.
+// Kod tarkibi (11 bayt): versiya | tarif | muddat (2026-01-01 dan kunlar, 0 = muddatsiz) | seriya | Ilova ID (5 bayt, 0 = istalgan)
+// =====================================================================
+const LIC_PUB = '3dbe9b916ecf7b8acf6614cc700b26eea767b19436613e0a5a22b83b5fa2ed08';
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const LIC_EPOCH = Date.UTC(2026, 0, 1);
+const PLAN_NAMES = { 1: 'Premium · Mavsum', 2: 'Premium · Yil', 3: 'Premium · Sinov', 9: 'Premium · Cheksiz' };
+let SHOP = { contact: {}, plans: [], free: { daily: 25, exams: 1 } };
+const hexB = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+function b32dec(str) {
+  const out = []; let v = 0, bits = 0;
+  for (const ch of str) { const k = B32.indexOf(ch); if (k < 0) return null; v = (v << 5) | k; bits += 5; if (bits >= 8) { bits -= 8; out.push((v >> bits) & 255); } }
+  return new Uint8Array(out);
+}
+function b32enc(bytes) { let v = 0, bits = 0, s = ''; for (const x of bytes) { v = (v << 8) | x; bits += 8; while (bits >= 5) { bits -= 5; s += B32[(v >> bits) & 31]; } } if (bits) s += B32[(v << (5 - bits)) & 31]; return s; }
+function devId() {
+  if (NINFO.aid) return NINFO.aid;
+  let id = ''; try { id = localStorage.getItem('inf86-dev') || ''; } catch (e) {}
+  if (!/^[0-9A-Z]{8}$/.test(id)) { const r = new Uint8Array(5); crypto.getRandomValues(r); id = b32enc(r); try { localStorage.setItem('inf86-dev', id); } catch (e) {} }
+  return id;
+}
+const fmtId = id => id.slice(0, 4) + '-' + id.slice(4);
+const normCode = c => String(c || '').toUpperCase().replace(/^\s*I86[-\s]*/, '').replace(/[O]/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+function decodeLic(code) {
+  if (!window.nacl) return { err: "Tekshirish moduli yuklanmadi" };
+  const raw = b32dec(normCode(code));
+  if (!raw || raw.length < 75) return { err: "Kod to'liq emas — uni boshidan oxirigacha nusxalang" };
+  const pay = raw.slice(0, 11), sig = raw.slice(11, 75);
+  const msg = new Uint8Array(16); msg.set(new TextEncoder().encode('I86L1')); msg.set(pay, 5);
+  let ok = false; try { ok = nacl.sign.detached.verify(msg, sig, hexB(LIC_PUB)); } catch (e) {}
+  if (!ok || pay[0] !== 1) return { err: "Kod noto'g'ri. Harflarni tekshiring yoki sotuvchiga murojaat qiling" };
+  const exp = (pay[2] << 8) | pay[3], serial = (pay[4] << 8) | pay[5], dev = b32enc(pay.slice(6, 11));
+  return { plan: pay[1], exp: exp ? LIC_EPOCH + exp * DAY : 0, serial, dev: dev === '00000000' ? '*' : dev };
+}
+const nowSafe = () => Math.max(Date.now(), (st.lic && st.lic.seen) || 0); // soatni orqaga surishdan himoya
+function licInfo() {
+  const L = st.lic && st.lic.code ? decodeLic(st.lic.code) : null;
+  if (!L || L.err) return { premium: false };
+  if (L.dev !== '*' && L.dev !== devId()) return { premium: false, why: 'Bu kod boshqa telefon uchun berilgan' };
+  if (L.exp && nowSafe() > L.exp + DAY) return { premium: false, expired: true, L };
+  return { premium: true, L };
+}
+let LIC = { premium: false };
+function refreshLic() {
+  if (st.lic) { const t = Date.now(); if (!st.lic.seen || t > st.lic.seen) st.lic.seen = t; }
+  const was = LIC.premium; LIC = licInfo();
+  if (was && !LIC.premium && NATIVE && st.set.strict) { st.set.strict = false; try { pushStrict(); } catch (e) {} }
+  return LIC;
+}
+const isPrem = () => LIC.premium;
+const freeUsed = () => { const d0 = dayStart(); return st.hist.reduce((s, h) => h.t >= d0 && h.p ? s + 1 : s, 0); };
+const freeLeft = () => Math.max(0, (SHOP.free.daily || 25) - freeUsed());
+function paywall(reason) {
+  if (quiz && !EX(quiz.mode)) { quiz = null; clearInterval(tick); }
+  renderPremium(reason); show('vPremium'); window.scrollTo(0, 0);
+}
+const dstr = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
+function renderPremium(reason) {
+  refreshLic();
+  $('pmWhy').hidden = !reason;
+  if (reason === 'daily') $('pmWhy').textContent = `Bugungi bepul ${SHOP.free.daily} ta savol tugadi. Ertaga yana ${SHOP.free.daily} ta savol ochiladi yoki Premium bilan cheklovsiz davom eting.`;
+  if (reason === 'exam') $('pmWhy').textContent = `Bepul tarifda ${SHOP.free.exams} ta to'liq sinov bor va u ishlatilgan. Premium bilan sinovlar cheksiz.`;
+  if (reason === 'strict') $('pmWhy').textContent = "Qat'iy rejim — Premium funksiyasi.";
+  const L = LIC.L;
+  $('pmState').textContent = LIC.premium ? (PLAN_NAMES[L.plan] || 'Premium') : LIC.expired ? 'Premium muddati tugagan' : 'Bepul tarif';
+  $('pmBadge').textContent = LIC.premium ? 'PREMIUM' : 'BEPUL'; $('pmBadge').classList.toggle('on', LIC.premium);
+  $('pmUse').textContent = LIC.premium ? (L.exp ? `Amal qiladi: ${dstr(L.exp)} gacha (${Math.max(0, Math.ceil((L.exp - Date.now()) / DAY))} kun qoldi).` : 'Muddatsiz.') + ` Kod №${L.serial}.`
+    : LIC.expired ? `Muddat ${dstr(L.exp)} da tugagan. Natijalaringiz saqlanadi — yangi kod bilan davom eting.`
+    : `Bugun ishlatildi: ${freeUsed()} / ${SHOP.free.daily} ta savol. Sinovlar: ${Math.min(st.exams.length, SHOP.free.exams)} / ${SHOP.free.exams}.` + (LIC.why ? ' ' + LIC.why + '.' : '');
+  $('pmFreeN').textContent = SHOP.free.daily; $('pmFreeE').textContent = SHOP.free.exams;
+  $('pmPlans').innerHTML = (SHOP.plans || []).map(p => `<div class="plan-c"><b>${esc(p.name)}</b><span class="pr">${esc(p.price)}</span><small>${esc(p.period || '')}</small></div>`).join('') || '<p class="note">Narxlar tez orada e\'lon qilinadi.</p>';
+  $('pmAid').textContent = fmtId(devId());
+  const c = SHOP.contact || {}, tg = String(c.telegram || '').replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '');
+  $('pmContact').textContent = (c.note || '') + (tg || c.phone ? '' : " Sotuvchi bilan bog'lanish ma'lumoti tez orada qo'shiladi.");
+  $('pmContactBtns').innerHTML = (tg ? `<a class="btn" style="min-height:42px;font-size:14.5px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none" href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">Telegram: @${esc(tg)}</a>` : '') +
+    (c.phone ? `<a class="btn2" style="min-height:42px;font-size:14.5px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none" href="tel:${esc(String(c.phone).replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>` : '');
+  $('lMsg').textContent = '';
+}
+$('pmCopy').addEventListener('click', async () => {
+  const t = 'Ilova ID: ' + fmtId(devId());
+  try { await navigator.clipboard.writeText(t); toast('Nusxa olindi: ' + fmtId(devId())); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('pmAid')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('ID belgilandi — nusxa oling'); }
+});
+$('lApply').addEventListener('click', () => {
+  const code = $('lCode').value.trim(); if (!code) { $('lMsg').textContent = 'Kodni kiriting.'; return; }
+  const L = decodeLic(code);
+  if (L.err) { $('lMsg').textContent = '✗ ' + L.err + '.'; return; }
+  if (L.dev !== '*' && L.dev !== devId()) { $('lMsg').textContent = `✗ Bu kod boshqa telefon uchun (ID ${fmtId(L.dev)}). Sizning ID: ${fmtId(devId())}.`; return; }
+  if (L.exp && Date.now() > L.exp + DAY) { $('lMsg').textContent = `✗ Bu kodning muddati ${dstr(L.exp)} da tugagan.`; return; }
+  st.lic = { code: normCode(code), at: Date.now(), seen: Date.now() }; save(); flushNative(); refreshLic();
+  $('lCode').value = ''; renderPremium(); renderHome();
+  toast('✓ Premium faollashtirildi! Rahmat.', 5000);
+});
 // ---------- Qat'iy rejim (faqat Android ilovada). Qulf holatini Android tomoni saqlaydi va boshqaradi:
 // belgilangan vaqtda ilova ochiladi, shart bajarilguncha (kunlik XP maqsadi yoki +N XP) ekranga mahkamlanadi.
 let LK = { active: false };
@@ -1546,6 +1689,10 @@ function renderSettings() {
   $('sExplain').checked = st.set.explain; $('sGen').checked = st.set.gen; $('sTimer').checked = st.set.timer; $('sVib').checked = st.set.vib;
   $('sStrictGroup').hidden = !NATIVE; $('sRemGroup').hidden = !NATIVE;
   // Qat'iy rejim
+  refreshLic();
+  $('sPlan').textContent = isPrem() ? (PLAN_NAMES[LIC.L.plan] || 'Premium') : 'Bepul';
+  $('sPlanBtn').textContent = isPrem() ? 'Batafsil' : "Premium'ga o'tish";
+  $('sPlanNote').textContent = isPrem() ? (LIC.L.exp ? `${dstr(LIC.L.exp)} gacha amal qiladi.` : 'Muddatsiz.') : `Bugun: ${freeUsed()} / ${SHOP.free.daily} ta bepul savol ishlatildi.`;
   $('sStrict').checked = st.set.strict; $('sStrict').disabled = locked;
   const times = st.set.lockTimes || [];
   $('sTimes').innerHTML = times.length ? times.map((t, i) => `<div class="tl">⏰ <span>${esc(t)}</span><button type="button" data-i="${i}" aria-label="${esc(t)} ni o'chirish"${locked ? ' disabled' : ''}>🗑</button></div>`).join('')
@@ -1578,6 +1725,7 @@ $('sPracN').addEventListener('change', () => { st.set.pracN = +$('sPracN').value
 for (const [id, k] of [['sExplain', 'explain'], ['sGen', 'gen'], ['sTimer', 'timer'], ['sVib', 'vib']]) $(id).addEventListener('change', () => { st.set[k] = $(id).checked; save(); });
 $('sStrict').addEventListener('change', () => {
   if (!$('sStrict').checked && lockActive()) { $('sStrict').checked = true; return; }
+  if ($('sStrict').checked && !isPrem()) { $('sStrict').checked = false; paywall('strict'); return; }
   if ($('sStrict').checked) {
     const ts = (st.set.lockTimes || []).join(', ') || "(vaqt qo'shilmagan)";
     gDialog("Qat'iy rejimni yoqasizmi?", `Har kuni ${ts} da ilova ochiladi va shart bajarilmaguncha undan chiqib bo'lmaydi. Qulf faol paytda rejimni o'chirib, maqsadni kamaytirib bo'lmaydi. Ekran odatdagidek o'chadi.`,
@@ -1636,7 +1784,7 @@ $('sReset').addEventListener('click', () => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('gDlg').hidden = true; });
 applySettings();
 // Avtomatik sinovlar uchun ichki holatga kirish
-window.__i86 = { get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome };
+window.__i86 = { get LIC() { return LIC; }, devId, decodeLic, freeLeft, get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome };
 
 // --- Navigatsiya
 document.addEventListener('click', e => {
@@ -1644,6 +1792,7 @@ document.addEventListener('click', e => {
   const g = b.dataset.go;
   if (g === 'ai') { openAI(); return; }
   if (g === 'plan') { renderPlan(); show('vPlan'); return; }
+  if (g === 'premium') { if (quiz && EX(quiz.mode) && quiz.started) return; renderPremium(); show('vPremium'); return; }
   if (g === 'settings') { if (quiz && EX(quiz.mode) && quiz.started) return; renderSettings(); show('vSettings'); return; }
   if (quiz && EX(quiz.mode) && quiz.started && g !== quiz.mode) { clearInterval(tick); quiz = null; }
   clearInterval(tick);
@@ -1653,6 +1802,7 @@ document.addEventListener('click', e => {
 });
 
 renderHome();
+fetch('shop.json').then(r => r.ok ? r.json() : null).then(j => { if (j) SHOP = Object.assign(SHOP, j, { free: Object.assign({}, SHOP.free, j.free || {}) }); }).catch(() => {}).finally(() => { try { refreshLic(); if (!$('vPremium').hidden) renderPremium(); } catch (e) {} });
 Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r => r.json()), fetch('lessons.json').then(r => r.json())]).then(([b, t, l]) => {
   BANK = b; TRACES = t; LESSONS = l; buildIndex(); renderHome(); renderCodeList(); renderFind();
   if (NATIVE && st.set.rem) remApply();
