@@ -281,6 +281,32 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .wk small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
 .wk ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
 .loss{font:700 13px "JetBrains Mono",monospace;color:var(--bad)}
+.sgroup{margin-bottom:18px}
+.sgroup>.kicker{margin:0 0 6px 4px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow b{font-weight:600;font-size:16px}
+.srow small{grid-column:1/-1;color:var(--ink2);font-size:13.5px;line-height:1.45}
+.srow select,.srow input[type=date],.srow input[type=time]{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px;max-width:170px}
+.srow button{min-height:40px;font-size:14px;padding:0 12px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:15px;background:var(--line);transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw input:checked+span{background:var(--acc)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:disabled+span{opacity:.5}
+.sw input:focus-visible+span{outline:3px solid var(--glow)}
+.seg3{display:inline-grid;grid-auto-flow:column;gap:3px;background:var(--surface2);padding:3px;border-radius:10px}
+.seg3 button{min-height:36px;padding:0 10px;font-size:13.5px;background:none;color:var(--ink2);border-radius:8px}
+.seg3 button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--sh)}
+.strict{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;border:1.5px solid var(--mid)!important;background:color-mix(in srgb,var(--mid) 10%,var(--surface))!important}
+.strict.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.strict .lk{font-size:22px}
+.strict b{display:block;font-size:15.5px}
+.strict small{color:var(--ink2);font-size:13px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:92vw;background:var(--head);color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.ver{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -300,6 +326,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     <div class="topbar">
       <div class="logo"><span class="chip">&lt;/&gt;</span>informatika<b>86+</b></div>
       <div class="sp"></div>
+      <button class="iconbtn" type="button" data-go="settings" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="iconbtn" type="button" id="themeBtn" aria-label="Yorugʻ yoki qorongʻi mavzu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
     <div class="hl">prognoz<i>()</i> → ball</div>
@@ -309,6 +336,7 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     <div class="stats"><div><strong id="sAns">0</strong>javob</div><div><strong id="sAcc">—</strong>toʻgʻri</div><div><strong id="sDue">0</strong>takror</div></div>
   </div>
   <div class="pad">
+    <div class="card strict" id="strictBar" hidden><span class="lk" id="strictIc">🔒</span><div><b id="strictT"></b><small id="strictS"></small></div></div>
     <div class="card day" id="dayCard">
       <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface2)" stroke-width="4"/><circle id="dayRing" cx="18" cy="18" r="15" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/><text id="dayPct" x="18" y="21.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="currentColor">0%</text></svg>
       <div><b id="dayTxt">Bugun 0 / 20 savol</b><small id="daySub">Imtihon sanasini kiriting — kunlik reja tuziladi</small></div>
@@ -437,6 +465,49 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
   </div>
 </section>
 
+<section id="vSettings" hidden>
+  <div class="pad">
+    <div class="kicker">sozlamalar</div>
+    <h2 class="s" style="font-size:24px">Sozlamalar</h2>
+
+    <div class="sgroup"><div class="kicker">ko'rinish</div><div class="card">
+      <div class="srow"><b>Mavzu</b><div class="seg3" id="sTheme"><button type="button" data-v="auto">Tizim</button><button type="button" data-v="light">Yorug'</button><button type="button" data-v="dark">Qorong'i</button></div></div>
+      <div class="srow"><b>Matn o'lchami</b><div class="seg3" id="sScale"><button type="button" data-v="1">Oddiy</button><button type="button" data-v="1.12">Katta</button><button type="button" data-v="1.25">Juda katta</button></div></div>
+    </div></div>
+
+    <div class="sgroup"><div class="kicker">o'qish</div><div class="card">
+      <div class="srow"><b>Kunlik maqsad</b><select id="sGoal"><option value="10">10 savol</option><option value="20">20 savol</option><option value="30">30 savol</option><option value="50">50 savol</option><option value="80">80 savol</option></select><small id="sGoalNote"></small></div>
+      <div class="srow"><b>Attestatsiya sanasi</b><input type="date" id="sDate"></div>
+      <div class="srow"><b>Bitta mashqdagi savollar</b><select id="sPracN"><option value="10">10 ta</option><option value="15">15 ta</option><option value="20">20 ta</option><option value="30">30 ta</option></select></div>
+      <div class="srow"><b>Javobdan keyin izoh</b><label class="sw"><input type="checkbox" id="sExplain"><span></span></label><small>O'chirilsa, faqat to'g'ri javob ko'rsatiladi — imtihonga yaqin sharoit.</small></div>
+      <div class="srow"><b>Generator savollari</b><label class="sw"><input type="checkbox" id="sGen"><span></span></label><small>Sanoq sistemalari, mantiq, Excel va kod bo'yicha cheksiz yangi savollar mashq va sinovga qo'shiladi.</small></div>
+      <div class="srow"><b>Sinovda 120 daqiqalik taymer</b><label class="sw"><input type="checkbox" id="sTimer"><span></span></label><small>O'chirilsa, vaqt cheklanmaydi, faqat sarflangan vaqt ko'rsatiladi.</small></div>
+      <div class="srow"><b>Xato javobda tebranish</b><label class="sw"><input type="checkbox" id="sVib"><span></span></label></div>
+    </div></div>
+
+    <div class="sgroup" id="sStrictGroup"><div class="kicker">intizom</div><div class="card">
+      <div class="srow"><b>Qat'iy rejim</b><label class="sw"><input type="checkbox" id="sStrict"><span></span></label>
+        <small id="sStrictNote">Yoqilsa, kunlik maqsad bajarilmaguncha ilova ekranga mahkamlanadi: «Bosh ekran» va «Ilovalar» tugmalari ishlamaydi, boshqa ilovaga o'tib bo'lmaydi. Ekran odatdagidek o'chadi (uxlash rejimi ishlaydi), yoqilganda yana shu ilova chiqadi. Maqsad bajarilishi bilan rejim o'zi o'chadi. Ishonchliroq bo'lishi uchun telefonda «Ilovani mahkamlash → Chiqishda PIN so'rash»ni yoqing.</small></div>
+      <div class="srow" id="sPinRow"><b>Ilovani mahkamlash sozlamasi</b><button class="btn2" type="button" id="sPinBtn">Ochish</button><small>Ba'zi telefonlarda bu funksiya avval yoqilishi kerak: Sozlamalar → Xavfsizlik → «Ilovani mahkamlash» (App pinning).</small></div>
+    </div></div>
+
+    <div class="sgroup" id="sRemGroup"><div class="kicker">eslatma</div><div class="card">
+      <div class="srow"><b>Kunlik eslatma</b><label class="sw"><input type="checkbox" id="sRem"><span></span></label><small>Belgilangan vaqtda, agar bugungi maqsad bajarilmagan bo'lsa, bildirishnoma keladi.</small></div>
+      <div class="srow"><b>Eslatma vaqti</b><input type="time" id="sRemT" value="19:00"></div>
+    </div></div>
+
+    <div class="sgroup"><div class="kicker">ma'lumotlar</div><div class="card">
+      <div class="srow"><b>Zaxira nusxa olish</b><button class="btn2" type="button" id="sExport">Saqlash</button><small>Barcha natijalar bitta faylga saqlanadi (Telegram, Drive yoki telefon xotirasiga). Telefon almashtirilganda shu fayldan tiklanadi.</small></div>
+      <div class="srow"><b>Zaxiradan tiklash</b><button class="btn2" type="button" id="sImport">Fayl tanlash</button><input type="file" id="sFile" accept=".json,application/json" hidden></div>
+      <div class="srow"><b>Natijalarni tozalash</b><button class="btn2" type="button" id="sReset" style="color:var(--bad)">Tozalash</button><small>Barcha javoblar, prognoz, reja va diagnostika o'chiriladi.</small></div>
+    </div></div>
+
+    <div class="sgroup"><div class="kicker">ilova haqida</div><div class="card">
+      <div class="srow"><b>Informatika 86+</b><span class="ver" id="sVer"></span><small id="sAbout"></small></div>
+    </div></div>
+  </div>
+</section>
+
 <section id="vAI" hidden>
   <div class="pad">
     <div class="aihead">
@@ -462,6 +533,11 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
     </div>
   </div>
 </section>
+
+<div class="dlg" id="gDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="gDlgT">
+  <h3 id="gDlgT"></h3><p id="gDlgP"></p><div id="gDlgB" style="display:grid;gap:10px"></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <div class="dlg" id="plDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="plDlgT">
   <div class="kicker">kunlik reja</div>
@@ -525,17 +601,31 @@ const short = s => s.replace(/^\d+\.\s*/, '');
 const DAY = 864e5, MIN = 6e4;
 let BANK = [], TRACES = [], LESSONS = [], st, quiz = null, tick = null;
 
-// --- Mavzu (yorug'/qorong'i)
-$('themeBtn').addEventListener('click', () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('inf86-theme', root.dataset.theme); } catch (e) {}
-});
+// --- Platforma: Android ilova (window.AndroidApp ko'prigi) yoki brauzer
+const NATIVE = window.AndroidApp || null;
+let NINFO = {}; try { NINFO = NATIVE ? JSON.parse(NATIVE.info()) : {}; } catch (e) {}
+const SET_DEF = { theme: 'auto', scale: 1, pracN: 10, explain: true, gen: true, timer: true, vib: true, strict: false, rem: false, remT: '19:00' };
 
-const blank = () => ({ th: {}, nth: {}, it: {}, hist: [], exams: [], plan: null, diag: null, saved: 0 });
-const load = () => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return blank(); } };
-const save = () => { st.saved = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} schedulePush(); };
+const blank = () => ({ th: {}, nth: {}, it: {}, hist: [], exams: [], plan: null, diag: null, set: Object.assign({}, SET_DEF), saved: 0 });
+const parse = s => { try { const o = JSON.parse(s); return o && typeof o === 'object' ? Object.assign(blank(), o) : null; } catch (e) { return null; } };
+function load() {
+  let local = null; try { local = parse(localStorage.getItem(KEY)); } catch (e) {}
+  // Android: natijalar faylda ham saqlanadi — yangilanish yoki WebView tozalansa, fayldan tiklanadi
+  let file = null; try { if (NATIVE) file = parse(NATIVE.loadState()); } catch (e) {}
+  let s = local && file ? merge(local, file) : (local || file || blank());
+  s.set = Object.assign({}, SET_DEF, s.set || {});
+  return s;
+}
+let nTimer = null;
+function flushNative() { clearTimeout(nTimer); nTimer = null; if (NATIVE) { try { NATIVE.saveState(JSON.stringify(st)); } catch (e) {} } }
+const save = () => {
+  st.saved = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  if (NATIVE && !nTimer) nTimer = setTimeout(flushNative, 1500);
+  schedulePush();
+  try { strictCheck(); } catch (e) {}
+};
+window.appFlush = flushNative;
 
 // --- Qurilmalararo sinxronlash (Claude maʼlumotlar bazasi, faqat foydalanuvchining oʻzi koʻradi)
 let sRef = null, pushT = null, pushing = false, dirty = false;
@@ -553,7 +643,7 @@ async function pushNow() {
 }
 function merge(a, b) {
   const out = blank(), newer = (a.saved || 0) >= (b.saved || 0) ? a : b, older = newer === a ? b : a;
-  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag;
+  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set);
   for (const id of new Set([...Object.keys(a.it), ...Object.keys(b.it)])) { const x = a.it[id], y = b.it[id]; out.it[id] = !x ? y : !y ? x : (x.last >= y.last ? x : y); }
   const hm = new Map(); [...a.hist, ...b.hist].forEach(h => hm.set(h.t + ':' + h.id, h)); out.hist = [...hm.values()].sort((p, q) => p.t - q.t).slice(-3000);
   const em = new Map(); [...a.exams, ...b.exams].forEach(e => em.set(e.t, e)); out.exams = [...em.values()].sort((p, q) => p.t - q.t);
@@ -576,13 +666,14 @@ async function initSync(db, uid) {
   } catch (e) { sRef = null; }
 }
 st = load();
+try { if (navigator.storage && navigator.storage.persist && !NATIVE) navigator.storage.persist(); } catch (e) {}
 
 // --- Model: Elo (Rasch) mahorat va savol qiyinligi
 const P = (th, b) => 1 / (1 + Math.exp(-(th - b)));
 const isTpl = id => typeof id === 'string' && id.startsWith('g-');
 const itm = id => st.it[id] || (st.it[id] = { b: (BANK[id] || {}).real ? 0.3 : 0, n: 0, c: 0, S: 0, last: 0 });
 const STUBS = window.GEN ? GEN.names.map(n => ({ id: 'g-' + n, sec: GEN.meta[n][0], real: false, tpl: n })) : [];
-const pool = sec => BANK.filter(q => q.sec === sec).concat(STUBS.filter(q => q.sec === sec));
+const pool = sec => BANK.filter(q => q.sec === sec).concat(st.set.gen ? STUBS.filter(q => q.sec === sec) : []);
 const mat = x => x && x.tpl && !x.q ? GEN.make(x.tpl) : x;
 const byId = id => isTpl(id) ? mat(STUBS.find(s => s.id === id)) : BANK[id];
 function update(q, ok) {
@@ -618,7 +709,7 @@ function forecast() {
 }
 
 // --- Ko'rinishlar
-const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan'];
+const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan', 'vSettings'];
 function show(v) {
   for (const s of VIEWS) $(s).hidden = s !== v;
   const tab = { vHome: 'home', vCode: 'code', vAI: 'ai' }[v] || (quiz ? quiz.mode : '');
@@ -645,6 +736,8 @@ function renderHome() {
   $('tdDiag').hidden = !!st.diag; $('tdPlan').hidden = !st.diag;
   if (st.diag) { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; $('tdPlanS').textContent = w ? (w.last ? 'Imtihon haftasi: toʻliq sinovlar' : `${weekIdx() + 1}-hafta · ${w.focus.map(short).join(' + ')}`) : 'Reja muddati tugadi — qayta diagnostika qiling'; }
   renderDay();
+  const cb = document.querySelector('.todo [data-go="calc"]'); if (cb) cb.hidden = !st.set.gen;
+  strictCheck();
   $('mastery').innerHTML = SECS.map(([sec, q]) => {
     const p = secP(sec, st.th[sec] || 0), n = st.nth[sec] || 0;
     return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))} <small>· ${q} savol · ${n} javob</small></span><span class="p" style="color:${n ? col(p) : 'var(--ink2)'}">${n ? Math.round(p * 100) + '%' : '—'}</span><div class="tr"><i style="width:${n ? Math.max(3, p * 100) : 0}%;background:${col(p)}"></i></div></div>`;
@@ -691,7 +784,8 @@ $('plSave').addEventListener('click', () => {
   const g = +$('plGoal').value, d = $('plDate').value || null, changedDate = !st.plan || st.plan.date !== d;
   st.plan = Object.assign({}, st.plan, { date: d });
   if (st.diag && changedDate) makePlan();
-  st.plan.goal = g; save(); $('plDlg').hidden = true; renderHome(); if (!$('vPlan').hidden) renderPlan();
+  if (!strictNeed()) st.plan.goal = g; else if (!st.plan.goal) st.plan.goal = 20;
+  save(); $('plDlg').hidden = true; renderHome(); if (!$('vPlan').hidden) renderPlan();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('plDlg').hidden = true; });
 
@@ -818,7 +912,7 @@ function buildCalc() {
 function buildPractice() {
   const foc = new Set(weekFocus()), weights = SECS.map(([sec, q]) => [sec, (q * (1.1 - secP(sec, st.th[sec] || 0)) + (st.nth[sec] ? 0 : 1)) * (foc.has(sec) ? 2 : 1)]);
   const total = weights.reduce((s, w) => s + w[1], 0), avoid = new Set(), out = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < (st.set.pracN || 10); i++) {
     let r = Math.random() * total, sec = weights[0][0];
     for (const [s, w] of weights) { if ((r -= w) <= 0) { sec = s; break; } }
     const q = pick(sec, 1, avoid)[0]; if (q) { avoid.add(q.id); out.push(q); }
@@ -867,6 +961,10 @@ function startQuiz(mode) {
 }
 function startTimer() {
   clearInterval(tick);
+  if (!st.set.timer) {
+    const up = () => { const t = Date.now() - quiz.t0; $('qTimer').textContent = `⏱ ${Math.floor(t / MIN)}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}`; };
+    up(); tick = setInterval(up, 1000); return;
+  }
   const upd = () => {
     const left = Math.max(0, 120 * MIN - (Date.now() - quiz.t0));
     $('qTimer').textContent = `${Math.floor(left / MIN)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
@@ -922,7 +1020,7 @@ function ansText(q, a) {
   if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${a[i] === '' ? '?' : q.R[a[i]]}`).join('; ');
   return a.map(i => q.L[i]).join(' → ');
 }
-const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
+const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
   (AI_ON ? `<button type="button" class="askai" data-ask="q" data-qi="${i}">${AI_IC}${ok ? 'AI-ustoz: chuqurroq tushuntir' : 'AI-ustoz: nega xato?'}</button>` : '');
 $('qAns').addEventListener('click', e => {
   const i = quiz.cur;
@@ -946,7 +1044,7 @@ $('qNext').addEventListener('click', () => {
   if (!quiz.checked[i]) {
     if (quiz.ans[i] === null && q.t !== 'Y3') { $('qFb').innerHTML = '<p class="note" style="margin-top:10px">Avval javobni tanlang.</p>'; return; }
     if (q.t === 'Y3' && quiz.ans[i] === null) quiz.ans[i] = quiz.perm[i];
-    quiz.checked[i] = true; update(q, isRight(q, quiz.ans[i])); save(); renderQ(); return;
+    quiz.checked[i] = true; const okA = isRight(q, quiz.ans[i]); update(q, okA); save(); renderQ(); if (!okA) vib(); return;
   }
   if (i < quiz.items.length - 1) { quiz.cur++; renderQ(); window.scrollTo(0, 0); }
   else { const ok = quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, n = quiz.items.length, wasRev = quiz.mode === 'review';
@@ -1291,12 +1389,147 @@ $('ownRef').addEventListener('click', renderOwner);
   pilotUI();
 })();
 
+// =====================================================================
+// --- Sozlamalar, qat'iy rejim, zaxira nusxa
+// =====================================================================
+const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function toast(t, ms = 3500) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, ms); }
+function vib() { if (!st.set.vib) return; try { if (NATIVE) NATIVE.vibrate(80); else if (navigator.vibrate) navigator.vibrate(80); } catch (e) {} }
+// Umumiy dialog: tugmalar [{t, cls, fn}]
+function gDialog(title, text, buttons) {
+  $('gDlgT').textContent = title; $('gDlgP').textContent = text; $('gDlgB').innerHTML = '';
+  for (const b of buttons) {
+    const el = document.createElement('button'); el.type = 'button'; el.className = b.cls || 'btn2'; el.textContent = b.t;
+    el.addEventListener('click', () => { $('gDlg').hidden = true; if (b.fn) b.fn(); });
+    $('gDlgB').append(el);
+  }
+  $('gDlg').hidden = false; const f = $('gDlgB').querySelector('button'); if (f) f.focus();
+}
+function applySettings() {
+  const root = document.documentElement, t = st.set.theme;
+  if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+  try { if (t === 'auto') localStorage.removeItem('inf86-theme'); else localStorage.setItem('inf86-theme', t); } catch (e) {}
+  document.body.style.zoom = st.set.scale && st.set.scale !== 1 ? String(st.set.scale) : '';
+}
+$('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  st.set.theme = dark ? 'light' : 'dark'; applySettings(); save();
+});
+
+// ---------- Qat'iy rejim: kunlik maqsad bajarilmaguncha ilova ekranga mahkamlanadi (faqat Android ilovada)
+let strictOn = false;
+try { strictOn = !!(NATIVE && NATIVE.isPinned()); } catch (e) {}
+const goalNow = () => ({ goal: (st.plan && st.plan.goal) || 20, done: cntDay(dayStart()) });
+const strictNeed = () => { const g = goalNow(); return !!(st.set.strict && NATIVE && g.done < g.goal); };
+function strictCheck() {
+  if (!BANK.length && !st.hist.length) return;
+  const { goal, done } = goalNow(), need = strictNeed();
+  if (NATIVE) {
+    try { NATIVE.setDayStatus(dayKey(), done, goal); } catch (e) {}
+    if (need && !strictOn) {
+      strictOn = true; try { NATIVE.startStrict(); } catch (e) {}
+      setTimeout(() => { try { if (strictNeed() && !NATIVE.isPinned()) pinHelp(); } catch (e) {} }, 3000);
+    } else if (!need && strictOn) {
+      strictOn = false; try { NATIVE.stopStrict(); } catch (e) {}
+      if (st.set.strict) toast("✓ Bugungi maqsad bajarildi! Qat'iy rejim o'chdi — endi ilovadan chiqishingiz mumkin.", 6000);
+    }
+  }
+  const bar = $('strictBar');
+  if (!st.set.strict || !NATIVE) { bar.hidden = true; return; }
+  bar.hidden = false; bar.classList.toggle('ok', !need);
+  $('strictIc').textContent = need ? '🔒' : '✅';
+  $('strictT').textContent = need ? `Qat'iy rejim: yana ${goal - done} ta savol` : "Bugungi maqsad bajarildi";
+  $('strictS').textContent = need ? `Kunlik maqsad ${goal} ta savol bajarilgach, ilovadan chiqish ochiladi.` : "Ilovadan bemalol chiqishingiz mumkin. Ertaga rejim yana yoqiladi.";
+}
+function pinHelp() {
+  gDialog("Ilovani mahkamlash yoqilmagan", "Qat'iy rejim ishlashi uchun telefon sozlamalarida «Ilovani mahkamlash» (App pinning / Закрепление приложений) funksiyasini yoqing. Odatda u Sozlamalar → Xavfsizlik bo'limida bo'ladi.",
+    [{ t: 'Sozlamalarni ochish', cls: 'btn', fn: () => { try { NATIVE.openSecuritySettings(); } catch (e) {} } }, { t: 'Keyinroq' }]);
+}
+window.appResume = () => { try { if (NATIVE) strictOn = !!NATIVE.isPinned(); strictCheck(); if (!$('vHome').hidden) renderHome(); } catch (e) {} };
+// Android «Orqaga» tugmasi: true — ilova ichida qaytildi, false — ilovadan chiqish mumkin
+window.appBack = () => {
+  for (const id of ['gDlg', 'qDlg', 'plDlg', 'pDlg', 'sDlg']) if (!$(id).hidden) { $(id).hidden = true; return true; }
+  if (!$('vQuiz').hidden && quiz) {
+    if (EX(quiz.mode) && quiz.started) { askEnd(); return true; }
+    quiz = null; clearInterval(tick); renderHome(); show('vHome'); return true;
+  }
+  if (!$('vCode').hidden && !$('cRun').hidden) { $('cRun').hidden = true; $('cList').hidden = false; return true; }
+  if ($('vHome').hidden) { renderHome(); show('vHome'); return true; }
+  return strictNeed();
+};
+
+// ---------- Sozlamalar ko'rinishi
+function segSet(id, v) { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === String(v))); }
+function renderSettings() {
+  segSet('sTheme', st.set.theme); segSet('sScale', st.set.scale);
+  const locked = strictNeed();
+  $('sGoal').value = String((st.plan && st.plan.goal) || 20); $('sGoal').disabled = locked;
+  $('sGoalNote').textContent = locked ? "Qat'iy rejim faol: maqsadni bugungi maqsad bajarilgach o'zgartirish mumkin." : '';
+  $('sDate').value = (st.plan && st.plan.date) || ''; $('sDate').min = new Date(Date.now() + DAY).toISOString().slice(0, 10);
+  $('sPracN').value = String(st.set.pracN || 10);
+  $('sExplain').checked = st.set.explain; $('sGen').checked = st.set.gen; $('sTimer').checked = st.set.timer; $('sVib').checked = st.set.vib;
+  $('sStrict').checked = st.set.strict; $('sStrict').disabled = locked;
+  $('sStrictGroup').hidden = !NATIVE; $('sRemGroup').hidden = !NATIVE;
+  $('sRem').checked = st.set.rem; $('sRemT').value = st.set.remT || '19:00';
+  $('sVer').textContent = NINFO.versionName ? 'v' + NINFO.versionName : 'veb-versiya';
+  $('sAbout').textContent = `Savollar bazasi: ${BANK.length} ta savol va ${STUBS.length} ta generator shabloni. Javoblar soni: ${st.hist.length}. ` +
+    (NATIVE ? `Natijalar telefon xotirasida saqlanadi va yangi versiya o'rnatilganda ham qoladi. ${NINFO.model ? 'Qurilma: ' + NINFO.model + '.' : ''}` : "Natijalar shu brauzerda saqlanadi.");
+}
+$('sTheme').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.set.theme = b.dataset.v; applySettings(); save(); renderSettings(); });
+$('sScale').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.set.scale = +b.dataset.v; applySettings(); save(); renderSettings(); });
+$('sGoal').addEventListener('change', () => { if (strictNeed()) { renderSettings(); return; } st.plan = Object.assign({}, st.plan, { goal: +$('sGoal').value }); save(); renderSettings(); toast('Kunlik maqsad: ' + $('sGoal').value + ' ta savol'); });
+$('sDate').addEventListener('change', () => { st.plan = Object.assign({}, st.plan, { date: $('sDate').value || null }); if (st.diag) { const g = st.plan.goal; makePlan(); if (g) st.plan.goal = g; } save(); toast('Imtihon sanasi saqlandi'); });
+$('sPracN').addEventListener('change', () => { st.set.pracN = +$('sPracN').value; save(); });
+for (const [id, k] of [['sExplain', 'explain'], ['sGen', 'gen'], ['sTimer', 'timer'], ['sVib', 'vib']]) $(id).addEventListener('change', () => { st.set[k] = $(id).checked; save(); });
+$('sStrict').addEventListener('change', () => {
+  if (!$('sStrict').checked && strictNeed()) { $('sStrict').checked = true; return; }
+  if ($('sStrict').checked) {
+    gDialog("Qat'iy rejimni yoqasizmi?", `Bugungi maqsad (${goalNow().goal} ta savol) bajarilmaguncha ilovadan chiqib bo'lmaydi va maqsadni o'zgartirib bo'lmaydi. Ekran odatdagidek o'chadi. Har kuni avtomatik yoqiladi.`,
+      [{ t: 'Ha, yoqish', cls: 'btn', fn: () => { st.set.strict = true; save(); renderSettings(); } }, { t: 'Bekor qilish', fn: () => { $('sStrict').checked = false; } }]);
+  } else { st.set.strict = false; save(); renderSettings(); }
+});
+$('sPinBtn').addEventListener('click', () => { try { NATIVE.openSecuritySettings(); } catch (e) {} });
+function remApply() { const [h, m] = (st.set.remT || '19:00').split(':').map(Number); try { NATIVE.setReminder(!!st.set.rem, h || 0, m || 0); } catch (e) {} }
+$('sRem').addEventListener('change', () => { st.set.rem = $('sRem').checked; save(); remApply(); if (st.set.rem) toast('Eslatma har kuni ' + st.set.remT + ' da keladi'); });
+$('sRemT').addEventListener('change', () => { st.set.remT = $('sRemT').value || '19:00'; save(); remApply(); });
+
+// ---------- Zaxira nusxa
+$('sExport').addEventListener('click', () => {
+  flushNative();
+  const data = JSON.stringify({ app: 'informatika86', v: 1, exported: Date.now(), st });
+  const name = `informatika86-zaxira-${dayKey()}.json`;
+  if (NATIVE) { try { if (NATIVE.shareBackup(data, name)) return; } catch (e) {} }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('Zaxira fayli saqlandi: ' + name);
+});
+$('sImport').addEventListener('click', () => $('sFile').click());
+$('sFile').addEventListener('change', async () => {
+  const f = $('sFile').files[0]; $('sFile').value = ''; if (!f) return;
+  let o = null; try { o = JSON.parse(await f.text()); } catch (e) {}
+  if (!o || o.app !== 'informatika86' || !o.st) { gDialog("Fayl mos emas", "Bu Informatika 86+ zaxira fayli emas.", [{ t: 'Yopish', cls: 'btn' }]); return; }
+  const imp = Object.assign(blank(), o.st), n = (imp.hist || []).length;
+  gDialog('Zaxiradan tiklash', `Faylda ${n} ta javob bor (${new Date(o.exported).toLocaleDateString()}). Hozirgi natijalar bilan birlashtirilsinmi?`, [
+    { t: 'Birlashtirish (tavsiya)', cls: 'btn', fn: () => { st = merge(st, imp); st.set = Object.assign({}, SET_DEF, st.set); save(); flushNative(); applySettings(); renderHome(); renderSettings(); toast('Natijalar tiklandi'); } },
+    { t: 'Faqat fayldagisini qoldirish', fn: () => { st = imp; st.set = Object.assign({}, SET_DEF, st.set); save(); flushNative(); applySettings(); renderHome(); renderSettings(); toast('Natijalar fayldan tiklandi'); } },
+    { t: 'Bekor qilish' }]);
+});
+$('sReset').addEventListener('click', () => {
+  gDialog('Natijalarni tozalaysizmi?', `${st.hist.length} ta javob, prognoz, diagnostika va reja butunlay o'chiriladi. Avval zaxira nusxa olishni tavsiya qilamiz.`, [
+    { t: 'Ha, hammasini o\'chirish', cls: 'btn', fn: () => { const keep = st.set; st = blank(); st.set = Object.assign({}, keep, { strict: false }); save(); flushNative(); renderHome(); renderSettings(); toast('Natijalar tozalandi'); } },
+    { t: 'Bekor qilish' }]);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('gDlg').hidden = true; });
+applySettings();
+
 // --- Navigatsiya
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   const g = b.dataset.go;
   if (g === 'ai') { openAI(); return; }
   if (g === 'plan') { renderPlan(); show('vPlan'); return; }
+  if (g === 'settings') { if (quiz && EX(quiz.mode) && quiz.started) return; renderSettings(); show('vSettings'); return; }
   if (quiz && EX(quiz.mode) && quiz.started && g !== quiz.mode) { clearInterval(tick); quiz = null; }
   clearInterval(tick);
   if (g === 'home') { quiz = null; renderHome(); show('vHome'); }
@@ -1307,6 +1540,7 @@ document.addEventListener('click', e => {
 renderHome();
 Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r => r.json()), fetch('lessons.json').then(r => r.json())]).then(([b, t, l]) => {
   BANK = b; TRACES = t; LESSONS = l; buildIndex(); renderHome(); renderCodeList(); renderFind();
+  if (NATIVE && st.set.rem) remApply();
 }).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab boʻlmadi. Sahifani yangilang.</p>'; });
 
 // AI-ustoz imkoniyati (Claude ichida ochilganda)
@@ -1320,7 +1554,7 @@ if (window.claude && typeof window.claude.use === 'function') {
   for (const b of document.querySelectorAll('.askai')) b.hidden = true;
 }
 // Oflayn ishlash (faqat mustaqil ilovada; Claude oynasida service worker yo'q)
-if ('serviceWorker' in navigator && !(window.claude && window.claude.use) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+if ('serviceWorker' in navigator && !NATIVE && !(window.claude && window.claude.use) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 }
