@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informatika 86+ — pilot natijalari tahlili</title>
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--ink:#121a2b;--ink2:#5a6478;--line:#d9dfeb;--acc:#2f5bea;--ok:#138a4b;--bad:#c62f2f;--mid:#b7791f}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--c:#131c2e;--ink:#e8edf7;--ink2:#9aa6bd;--line:#263248;--acc:#6f8dff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 10px}p.s{color:var(--ink2);margin:0 0 16px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;background:var(--c);cursor:pointer}.drop.on{border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.k{background:var(--c);border:1px solid var(--line);border-radius:12px;padding:12px}.k b{display:block;font-size:24px}.k span{color:var(--ink2);font-size:13px}
+.k.ok{border-color:var(--ok)}.k.bad{border-color:var(--bad)}.k em{font-style:normal;font-size:12.5px;font-weight:600}.k.ok em{color:var(--ok)}.k.bad em{color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:var(--c);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:color-mix(in srgb,var(--acc) 10%,var(--c));font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+button{min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid var(--acc);background:none;color:var(--acc);font-weight:600;cursor:pointer;margin:12px 8px 0 0}
+.wrap{overflow-x:auto}.muted{color:var(--ink2)}
+</style></head><body><main>
+<h1>Pilot natijalari tahlili</h1>
+<p class="s">Ishtirokchilar yuborgan <code>pilot-….json</code> fayllarini shu yerga tashlang (bir nechtasini birdaniga). Hammasi shu brauzerda hisoblanadi, hech qayerga yuborilmaydi. Bir ishtirokchidan bir nechta fayl kelsa, eng yangisi olinadi.</p>
+<label class="drop" id="drop"><input type="file" id="f" accept=".json,application/json" multiple hidden><b>Fayllarni tanlang yoki shu yerga tashlang</b><div class="muted" id="cnt">Hali fayl yo'q</div></label>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+const P={}; // code -> report
+const ERR=[];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const med=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+const r1=x=>x==null?'—':(Math.round(x*10)/10).toLocaleString('uz');
+const d=t=>t?new Date(t).toISOString().slice(0,10):'—';
+async function add(files){
+  for(const f of files){
+    try{const j=JSON.parse(await f.text());
+      if(j.app!=='informatika86'||j.kind!=='pilot'){ERR.push(f.name+': pilot hisoboti emas');continue;}
+      const key=j.code?'P-'+j.code:'ID '+j.aid; if(!P[key]||P[key].at<j.at)P[key]=j;
+    }catch(e){ERR.push(f.name+': o\'qib bo\'lmadi');}
+  }
+  render();
+}
+function row(key,j){
+  const t0=j.t0||0, ex=(j.exams||[]).filter(e=>!t0||e.t>=t0), last=ex.length?ex[ex.length-1].score:null;
+  const diag=j.diag?j.diag.f:null, delta=(last!=null&&diag!=null)?last-diag:null;
+  const e=j.end||{}, s=j.start||{}, fin=j.final||{};
+  return {key,ver:j.ver,t0:d(t0),staj:s.staj,toifa:s.toifa,prev:s.prev,goal:s.goal,diag,last,nEx:ex.length,delta,
+    days:j.totals?.activeDays??0,ans:j.totals?.answers??0,acc:j.totals?.answers?Math.round(j.totals.correct/j.totals.answers*100):null,xp:j.totals?.xp??0,
+    sus:j.sus,help:e.help,nps:e.nps,buy:e.buy,wtp:e.wtp,strict:e.strict,att:fin.att,rep:(j.reports||[]).length,best:e.best,worst:e.worst,bugs:e.bugs,emerg:j.strict?.emerg};
+}
+const K=(v,l,ok,crit)=>`<div class="k ${ok==null?'':ok?'ok':'bad'}"><b>${v}</b><span>${l}</span>${crit?`<br><em>${ok==null?'ma\'lumot yetarli emas':ok?'✓ ':'✗ '}${crit}</em>`:''}</div>`;
+let ROWS=[];
+function render(){
+  ROWS=Object.entries(P).map(([k,j])=>row(k,j)).sort((a,b)=>a.key.localeCompare(b.key));
+  $('cnt').textContent=`${ROWS.length} ishtirokchi yuklandi`+(ERR.length?` · ${ERR.length} ta fayl o'tkazib yuborildi`:'');
+  if(!ROWS.length){$('out').innerHTML='';return;}
+  const n=ROWS.length, act=ROWS.filter(r=>r.days>=10).length, deltas=ROWS.map(r=>r.delta).filter(x=>x!=null);
+  const sus=ROWS.map(r=>r.sus).filter(x=>x!=null), nps=ROWS.map(r=>r.nps).filter(x=>x!=null);
+  const npsScore=nps.length?Math.round((nps.filter(x=>x>=9).length-nps.filter(x=>x<=6).length)/nps.length*100):null;
+  const buys=ROWS.map(r=>r.buy).filter(Boolean), yes=buys.filter(b=>b==='Ha').length;
+  const wtp=ROWS.map(r=>r.wtp).filter(x=>x>0), att=ROWS.filter(r=>r.att!=null&&r.diag!=null);
+  const md=avg(deltas), ms=avg(sus), pa=n?act/n*100:null, py=buys.length?yes/buys.length*100:null;
+  const ok=(v,t)=>v==null?null:v>=t;
+  const pass=[ok(pa,60),ok(md,5),ok(ms,70),ok(npsScore,30),ok(py,40)];
+  const verdict=pass.includes(null)?'Hali yakuniy xulosa uchun ma\'lumot yetarli emas.':pass.every(Boolean)?'Barcha mezonlar bajarildi — sotuvga o\'tish mumkin.':pass.filter(Boolean).length>=3?'Ko\'p mezon bajarildi — bajarilmaganlarini tuzatib, sotuvni boshlash mumkin.':'Mezonlarning yarmidan kami bajarildi — mahsulotni tuzatib, pilotni takrorlash kerak.';
+  $('out').innerHTML=`<h2>Asosiy ko'rsatkichlar va qaror mezonlari</h2><div class="kpis">
+    ${K(n,'ishtirokchi')}
+    ${K(pa==null?'—':Math.round(pa)+'%','14 kundan ≥10 kun faol',ok(pa,60),'mezon: ≥ 60%')}
+    ${K(md==null?'—':(md>0?'+':'')+r1(md),`nazorat sinovi − diagnostika (${deltas.length} kishi)`,ok(md,5),'mezon: ≥ +5 ball')}
+    ${K(r1(ms),`SUS, qulaylik (${sus.length} kishi)`,ok(ms,70),'mezon: ≥ 70')}
+    ${K(npsScore==null?'—':npsScore,`NPS (${nps.length} kishi)`,ok(npsScore,30),'mezon: ≥ 30')}
+    ${K(py==null?'—':Math.round(py)+'%',`«Ha, sotib olaman» (${buys.length} kishi)`,ok(py,40),'mezon: ≥ 40%')}
+    ${K(wtp.length?Math.round(med(wtp)).toLocaleString('uz')+' so\'m':'—','to\'lashga tayyor narx (mediana)')}
+    ${K(ROWS.reduce((s,r)=>s+r.rep,0),'savollardagi xato xabarlari')}
+    ${K(att.length?(r1(avg(att.map(r=>r.att-r.diag)))):'—',`attestatsiya − diagnostika (${att.length} kishi)`)}
+  </div><p><b>Xulosa:</b> ${verdict}</p>
+  <h2>Ishtirokchilar</h2><div class="wrap"><table><thead><tr><th>Kod</th><th>Boshladi</th><th>Toifa</th><th>Oldingi ball</th><th>Maqsad</th><th>Diagnostika</th><th>Oxirgi sinov</th><th>O'zgarish</th><th>Faol kun</th><th>Javoblar</th><th>To'g'ri, %</th><th>XP</th><th>SUS</th><th>NPS</th><th>Sotib olish</th><th>Narx, so'm</th><th>Attestatsiya</th><th>Xato xabarlari</th></tr></thead><tbody>
+  ${ROWS.map(r=>`<tr><td>${esc(r.key)}</td><td>${r.t0}</td><td>${esc(r.toifa)}</td><td class="n">${r.prev??'—'}</td><td class="n">${r.goal??'—'}</td><td class="n">${r.diag??'—'}</td><td class="n">${r.last??'—'}</td><td class="n">${r.delta==null?'—':(r.delta>0?'+':'')+r.delta}</td><td class="n">${r.days}</td><td class="n">${r.ans}</td><td class="n">${r.acc??'—'}</td><td class="n">${r.xp}</td><td class="n">${r.sus??'—'}</td><td class="n">${r.nps??'—'}</td><td>${esc(r.buy||'—')}</td><td class="n">${r.wtp?r.wtp.toLocaleString('uz'):'—'}</td><td class="n">${r.att??'—'}</td><td class="n">${r.rep}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2>Ochiq javoblar</h2><div class="wrap"><table><thead><tr><th>Kod</th><th>Eng foydali</th><th>Nima xalaqit berdi</th><th>Uchragan xatolar</th></tr></thead><tbody>
+  ${ROWS.filter(r=>r.best||r.worst||r.bugs).map(r=>`<tr><td>${esc(r.key)}</td><td>${esc(r.best)}</td><td>${esc(r.worst)}</td><td>${esc(r.bugs)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Hali yo\'q</td></tr>'}
+  </tbody></table></div>
+  <h2>Savollardagi xato xabarlari</h2><div class="wrap"><table><thead><tr><th>Kod</th><th>Savol ID</th><th>Sabab</th><th>Savol boshi</th></tr></thead><tbody>
+  ${Object.entries(P).flatMap(([k,j])=>(j.reports||[]).map(x=>`<tr><td>${esc(k)}</td><td>${esc(x.id)}</td><td>${esc(x.r)}</td><td>${esc(x.q)}</td></tr>`)).join('')||'<tr><td colspan="4" class="muted">Hali yo\'q</td></tr>'}
+  </tbody></table></div>
+  <button id="csv" type="button">CSV yuklab olish</button><button id="clr" type="button">Tozalash</button>
+  ${ERR.length?`<p class="muted">O'tkazib yuborilgan fayllar: ${ERR.map(esc).join('; ')}</p>`:''}`;
+  $('csv').onclick=()=>{const cols=Object.keys(ROWS[0]);const csv=[cols,...ROWS.map(r=>cols.map(c=>r[c]??''))].map(a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='pilot-natijalar.csv';a.click();};
+  $('clr').onclick=()=>{for(const k in P)delete P[k];ERR.length=0;render();};
+}
+$('f').addEventListener('change',e=>add(e.target.files));
+const dr=$('drop');['dragenter','dragover'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('on');}));
+['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('on');}));
+dr.addEventListener('drop',e=>add(e.dataTransfer.files));
+</script></main></body></html>

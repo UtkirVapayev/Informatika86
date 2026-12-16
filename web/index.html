@@ -335,6 +335,19 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
 .steps3>li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
 #lCode{width:100%;min-height:88px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font:500 13px "JetBrains Mono",monospace;resize:vertical}
 .why{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--mid) 14%,var(--surface));border:1px solid var(--mid);margin-bottom:14px;font-size:15px}
+.reportbtn{margin-top:8px;background:none;border:0;color:var(--ink2);font-size:13.5px;min-height:36px;padding:0 4px;text-decoration:underline;cursor:pointer}
+.lik{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.lik button,.nps button{min-height:40px;padding:0;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:600}
+.lik button[aria-pressed=true],.nps button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-top:6px}.nps button{min-height:36px;font-size:13px}
+.likl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:2px}
+.sq{padding:12px 0;border-bottom:1px solid var(--line)}.sq:last-child{border-bottom:0}.sq>b{font-weight:600;font-size:15px;display:block}
+.sq input[type=number],.sq input[type=text],.sq textarea,.sq select{width:100%;margin-top:6px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:15px}
+.pstep{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.pstep:last-child{border-bottom:0}
+.pstep .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:700}
+.pstep.done .n{background:var(--ok);color:#fff}
+.pstep small{display:block;color:var(--ink2);font-size:13px}
+.pstep button{min-height:38px;font-size:14px;padding:0 12px}
 .ver{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2)}
 [hidden]{display:none!important}
 </style>
@@ -552,6 +565,11 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
       <div class="srow"><b>Natijalarni tozalash</b><button class="btn2" type="button" id="sReset" style="color:var(--bad)">Tozalash</button><small>Barcha javoblar, prognoz, reja va diagnostika o'chiriladi.</small></div>
     </div></div>
 
+    <div class="sgroup"><div class="kicker">pilot va fikr-mulohaza</div><div class="card">
+      <div class="srow"><b>Pilot dasturi</b><button class="btn2" type="button" data-go="pilot">Ochish</button><small>So'rovnomalar va pilot hisobotini yuborish.</small></div>
+      <div class="srow"><b>Savollardagi xatolar</b><button class="btn2" type="button" id="sRepSend">Yuborish</button><small id="sRepNote"></small></div>
+    </div></div>
+
     <div class="sgroup"><div class="kicker">ilova haqida</div><div class="card">
       <div class="srow"><b>Informatika 86+</b><span class="ver" id="sVer"></span><small id="sAbout"></small></div>
     </div></div>
@@ -582,6 +600,26 @@ h2.s .mono{font-size:13px;font-weight:500;color:var(--cy)}
         <li><div><b>Olingan kodni kiriting</b><textarea id="lCode" placeholder="I86-…" spellcheck="false" autocapitalize="characters" autocomplete="off"></textarea><button class="btn" type="button" id="lApply" style="margin-top:8px">Faollashtirish</button><p class="note" id="lMsg" style="margin:6px 0 0"></p></div></li>
       </ol>
     </div></div>
+  </div>
+</section>
+
+<section id="vPilot" hidden>
+  <div class="pad">
+    <div class="kicker">pilot dasturi</div>
+    <h2 class="s" style="font-size:24px">Pilot</h2>
+    <p class="note" id="plIntro" style="margin:0 0 14px"></p>
+    <div class="card" id="plSteps"></div>
+    <p class="note" style="margin-top:14px">Hisobotda ismingiz yo'q: faqat ishtirokchi kodi, mashq statistikasi, sinov natijalari va so'rovnoma javoblari. Fayl faqat «Hisobotni yuborish» bosilganda va siz tanlagan joyga yuboriladi.</p>
+  </div>
+</section>
+
+<section id="vSurvey" hidden>
+  <div class="pad">
+    <div class="kicker" id="svKick">so'rovnoma</div>
+    <h2 class="s" style="font-size:22px" id="svTitle"></h2>
+    <div class="card" style="padding:4px 14px" id="svBody"></div>
+    <p class="note" id="svMsg"></p>
+    <button class="btn" type="button" id="svSave" style="margin-top:8px">Saqlash</button>
   </div>
 </section>
 
@@ -723,7 +761,7 @@ async function pushNow() {
 }
 function merge(a, b) {
   const out = blank(), newer = (a.saved || 0) >= (b.saved || 0) ? a : b, older = newer === a ? b : a;
-  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set); out.lic = newer.lic || older.lic;
+  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set); out.lic = newer.lic || older.lic; out.pilot = newer.pilot || older.pilot; out.reports = (newer.reports || []).length >= (older.reports || []).length ? newer.reports : older.reports;
   for (const id of new Set([...Object.keys(a.it), ...Object.keys(b.it)])) { const x = a.it[id], y = b.it[id]; out.it[id] = !x ? y : !y ? x : (x.last >= y.last ? x : y); }
   const hm = new Map(); [...a.hist, ...b.hist].forEach(h => hm.set(h.t + ':' + h.id, h)); out.hist = [...hm.values()].sort((p, q) => p.t - q.t).slice(-3000);
   const em = new Map(); [...a.exams, ...b.exams].forEach(e => em.set(e.t, e)); out.exams = [...em.values()].sort((p, q) => p.t - q.t);
@@ -796,7 +834,7 @@ function forecast() {
 }
 
 // --- Ko'rinishlar
-const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan', 'vSettings', 'vPremium'];
+const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vAI', 'vPlan', 'vSettings', 'vPremium', 'vPilot', 'vSurvey'];
 function show(v) {
   for (const s of VIEWS) $(s).hidden = s !== v;
   const tab = { vHome: 'home', vCode: 'code', vAI: 'ai' }[v] || (quiz ? quiz.mode : '');
@@ -1117,7 +1155,7 @@ function ansText(q, a) {
   if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${a[i] === '' ? '?' : q.R[a[i]]}`).join('; ');
   return a.map(i => q.L[i]).join(' → ');
 }
-const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}${quiz && quiz.xp && quiz.xp[i] ? `<span class="xpb">+${quiz.xp[i]} XP</span>` : ''}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}</div>` +
+const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}${quiz && quiz.xp && quiz.xp[i] ? `<span class="xpb">+${quiz.xp[i]} XP</span>` : ''}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}<button type="button" class="reportbtn" data-rep="${esc(String(q.id))}">⚑ Savolda xato bormi?</button></div>` +
   (AI_ON ? `<button type="button" class="askai" data-ask="q" data-qi="${i}">${AI_IC}${ok ? 'AI-ustoz: chuqurroq tushuntir' : 'AI-ustoz: nega xato?'}</button>` : '');
 $('qAns').addEventListener('click', e => {
   const i = quiz.cur;
@@ -1709,6 +1747,7 @@ function renderSettings() {
   $('sLockInfo').textContent = locked ? `Qulf faol: yana ${lockLeft()} XP.` : (st.set.strict ? "Qulfni hozir yoqish (sinab ko'rish yoki o'zingizni majburlash uchun)." : "Avval Qat'iy rejimni yoqing.") +
     (LK.emerg ? ` Favqulodda ochishlar: ${LK.emerg} marta.` : '');
   $('sRem').checked = st.set.rem; $('sRemT').value = st.set.remT || '19:00';
+  $('sRepNote').textContent = (st.reports || []).length ? `${st.reports.length} ta xabar yig'ilgan — Telegram orqali yuboring.` : "Savol ostidagi «⚑ Savolda xato bormi?» tugmasi bilan belgilang.";
   $('sVer').textContent = NINFO.versionName ? 'v' + NINFO.versionName : 'veb-versiya';
   $('sAbout').textContent = `Savollar bazasi: ${BANK.filter(q => !q.hide).length} ta savol va ${STUBS.length} ta generator shabloni. Javoblar soni: ${st.hist.length}. ` +
     (NATIVE ? `Natijalar telefon xotirasida saqlanadi va yangi versiya o'rnatilganda ham qoladi. ${NINFO.model ? 'Qurilma: ' + NINFO.model + '.' : ''}` : "Natijalar shu brauzerda saqlanadi.");
@@ -1786,12 +1825,164 @@ applySettings();
 // Avtomatik sinovlar uchun ichki holatga kirish
 window.__i86 = { get LIC() { return LIC; }, devId, decodeLic, freeLeft, get st() { return st; }, get quiz() { return quiz; }, set quiz(v) { quiz = v; }, get BANK() { return BANK; }, xpDay, dayStart, lockActive, update, show, renderHome };
 
+
+// =====================================================================
+// --- Savoldagi xato haqida xabar va Pilot dasturi (so'rovnomalar, hisobot)
+// =====================================================================
+const REP_REASONS = ["Javob kaliti noto'g'ri", "Bir nechta variant to'g'ri", "Savol tushunarsiz", "Imlo yoki atama xatosi", "Mavzu imtihonga mos emas"];
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-rep]'); if (!b) return;
+  const id = b.dataset.rep, q = byId(isTpl(id) ? id : +id);
+  gDialog('Savolda xato', "Nima noto'g'ri? Xabaringiz keyingi yangilanishda savolni tuzatishga yordam beradi.", REP_REASONS.map(r => ({ t: r, fn: () => {
+    st.reports = st.reports || [];
+    st.reports.push({ t: Date.now(), id: isTpl(id) ? id : +id, r, q: q ? String(q.q).slice(0, 160) : '' });
+    if (st.reports.length > 300) st.reports.splice(0, st.reports.length - 300);
+    save(); toast('Rahmat! Xabar saqlandi. Sozlamalar → «Savollardagi xatolar» orqali yuborasiz.', 4500);
+  } })).concat([{ t: 'Bekor qilish', cls: 'btn' }]));
+});
+function shareJson(obj, name) {
+  const data = JSON.stringify(obj);
+  if (NATIVE) { try { if (NATIVE.shareBackup(data, name)) return; } catch (e) {} }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('Fayl saqlandi: ' + name + ". Uni Telegram'da @" + ((SHOP.contact && SHOP.contact.telegram) || 'sotuvchi') + " ga yuboring.", 6000);
+}
+$('sRepSend').addEventListener('click', () => {
+  const r = st.reports || [];
+  if (!r.length) { toast("Hozircha xato xabari yo'q. Savol ostidagi «⚑ Savolda xato bormi?» tugmasidan foydalaning."); return; }
+  shareJson({ app: 'informatika86', kind: 'reports', v: 1, ver: NINFO.versionName || 'web', aid: devId(), at: Date.now(), reports: r }, `xatolar-${fmtId(devId())}-${dayKey()}.json`);
+});
+
+const PILOT_DAYS = 14;
+const SUS10 = [
+  "Bu ilovadan tez-tez foydalanishni xohlayman.",
+  "Ilova keraksiz darajada murakkab.",
+  "Ilovadan foydalanish oson.",
+  "Bu ilovadan foydalanish uchun texnik yordam kerak bo'ladi.",
+  "Ilovaning turli qismlari bir-biri bilan yaxshi bog'langan.",
+  "Ilovada nomuvofiqliklar juda ko'p.",
+  "Ko'pchilik bu ilovadan foydalanishni tez o'rganadi deb o'ylayman.",
+  "Ilovadan foydalanish juda noqulay.",
+  "Ilovadan foydalanishda o'zimni ishonchli his qildim.",
+  "Ishni boshlashdan oldin ko'p narsani o'rganishim kerak bo'ldi."];
+const SURVEYS = {
+  start: { title: "Boshlang'ich so'rovnoma", kick: 'pilot · 1-qadam', qs: [
+    { k: 'staj', t: 'select', l: "Pedagogik stajingiz", o: ['3 yilgacha', '3–10 yil', '10–20 yil', '20 yildan ko\'p'] },
+    { k: 'toifa', t: 'select', l: 'Hozirgi toifangiz', o: ['Toifasiz (mutaxassis)', 'Ikkinchi toifa', 'Birinchi toifa', 'Oliy toifa'] },
+    { k: 'prev', t: 'number', l: "Oxirgi attestatsiya balingiz (topshirmagan bo'lsangiz bo'sh qoldiring)", min: 0, max: 100 },
+    { k: 'goal', t: 'number', l: 'Qaysi ballni olishni maqsad qilgansiz?', min: 0, max: 100 },
+    { k: 'when', t: 'select', l: 'Keyingi attestatsiyani qachon topshirmoqchisiz?', o: ['2027-yil bahor', '2027-yil kuz', 'Keyinroq', 'Hali bilmayman'] },
+    { k: 'time', t: 'select', l: 'Kuniga tayyorgarlikka qancha vaqt ajrata olasiz?', o: ['15 daqiqagacha', '15–30 daqiqa', '30–60 daqiqa', '1 soatdan ko\'p'] },
+    { k: 'how', t: 'select', l: 'Hozir qanday tayyorlanyapsiz?', o: ['Tayyorlanmayapman', 'PDF/Telegram savol to\'plamlari', 'Kurslar yoki repetitor', 'Darsliklar bo\'yicha mustaqil'] },
+    { k: 'consent', t: 'check', l: "Pilotda qatnashishga va anonim natijalarim (ismsiz) ilovani yaxshilash uchun tahlil qilinishiga roziman." }] },
+  end: { title: "Yakuniy so'rovnoma", kick: 'pilot · 4-qadam', qs: [
+    ...SUS10.map((l, i) => ({ k: 'sus' + (i + 1), t: 'likert', l: (i + 1) + '. ' + l })),
+    { k: 'help', t: 'likert', l: '11. Ilova attestatsiyaga tayyorgarlikda menga yordam berdi.' },
+    { k: 'strict', t: 'select', l: "12. Qat'iy rejim haqida fikringiz", o: ['Ishlatmadim', 'Foydali bo\'ldi', 'Foydasiz', 'Xalaqit berdi'] },
+    { k: 'nps', t: 'nps', l: "13. Hamkasbingizga bu ilovani tavsiya qilish ehtimoli qanday? (0 — umuman yo'q, 10 — albatta)" },
+    { k: 'buy', t: 'select', l: "14. Premium 3 oy uchun 79 000 so'm bo'lsa, sotib olasizmi?", o: ['Ha', 'Balki', 'Yo\'q'] },
+    { k: 'wtp', t: 'number', l: "15. 3 oylik tayyorgarlik uchun eng ko'pi bilan qancha to'lashga tayyorsiz (so'm)?", min: 0, max: 10000000 },
+    { k: 'best', t: 'text', l: '16. Ilovada eng foydali narsa nima bo\'ldi?' },
+    { k: 'worst', t: 'text', l: '17. Nima xalaqit berdi yoki nimani o\'zgartirish kerak?' },
+    { k: 'bugs', t: 'text', l: "18. Savollarda yoki ilovada xato uchratdingizmi? Qaysi?" }] },
+  final: { title: 'Attestatsiya natijasi', kick: 'pilot · keyinroq', qs: [
+    { k: 'att', t: 'number', l: 'Attestatsiyada olgan balingiz', min: 0, max: 100 },
+    { k: 'attDate', t: 'text', l: 'Attestatsiya sanasi (masalan, 2027-04-15)' },
+    { k: 'attHelp', t: 'likert', l: 'Ilova bu natijaga erishishda yordam berdi.' }] } };
+let svCur = null, svAns = {};
+const likHtml = (k, v) => `<div class="lik" data-k="${k}">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-pressed="${v === n}">${n}</button>`).join('')}</div><div class="likl"><span>Umuman qo'shilmayman</span><span>To'liq qo'shilaman</span></div>`;
+function openSurvey(kind) {
+  const S = SURVEYS[kind]; svCur = kind; svAns = Object.assign({}, ((st.pilot || {}).sv || {})[kind] || {});
+  $('svTitle').textContent = S.title; $('svKick').textContent = S.kick; $('svMsg').textContent = '';
+  $('svBody').innerHTML = S.qs.map(q => {
+    const v = svAns[q.k];
+    let inp = '';
+    if (q.t === 'select') inp = `<select data-k="${q.k}"><option value="">— tanlang —</option>${q.o.map(o => `<option${v === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    else if (q.t === 'number') inp = `<input type="number" inputmode="numeric" data-k="${q.k}" min="${q.min}" max="${q.max}" value="${v ?? ''}">`;
+    else if (q.t === 'text') inp = `<textarea data-k="${q.k}" rows="2">${esc(v || '')}</textarea>`;
+    else if (q.t === 'likert') inp = likHtml(q.k, v);
+    else if (q.t === 'nps') inp = `<div class="nps" data-k="${q.k}">${[...Array(11).keys()].map(n => `<button type="button" data-v="${n}" aria-pressed="${v === n}">${n}</button>`).join('')}</div>`;
+    else if (q.t === 'check') return `<div class="sq"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-k="${q.k}" ${v ? 'checked' : ''} style="width:22px;height:22px;margin-top:2px"><span>${esc(q.l)}</span></label></div>`;
+    return `<div class="sq"><b>${esc(q.l)}</b>${inp}</div>`;
+  }).join('');
+  show('vSurvey'); window.scrollTo(0, 0);
+}
+$('svBody').addEventListener('click', e => {
+  const b = e.target.closest('.lik button, .nps button'); if (!b) return;
+  const box = b.parentElement; svAns[box.dataset.k] = +b.dataset.v;
+  for (const x of box.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+});
+$('svSave').addEventListener('click', () => {
+  const S = SURVEYS[svCur];
+  for (const el of $('svBody').querySelectorAll('select[data-k], input[data-k], textarea[data-k]')) {
+    const k = el.dataset.k;
+    if (el.type === 'checkbox') svAns[k] = el.checked;
+    else if (el.type === 'number') svAns[k] = el.value === '' ? null : Math.max(+el.min || 0, Math.min(+el.max || 1e9, +el.value));
+    else svAns[k] = el.value.trim();
+  }
+  const need = S.qs.filter(q => ['likert', 'nps', 'select', 'check'].includes(q.t) && (svAns[q.k] == null || svAns[q.k] === '' || svAns[q.k] === false));
+  if (svCur === 'start' && !svAns.consent) { $('svMsg').textContent = "Davom etish uchun rozilik belgisini qo'ying."; return; }
+  if (need.length && svCur !== 'final') { $('svMsg').textContent = `${need.length} ta savolga javob berilmagan.`; return; }
+  st.pilot = st.pilot || {}; st.pilot.sv = st.pilot.sv || {};
+  st.pilot.sv[svCur] = Object.assign({ at: Date.now() }, svAns);
+  if (svCur === 'start' && !st.pilot.t0) st.pilot.t0 = Date.now();
+  save(); renderPilot(); show('vPilot'); toast("So'rovnoma saqlandi");
+});
+function susScore(sv) {
+  if (!sv) return null; let s = 0;
+  for (let i = 1; i <= 10; i++) { const v = sv['sus' + i]; if (v == null) return null; s += i % 2 ? v - 1 : 5 - v; }
+  return s * 2.5;
+}
+function pilotReport() {
+  const P = st.pilot || {}, t0 = P.t0 || 0, d0 = t0 ? new Date(t0).setHours(0, 0, 0, 0) : 0;
+  const H = st.hist.filter(h => h.t >= d0), days = {};
+  for (const h of H) { const k = new Date(h.t).toISOString().slice(0, 10); const d = days[k] || (days[k] = { n: 0, ok: 0, xp: 0 }); d.n++; if (h.ok) d.ok++; d.xp += xpOf(h); }
+  const secs = {};
+  for (const h of H) { const q = byId(h.id); if (!q) continue; const s = secs[q.sec] || (secs[q.sec] = { n: 0, ok: 0 }); s.n++; if (h.ok) s.ok++; }
+  let f = null; try { f = forecast(); } catch (e) {}
+  readLock();
+  return { app: 'informatika86', kind: 'pilot', v: 1, ver: NINFO.versionName || 'web', model: NINFO.model || '', aid: devId(),
+    code: LIC.L ? LIC.L.serial : null, plan: LIC.L ? LIC.L.plan : null, premium: isPrem(), at: Date.now(), t0,
+    start: (P.sv || {}).start || null, end: (P.sv || {}).end || null, final: (P.sv || {}).final || null, sus: susScore((P.sv || {}).end),
+    diag: st.diag ? { t: st.diag.t, raw: st.diag.raw, n: st.diag.n, f: st.diag.f, lo: st.diag.lo, hi: st.diag.hi, min: st.diag.min } : null,
+    exams: st.exams.map(e => ({ t: e.t, score: e.score })), forecast: f ? { mid: f.mid, lo: f.lo, hi: f.hi } : null,
+    totals: { answers: H.length, correct: H.filter(h => h.ok).length, xp: H.reduce((s, h) => s + xpOf(h), 0), activeDays: Object.keys(days).length, allAnswers: st.hist.length },
+    days, secs, goalXP: goalXP(), strict: { on: !!st.set.strict, times: (st.set.lockTimes || []).length, emerg: LK.emerg || 0 },
+    reports: st.reports || [] };
+}
+function renderPilot() {
+  refreshLic();
+  const P = st.pilot || {}, sv = P.sv || {}, t0 = P.t0 || 0;
+  const day = t0 ? Math.floor((Date.now() - new Date(t0).setHours(0, 0, 0, 0)) / DAY) + 1 : 0;
+  const code = LIC.L && (LIC.L.plan === 3 || LIC.L.plan === 9) ? 'P-' + LIC.L.serial : null;
+  const examAfter = st.exams.filter(e => t0 && e.t >= t0);
+  $('plIntro').textContent = (code ? `Ishtirokchi kodi: ${code}. ` : "Pilot kodi hali kiritilmagan — Premium bo'limida pilot kodini faollashtiring. ") +
+    (t0 ? `Pilotning ${Math.min(day, 99)}-kuni (jami ${PILOT_DAYS} kun).` : `Pilot ${PILOT_DAYS} kun davom etadi.`);
+  const step = (n, done, title, sub, btn, attr) => `<div class="pstep${done ? ' done' : ''}"><span class="n">${done ? '✓' : n}</span><div><b>${title}</b><small>${sub}</small></div>${btn ? `<button class="${done ? 'btn2' : 'btn'}" type="button" ${attr}>${btn}</button>` : '<span></span>'}</div>`;
+  $('plSteps').innerHTML =
+    step(1, !!sv.start, "Boshlang'ich so'rovnoma", '8 ta savol, 2 daqiqa', sv.start ? 'Tahrirlash' : 'Boshlash', 'data-sv="start"') +
+    step(2, !!(st.diag && (!t0 || st.diag.t >= t0 - DAY)), 'Diagnostika', st.diag ? `Natija: ${st.diag.f} ball (prognoz)` : '29 savol, vaqt cheklanmagan', st.diag ? '' : 'Boshlash', 'data-go="diag"') +
+    step(3, examAfter.length > 0 && day >= PILOT_DAYS - 1, `Kundalik mashq va ${PILOT_DAYS}-kunda nazorat sinovi`, examAfter.length ? `Sinovlar: ${examAfter.map(e => e.score).join(', ')} ball` : `Har kuni maqsadni bajaring; ${PILOT_DAYS}-kunda to'liq sinov topshiring`, 'Sinov', 'data-go="exam"') +
+    step(4, !!sv.end, "Yakuniy so'rovnoma", '18 ta savol, 5 daqiqa', sv.end ? 'Tahrirlash' : 'Boshlash', 'data-sv="end"') +
+    step(5, !!P.sent, 'Hisobotni yuborish', P.sent ? `Yuborilgan: ${dstr(P.sent)}. Istalgan vaqt qayta yuborish mumkin.` : `Telegram orqali @${(SHOP.contact && SHOP.contact.telegram) || 'tashkilotchi'} ga`, 'Yuborish', 'id="plSend"') +
+    step(6, !!sv.final, 'Attestatsiyadan keyin', 'Haqiqiy natijangizni kiriting va hisobotni qayta yuboring', sv.final ? 'Tahrirlash' : 'Kiritish', 'data-sv="final"');
+}
+$('plSteps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sv) { openSurvey(b.dataset.sv); return; }
+  if (b.id === 'plSend') {
+    const r = pilotReport(); st.pilot = st.pilot || {}; st.pilot.sent = Date.now(); save();
+    shareJson(r, `pilot-${r.code ? 'P' + r.code : fmtId(devId())}-${dayKey()}.json`); renderPilot();
+  }
+});
+
 // --- Navigatsiya
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   const g = b.dataset.go;
   if (g === 'ai') { openAI(); return; }
   if (g === 'plan') { renderPlan(); show('vPlan'); return; }
+  if (g === 'pilot') { if (quiz && EX(quiz.mode) && quiz.started) return; renderPilot(); show('vPilot'); return; }
   if (g === 'premium') { if (quiz && EX(quiz.mode) && quiz.started) return; renderPremium(); show('vPremium'); return; }
   if (g === 'settings') { if (quiz && EX(quiz.mode) && quiz.started) return; renderSettings(); show('vSettings'); return; }
   if (quiz && EX(quiz.mode) && quiz.started && g !== quiz.mode) { clearInterval(tick); quiz = null; }
