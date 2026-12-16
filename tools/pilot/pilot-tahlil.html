@@ -60,7 +60,8 @@ function render(){
   const md=avg(deltas), ms=avg(sus), pa=n?act/n*100:null, py=buys.length?yes/buys.length*100:null;
   const ok=(v,t)=>v==null?null:v>=t;
   const pass=[ok(pa,60),ok(md,5),ok(ms,70),ok(npsScore,30),ok(py,40)];
-  const verdict=pass.includes(null)?'Hali yakuniy xulosa uchun ma\'lumot yetarli emas.':pass.every(Boolean)?'Barcha mezonlar bajarildi — sotuvga o\'tish mumkin.':pass.filter(Boolean).length>=3?'Ko\'p mezon bajarildi — bajarilmaganlarini tuzatib, sotuvni boshlash mumkin.':'Mezonlarning yarmidan kami bajarildi — mahsulotni tuzatib, pilotni takrorlash kerak.';
+  const np=pass.filter(Boolean).length;
+  const verdict=(pass.includes(null)?'Ba\'zi mezonlar uchun ma\'lumot hali yetarli emas. ':'')+`${np} / 5 mezon bajarildi — `+(np>=4?'sotuvga tayyorgarlik rejadagidek davom etadi.':np===3?'bajarilmagan mezon bo\'yicha tuzatish kiritib, sotuvni boshlash mumkin.':'mahsulotni o\'zgartirib, pilotni qayta o\'tkazish kerak.');
   $('out').innerHTML=`<h2>Asosiy ko'rsatkichlar va qaror mezonlari</h2><div class="kpis">
     ${K(n,'ishtirokchi')}
     ${K(pa==null?'—':Math.round(pa)+'%','14 kundan ≥10 kun faol',ok(pa,60),'mezon: ≥ 60%')}
