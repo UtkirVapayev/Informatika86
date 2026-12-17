@@ -436,6 +436,9 @@ body.lsOn .tabs{display:none}
 .slRow{display:flex;gap:3px;overflow-x:auto;margin:8px 0;padding-bottom:4px}.slRow div{flex:1 0 24px;min-width:24px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 2px;background:var(--surface)}
 .slRow div b{display:block;font:700 18px "JetBrains Mono",monospace}.slRow div small{display:block;font:500 10.5px "JetBrains Mono",monospace;color:var(--ink2)}.slRow div.on{background:#ffd43b;border-color:#f08c00}.slRow div.on small{color:#5c3b00}
 .sqT tr.off td{color:var(--ink2);opacity:.55}.sqT td{font-size:13.5px}
+.rfB .mv,.note .mv{color:#2b8a3e;font-weight:700}.rfB .hf,.note .hf{color:#b8860b;font-weight:700}.rfB .fx,.note .fx{color:var(--acc);font-weight:700}
+.mkL{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mkL span{font:500 14px "JetBrains Mono",monospace;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);overflow-wrap:anywhere;opacity:.55}
+.mkL span.on{opacity:1;background:var(--ok-soft);border-color:var(--ok);font-weight:700}
 /* Taqdimot */
 #vLesson{min-height:100vh;display:flex;flex-direction:column}
 .lsTop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg)}
@@ -2283,7 +2286,7 @@ function renderSlide() {
     }).join('')}</div>${Object.keys(got).length >= s.items.length ? `<div class="lsFb ${okN === s.items.length ? 'ok' : 'bad'}"><b>${s.items.length} tadan ${okN} ta to'g'ri.</b> ${okN === s.items.length ? 'Ajoyib!' : 'Qizil belgilanganlarni yana bir bor ko\'rib chiqing.'}</div>` : ''}`;
   } else if (s.t === 'order') {
     const x = lsS(i, { pick: [] }), perm = ls.perm[i], done = x.done, ok = done && x.pick.every((v, k) => v === k);
-    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}<ol class="lsPick">${x.pick.map((v, k) => `<li class="${done ? (v === k ? 'ok' : 'bad') : ''}">${cmd(s.items[v])}</li>`).join('') || '<li class="ph">Bosqichlarni tartib bilan bosing…</li>'}</ol>
+    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}${fig(s.svg)}<ol class="lsPick">${x.pick.map((v, k) => `<li class="${done ? (v === k ? 'ok' : 'bad') : ''}">${cmd(s.items[v])}</li>`).join('') || '<li class="ph">Bosqichlarni tartib bilan bosing…</li>'}</ol>
       <div class="lsChipBox">${perm.filter(j => !x.pick.includes(j)).map(j => `<button type="button" class="chip" data-ord="${j}">${cmd(s.items[j])}</button>`).join('')}</div>
       ${done ? `<div class="lsFb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ To\'g\'ri tartib!' : '✗ Tartib boshqacha.'}</b> ${ok ? cmd(s.e || '') : 'To\'g\'risi: ' + s.items.map((t, k) => `${k + 1}) ${cmd(t)}`).join('; ') + '. ' + cmd(s.e || '')}</div>` : (x.pick.length ? '<button type="button" class="btn2 sm" data-undo="1">↶ Oxirgisini qaytarish</button>' : '')}`;
   } else if (s.t === 'match') {
@@ -2466,6 +2469,27 @@ function tryWidget(s) {
       $('sqO').innerHTML = `<pre class="lsCode">SELECT * FROM ${esc(s.name)}\nWHERE ${esc(txt)};</pre><table class="lgTab sqT"><tr>${hd.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr class="${f(r) ? 'cur' : 'off'}">${r.map(v => `<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</table><p class="note">Natija: <b>${hit.length}</b> ta yozuv. COUNT(*) = ${hit.length}${typeof rows[0][hd.length - 1] === 'number' && hit.length ? `, SUM(${hd[hd.length - 1]}) = ${hit.reduce((t, r) => t + r[hd.length - 1], 0)}` : ''}.</p>`;
     };
     $('sqC').addEventListener('change', run); run();
+  } else if (s.w === 'ref') {
+    const col = c => c.split('').reduce((t, ch) => t * 26 + ch.charCodeAt(0) - 64, 0), name = n => { let r = ''; while (n > 0) { const m = (n - 1) % 26; r = String.fromCharCode(65 + m) + r; n = (n - 1 - m) / 26; } return r; };
+    el.innerHTML = `<label class="rng">Formula (${esc(s.src)} katakda):<select id="rfF" style="width:100%;font:600 15px 'JetBrains Mono',monospace;padding:8px;border-radius:10px;margin-top:4px">${s.forms.map((f, k) => `<option value="${k}">${esc(f)}</option>`).join('')}</select></label>
+      <label class="rng">Pastga (qatorlar): <b id="rfRv"></b><input type="range" id="rfR" min="0" max="4" value="2"></label><label class="rng">O'ngga (ustunlar): <b id="rfCv"></b><input type="range" id="rfC" min="0" max="3" value="1"></label><div id="rfO"></div>`;
+    const run = () => {
+      const f = s.forms[+$('rfF').value], dr = +$('rfR').value, dc = +$('rfC').value; $('rfRv').textContent = dr; $('rfCv').textContent = dc;
+      const m = s.src.match(/([A-Z]+)(\d+)/), tgt = name(col(m[1]) + dc) + (+m[2] + dr);
+      const out = f.replace(/(\$?)([A-Z]+)(\$?)(\d+)/g, (_, d1, c, d2, r) => `<span class="${d1 && d2 ? 'fx' : d1 || d2 ? 'hf' : 'mv'}">${d1}${d1 ? c : name(col(c) + dc)}${d2}${d2 ? r : +r + dr}</span>`);
+      $('rfO').innerHTML = `<div class="lsBig" style="font-size:17px">${esc(s.src)}: ${esc(f)}</div><div style="text-align:center">⬇ nusxa</div><div class="lsBig rfB" style="font-size:17px">${tgt}: ${out}</div><p class="note"><span class="mv">yashil</span> — siljidi, <span class="hf">sariq</span> — qisman qotirilgan, <span class="fx">ko'k</span> — to'liq qotirilgan ($).</p>`;
+    };
+    ['rfF', 'rfR', 'rfC'].forEach(k => $(k).addEventListener('input', run)); run();
+  } else if (s.w === 'mask') {
+    el.innerHTML = `<label class="rng">Shablon: <input type="text" id="mkP" value="${esc(s.pat || '*.docx')}" style="font:600 17px 'JetBrains Mono',monospace;width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)" autocapitalize="off" spellcheck="false"></label>
+      <div class="lsChipBox">${(s.ex || []).map(x => `<button type="button" class="chip" data-mk="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="mkO"></div>`;
+    const run = () => {
+      const pat = $('mkP').value.trim(); let re = null;
+      try { re = new RegExp('^' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i'); } catch (e) {}
+      const hit = s.files.filter(f => re && re.test(f));
+      $('mkO').innerHTML = `<div class="mkL">${s.files.map(f => `<span class="${re && re.test(f) ? 'on' : ''}">${esc(f)}</span>`).join('')}</div><p class="note">Mos keldi: <b>${hit.length}</b> ta. * — istalgan sondagi belgi (0 ta ham), ? — aynan bitta belgi.</p>`;
+    };
+    $('mkP').addEventListener('input', run); el.onclick = e => { const b = e.target.closest('[data-mk]'); if (b) { $('mkP').value = b.dataset.mk; run(); } }; run();
   } else if (s.w === 'countif') {
     const data = s.data;
     el.innerHTML = `<div class="seg" id="twOp">${['>', '>=', '<', '<=', '='].map((o, k) => `<button type="button" data-op="${esc(o)}" class="${k === 0 ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>

@@ -224,8 +224,8 @@ L['m9-4'] = dict(
     ])
 
 
-import lessons_m3, lessons_m4, lessons_m9
-lessons_m3.add(L); lessons_m4.add(L); lessons_m9.add(L)
+import lessons_m2, lessons_m3, lessons_m4, lessons_m9
+lessons_m2.add(L); lessons_m3.add(L); lessons_m4.add(L); lessons_m9.add(L)
 
 
 def check(lid, d):
