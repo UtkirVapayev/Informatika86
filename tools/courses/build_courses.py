@@ -23,12 +23,13 @@ MODULES = [
       "Excel: manzillar va formulalar", "Excel: funksiyalar", "Excel: diagramma, filtr, saralash", "PowerPoint"]),
     ('m3', '3. Mantiq va algoritmlar', 'Mantiq va algoritmlar', '🧠', '#7048e8', 8,
      ["Sanoq sistemalari: o'tkazish", "Sanoq sistemalarida amallar", "Mantiqiy amallar va rostlik jadvali", "Mantiqiy sxemalar", "Mantiqiy masalalar",
-      "Algoritm xossalari va turlari", "Blok-sxema va psevdokod", "Ijrochilar: Robot va LOGO"]),
+      "Algoritm xossalari va turlari", "Blok-sxema va psevdokod", "Ijrochilar: Robot va LOGO",
+      "Standart algoritmlar va murakkablik", "Kombinatorika"]),
     ('m4', "4. Dasturlash va ma'lumotlar", "Dasturlash va ma'lumotlar", '🐍', '#2b8a3e', 8,
      ["Python: tiplar va operatorlar", "Python: shart va sikllar", "Python: satrlar", "Python: ro'yxat va lug'at", "Python: funksiyalar", "JavaScript asoslari",
       "Scratch", "MBBT va Access", "SQL"]),
     ('m5', '5. Grafika va veb', 'Grafika va veb', '🎨', '#e8590c', 5,
-     ["Rastr, vektor, formatlar va ranglar", "Grafik muharrirlar", "HTML asoslari", "HTML jadval va forma", "CSS"]),
+     ["Rastr, vektor, formatlar va ranglar", "Grafik muharrirlar", "HTML asoslari", "HTML jadval va forma", "CSS", "Veb-sayt: JavaScript, hosting, CMS"]),
     ('m6', '6. Tarmoqlar', 'Tarmoqlar', '🌐', '#1098ad', 2,
      ["Tarmoq turlari, topologiya va uskunalar", "IP-manzil va niqob", "URL, DNS, protokollar, e-pochta"]),
     ('m7', '7. Xavfsizlik va raqamli xizmatlar', 'Xavfsizlik', '🛡️', '#c2255c', 2,
@@ -37,7 +38,7 @@ MODULES = [
      ["Kasb standarti: 1–2-sohalar", "Kasb standarti: 3–4-sohalar", "Kasb standarti: 5–6-sohalar", "Kasb standarti: 7-soha va takrorlash"]),
     ('m9', '10. Pedagogik mahorat', 'Pedagogik mahorat', '🎓', '#d6336c', 10,
      ["Didaktik tamoyillar", "Ta'lim metodlari va interfaol usullar", "Ta'lim texnologiyalari", "Blum taksonomiyasi va baholash", "Dars turlari va shakllari",
-      "Informatika o'qitish metodikasi", "Nutq texnikasi va refleksiya"]),
+      "Informatika o'qitish metodikasi", "Nutq texnikasi va refleksiya", "Pedagogik qobiliyat va boshqaruv uslubi"]),
 ]
 FREE_FIRST = True   # har modulning birinchi darsi bepul
 
@@ -225,8 +226,10 @@ L['m9-4'] = dict(
 
 
 import lessons_m1, lessons_m2, lessons_m3, lessons_m4, lessons_m5, lessons_m67, lessons_m8, lessons_m9
-for _m in (lessons_m1, lessons_m2, lessons_m3, lessons_m4, lessons_m5, lessons_m67, lessons_m8, lessons_m9):
+import lessons_new, extras
+for _m in (lessons_m1, lessons_m2, lessons_m3, lessons_m4, lessons_m5, lessons_m67, lessons_m8, lessons_m9, lessons_new):
     _m.add(L)
+extras.apply(L)
 
 
 def check(lid, d):

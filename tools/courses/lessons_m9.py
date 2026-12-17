@@ -36,7 +36,7 @@ def add(L):
 
     # ================= m9-2: Ta'lim metodlari va interfaol usullar =================
     L['m9-2'] = dict(
-        title="Ta'lim metodlari va interfaol usullar", min=14, exam='2–3 ta savol', sec=SEC, top="Ta'lim metodlari va texnologiyalari",
+        title="Ta'lim metodlari va interfaol usullar", min=14, exam='2–3 ta savol', sec=SEC, top="Ta'lim metodlari va texnologiyalari", spec=1.5,
         match=r"metod|usul|Klaster|Insert|Venn|Aqliy|Zig|Bumerang|Keys|BBB|Baliq|induktiv|deduktiv|namoyish|suhbat",
         goal="O'qitish metodlarini guruhlash va interfaol usullarni tavsifidan tanib olish.",
         book=[f"{MAV}, VI bob «O'qitish metodlari», 145–170-betlar (tasniflar — 150-bet, suhbat — 154-bet)", f"{MAV}, VII bob, 171–198-betlar"],

@@ -10,9 +10,10 @@ const starsOf = ok => ok >= 5 ? 3 : ok >= 4 ? 2 : ok >= 3 ? 1 : 0;
 const modDone = m => m.lessons.every(l => l.ready && lesOk(l.id));
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const lesHas = (L, q) => (L.secs || [L.sec]).includes(q.sec) && (!L.top || (Array.isArray(L.top) ? L.top : [L.top]).includes(q.top));
+const lesText = q => [q.q, ...(q.o || []), ...(q.L || []), ...(q.R || [])].join(' ');
 function lessonFor(q) {
   if (!COURSES || !q || !q.q) return null;
-  const text = q.q + ' ' + (q.o || []).join(' ');
+  const text = lesText(q);
   for (const [lid, L] of Object.entries(COURSES.lessons)) {
     if (!lesHas(L, q)) continue;
     try { if (new RegExp(L.match, 'i').test(L.mq ? q.q : text)) return lid; } catch (e) {}
@@ -367,7 +368,7 @@ function tryWidget(s) {
 // --- Dars tekshiruvi (5 savol) va natija
 function lessonPool(L) {
   let re = null; try { re = new RegExp(L.match, 'i'); } catch (e) {}
-  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(L.mq ? q.q : q.q + ' ' + (q.o || []).join(' '))));
+  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(L.mq ? q.q : lesText(q))));
 }
 function startLessonCheck(lid) {
   const L = COURSES.lessons[lid]; let pool = lessonPool(L);

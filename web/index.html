@@ -441,6 +441,7 @@ body.lsOn .tabs{display:none}
 .mkL span.on{opacity:1;background:var(--ok-soft);border-color:var(--ok);font-weight:700}
 .htC{width:100%;min-height:150px;font:500 14px/1.45 "JetBrains Mono",monospace;background:#0f1b33;color:#e6edf7;border-radius:12px;padding:10px;border:0;resize:vertical}
 .htL{font:600 12px "JetBrains Mono",monospace;color:var(--ink2);margin:8px 0 4px}.htF{width:100%;height:190px;border:1px solid var(--line);border-radius:12px;background:#fff}
+pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 /* Taqdimot */
 #vLesson{min-height:100vh;display:flex;flex-direction:column}
 .lsTop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg)}
@@ -2170,9 +2171,10 @@ const starsOf = ok => ok >= 5 ? 3 : ok >= 4 ? 2 : ok >= 3 ? 1 : 0;
 const modDone = m => m.lessons.every(l => l.ready && lesOk(l.id));
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const lesHas = (L, q) => (L.secs || [L.sec]).includes(q.sec) && (!L.top || (Array.isArray(L.top) ? L.top : [L.top]).includes(q.top));
+const lesText = q => [q.q, ...(q.o || []), ...(q.L || []), ...(q.R || [])].join(' ');
 function lessonFor(q) {
   if (!COURSES || !q || !q.q) return null;
-  const text = q.q + ' ' + (q.o || []).join(' ');
+  const text = lesText(q);
   for (const [lid, L] of Object.entries(COURSES.lessons)) {
     if (!lesHas(L, q)) continue;
     try { if (new RegExp(L.match, 'i').test(L.mq ? q.q : text)) return lid; } catch (e) {}
@@ -2527,7 +2529,7 @@ function tryWidget(s) {
 // --- Dars tekshiruvi (5 savol) va natija
 function lessonPool(L) {
   let re = null; try { re = new RegExp(L.match, 'i'); } catch (e) {}
-  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(L.mq ? q.q : q.q + ' ' + (q.o || []).join(' '))));
+  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(L.mq ? q.q : lesText(q))));
 }
 function startLessonCheck(lid) {
   const L = COURSES.lessons[lid]; let pool = lessonPool(L);
