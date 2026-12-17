@@ -2,6 +2,7 @@
 Har bir javob kod bilan hisoblanadi (masalalar uchun barcha holatlar ko'rib chiqiladi, yechim yagonaligi tekshiriladi)."""
 import random, fnmatch, math, itertools
 from vis import opts4
+from flowlib import flowchart
 
 NAMES = ['Anvar', 'Bobur', 'Dilshod', 'Jasur', 'Komil', 'Sardor']
 
@@ -43,7 +44,7 @@ def logic_puzzles(rng, n):
 
 
 # ---------- 2. Psevdokod ----------
-def pseudo(rng, n):
+def pseudo(rng, n, mode='both'):
     out = []
     T = [
         lambda a, b, c: (f'n ← {a}\ns ← 0\nSIKL i ← 1 DAN n GACHA\n    AGAR i MOD {b} = 0 U HOLDA\n        s ← s + i\n    TAMOM\nSIKL TAMOM\nCHIQAR s',
@@ -70,7 +71,7 @@ def pseudo(rng, n):
         if ti == 1:
             a, b = rng.randint(50, 500), rng.randint(1, 5)
         if ti == 2:
-            g = rng.randint(2, 12); a, b = g * rng.randint(2, 9), g * rng.randint(2, 9)
+            g = rng.randint(2, 12); u, v = rng.sample(range(2, 10), 2); a, b = g * u, g * v
         if ti == 4:
             a = rng.randint(120, 9870)
         if ti == 7:
@@ -85,11 +86,29 @@ def pseudo(rng, n):
             o, ai = opts4(rng, str(val), [str(w) for w in wr])
         except AssertionError:
             continue
-        out.append(dict(t='Y1', pre=True, q='Psevdokodda yozilgan algoritm bajarilgach qanday qiymat chiqariladi?\n' + txt, o=o, a=ai, top='Algoritmlar',
-                        h='← – o\'zlashtirish; DIV – butun bo\'lish; MOD – qoldiq; «SIKL i ← 1 DAN n GACHA» – i ning 1 dan n gacha barcha qiymatlari uchun.',
+        fc = flowchart(AST[ti](a, b, c))
+        if mode == 'both':
+            qq = 'Algoritm psevdokod va blok-sxema ko\'rinishida berilgan. Algoritm bajarilgach qanday qiymat chiqariladi?\n' + txt
+        else:
+            qq = 'Blok-sxemada berilgan algoritm bajarilgach qanday qiymat chiqariladi?'
+        out.append(dict(t='Y1', pre=True, q=qq, svg=fc, o=o, a=ai, top='Algoritmlar',
+                        h='← – o\'zlashtirish; div (DIV) – butun bo\'lish; mod (MOD) – qoldiq; «SIKL i ← 1 DAN n GACHA» – i ning 1 dan n gacha barcha qiymatlari uchun. Rombdagi shart rost bo\'lsa «ha» tomonga o\'tiladi.',
                         e=DESC[ti](a, b, c) + f' Natija: {val}.'))
     return out
 
+
+
+AST = [
+    lambda a, b, c: [('set', f'n ← {a}'), ('set', 's ← 0'), ('for', 'i', 1, 'n', [('if', f'i mod {b} = 0?', [('set', 's ← s + i')], None)]), ('out', 's ni chiqarish')],
+    lambda a, b, c: [('set', f'x ← {a}'), ('set', 'k ← 0'), ('while', f'x > {b}?', [('set', 'x ← x div 2'), ('set', 'k ← k + 1')]), ('out', 'k ni chiqarish')],
+    lambda a, b, c: [('set', f'a ← {a}'), ('set', f'b ← {b}'), ('while', 'b ≠ 0?', [('set', 'r ← a mod b'), ('set', 'a ← b'), ('set', 'b ← r')]), ('out', 'a ni chiqarish')],
+    lambda a, b, c: [('set', 'p ← 1'), ('for', 'i', 1, c, [('set', f'p ← p · {b}')]), ('out', 'p mod 100 ni chiqarish')],
+    lambda a, b, c: [('set', f'n ← {a}'), ('set', 'm ← 0'), ('while', 'n > 0?', [('set', 'm ← m·10 + n mod 10'), ('set', 'n ← n div 10')]), ('out', 'm ni chiqarish')],
+    lambda a, b, c: [('set', f'x ← {a}'), ('set', f'y ← {b}'), ('if', 'x > y?', [('set', 'z ← x − y')], [('set', 'z ← y − x')]),
+                     ('if', 'z mod 2 = 0?', [('set', 'z ← z div 2')], None), ('out', 'z ni chiqarish')],
+    lambda a, b, c: [('set', 'a ← 0'), ('set', 'b ← 1'), ('for', 'i', 1, c, [('set', 't ← a + b'), ('set', 'a ← b'), ('set', 'b ← t')]), ('out', 'a ni chiqarish')],
+    lambda a, b, c: [('set', 'k ← 0'), ('for', 'i', 1, a, [('for', 'j', 'i', c, [('set', 'k ← k + 1')])]), ('out', 'k ni chiqarish')],
+]
 
 DESC = [lambda a, b, c: f'Algoritm 1 dan {a} gacha bo\'lgan {b} ga karrali sonlarni qo\'shadi.',
         lambda a, b, c: f'x har safar 2 ga butun bo\'linadi; k – x {b} dan katta bo\'lgan paytdagi bo\'lishlar soni.',
@@ -225,7 +244,7 @@ SRC = {'Mantiq': ('3. Mantiq va algoritmlar', "Mantiq asoslari: 9-sinf (2020), 1
 
 def items(seed=33):
     rng = random.Random(seed)
-    res = logic_puzzles(rng, 12) + pseudo(rng, 12) + file_masks(rng, 10) + colors(rng, 9) + volumes(rng, 14)
+    res = logic_puzzles(rng, 12) + pseudo(rng, 12) + file_masks(rng, 10) + colors(rng, 9) + volumes(rng, 14) + pseudo(random.Random(7), 12, 'flow')
     for r in res:
         sec, m = SRC[r['top']]
         r.setdefault('sec', sec); r['m'] = m; r['lvl'] = "Qo'llash"
