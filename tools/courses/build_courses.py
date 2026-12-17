@@ -224,8 +224,9 @@ L['m9-4'] = dict(
     ])
 
 
-import lessons_m2, lessons_m3, lessons_m4, lessons_m9
-lessons_m2.add(L); lessons_m3.add(L); lessons_m4.add(L); lessons_m9.add(L)
+import lessons_m1, lessons_m2, lessons_m3, lessons_m4, lessons_m5, lessons_m67, lessons_m8, lessons_m9
+for _m in (lessons_m1, lessons_m2, lessons_m3, lessons_m4, lessons_m5, lessons_m67, lessons_m8, lessons_m9):
+    _m.add(L)
 
 
 def check(lid, d):
@@ -235,7 +236,7 @@ def check(lid, d):
         t = s['t']; w = f'{lid} #{k} {t}'
         if t == 'quiz': assert 0 <= s['a'] < len(s['o']) and len(set(s['o'])) == len(s['o']), w
         if t == 'order': assert len(s['items']) >= 3 and len(set(s['items'])) == len(s['items']), w
-        if t == 'match': assert len(s['pairs']) >= 2 and len({p[1] for p in s['pairs']}) == len(s['pairs']), w
+        if t == 'match': assert len(s['pairs']) >= 2 and len({p[1].strip() for p in s['pairs']}) == len({p[0].strip() for p in s['pairs']}) == len(s['pairs']), w
         if t == 'multi': assert s['a'] and all(0 <= a < len(s['o']) for a in s['a']), w
         if t == 'input': assert s['ans'] and s.get('e'), w
         if t == 'tf': assert all(isinstance(x[1], bool) for x in s['items']), w

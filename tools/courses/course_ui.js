@@ -15,7 +15,7 @@ function lessonFor(q) {
   const text = q.q + ' ' + (q.o || []).join(' ');
   for (const [lid, L] of Object.entries(COURSES.lessons)) {
     if (!lesHas(L, q)) continue;
-    try { if (new RegExp(L.match, 'i').test(text)) return lid; } catch (e) {}
+    try { if (new RegExp(L.match, 'i').test(L.mq ? q.q : text)) return lid; } catch (e) {}
   }
   return null;
 }
@@ -215,9 +215,9 @@ $('lsStage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.targe
 $('lsStage').addEventListener('touchstart', e => { const t = e.touches[0]; tX = t.clientX; tY = t.clientY; }, { passive: true });
 $('lsStage').addEventListener('touchend', e => {
   if (tX == null) return; const t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY; tX = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,select,.lsTry,.lsMatch,.lsCode')) lsGo(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,select,textarea,.lsTry,.lsMatch,.lsCode')) lsGo(dx < 0 ? 1 : -1);
 });
-document.addEventListener('keydown', e => { if (!ls || $('vLesson').hidden) return; if (e.key === 'ArrowRight') lsGo(1); if (e.key === 'ArrowLeft') lsGo(-1); });
+document.addEventListener('keydown', e => { if (!ls || $('vLesson').hidden || e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') lsGo(1); if (e.key === 'ArrowLeft') lsGo(-1); });
 
 // --- Interaktiv vositalar
 function tryWidget(s) {
@@ -332,6 +332,21 @@ function tryWidget(s) {
       $('mkO').innerHTML = `<div class="mkL">${s.files.map(f => `<span class="${re && re.test(f) ? 'on' : ''}">${esc(f)}</span>`).join('')}</div><p class="note">Mos keldi: <b>${hit.length}</b> ta. * — istalgan sondagi belgi (0 ta ham), ? — aynan bitta belgi.</p>`;
     };
     $('mkP').addEventListener('input', run); el.onclick = e => { const b = e.target.closest('[data-mk]'); if (b) { $('mkP').value = b.dataset.mk; run(); } }; run();
+  } else if (s.w === 'imgvol') {
+    const W0 = [64, 128, 256, 320, 512, 640, 800, 1024, 1280], N0 = [2, 4, 16, 256, 65536, 16777216];
+    el.innerHTML = `<label class="rng">Kenglik: <b id="ivWv"></b> piksel<input type="range" id="ivW" min="0" max="8" value="${s.w0 ?? 5}"></label><label class="rng">Balandlik: <b id="ivHv"></b> piksel<input type="range" id="ivH" min="0" max="8" value="${s.h0 ?? 4}"></label>
+      <label class="rng">Ranglar soni: <b id="ivNv"></b><input type="range" id="ivN" min="0" max="5" value="${s.n0 ?? 3}"></label><div id="ivO"></div>`;
+    const run = () => {
+      const w = W0[+$('ivW').value], h = W0[+$('ivH').value], n = N0[+$('ivN').value], i = Math.log2(n), bits = w * h * i;
+      $('ivWv').textContent = w; $('ivHv').textContent = h; $('ivNv').textContent = n.toLocaleString('ru-RU');
+      $('ivO').innerHTML = `<ul class="lsList"><li>1 piksel uchun: N = 2<sup>i</sup> → ${n.toLocaleString('ru-RU')} = 2<sup>${i}</sup> → <b>i = ${i} bit</b></li><li>Piksellar: ${w} × ${h} = <b>${(w * h).toLocaleString('ru-RU')}</b></li>
+        <li>Hajm: ${(w * h).toLocaleString('ru-RU')} × ${i} = <b>${bits.toLocaleString('ru-RU')} bit</b> = ${(bits / 8).toLocaleString('ru-RU')} bayt = <b>${(bits / 8 / 1024).toLocaleString('ru-RU')} Kbayt</b></li></ul>`;
+    };
+    ['ivW', 'ivH', 'ivN'].forEach(k => $(k).addEventListener('input', run)); run();
+  } else if (s.w === 'html') {
+    el.innerHTML = `<textarea id="htC" spellcheck="false" autocapitalize="off" class="htC">${esc(s.code)}</textarea><div class="htL">Natija:</div><iframe id="htF" sandbox="" class="htF" title="natija"></iframe>${s.tip ? `<p class="note">${cmd(s.tip)}</p>` : ''}`;
+    const run = () => { $('htF').srcdoc = '<meta charset="utf-8"><style>body{font:15px system-ui,sans-serif;margin:8px;color:#1b2a4a}td,th{padding:6px 14px}</style>' + $('htC').value; };
+    $('htC').addEventListener('input', run); run();
   } else if (s.w === 'countif') {
     const data = s.data;
     el.innerHTML = `<div class="seg" id="twOp">${['>', '>=', '<', '<=', '='].map((o, k) => `<button type="button" data-op="${esc(o)}" class="${k === 0 ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>
@@ -352,7 +367,7 @@ function tryWidget(s) {
 // --- Dars tekshiruvi (5 savol) va natija
 function lessonPool(L) {
   let re = null; try { re = new RegExp(L.match, 'i'); } catch (e) {}
-  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(q.q + ' ' + (q.o || []).join(' '))));
+  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(L.mq ? q.q : q.q + ' ' + (q.o || []).join(' '))));
 }
 function startLessonCheck(lid) {
   const L = COURSES.lessons[lid]; let pool = lessonPool(L);
