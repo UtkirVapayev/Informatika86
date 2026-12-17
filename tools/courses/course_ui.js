@@ -23,6 +23,7 @@ function lessonFor(q) {
 function nextLesson() {
   if (!COURSES) return null;
   // zaif bo'limlar (diagnostika/Elo) birinchi navbatda
+  if (typeof pathLessons === 'function') { const p = pathLessons().find(id => !lesOk(id)); if (p) return COURSES.lessons[p]; }
   const weak = SECS.map(([s]) => [s, secP(s, st.th[s] || 0)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   const ready = Object.values(COURSES.lessons).filter(L => !lesOk(L.id));
   ready.sort((a, b) => weak.indexOf(a.sec) - weak.indexOf(b.sec));
@@ -38,19 +39,20 @@ function renderCourses() {
   const all = COURSES.modules.reduce((s, m) => s + m.lessons.length, 0);
   const okN = COURSES.modules.reduce((s, m) => s + m.lessons.filter(l => lesOk(l.id)).length, 0);
   const stars = Object.values(CRS_ST().done).reduce((s, d) => s + (d.stars || 0), 0);
-  const nx = nextLesson();
+  const nx = nextLesson(), PS = typeof pathSet === 'function' ? pathSet() : new Set(), pOk = [...PS].filter(id => lesOk(id)).length;
   el.innerHTML = `<div class="kicker">avval tushun → keyin yech</div><h2 class="s">Kurslar</h2>
+    ${st.goal ? `<div class="card crsGoal"><span>🎯</span><div><b>${esc(goalName())} · ${goalB()} ball</b><small>Yo'lingizda <b>${PS.size}</b> ta dars (${pOk} tasi o'zlashtirildi)${PS.size < all ? ` · qolgan ${all - PS.size} tasi ixtiyoriy, ★ belgisiz` : ' · 86+ uchun barcha darslar'}</small></div></div>` : `<button type="button" class="card crsGoal" data-go="goal"><span>🎯</span><div><b>Maqsadingizni tanlang</b><small>Qaysi darslar majburiy ekanini maqsadga qarab belgilaymiz</small></div></button>`}
     <div class="card crsHead"><div><b>${okN}</b><small>/ ${all} dars o'zlashtirildi</small></div><div><b>${stars}</b><small>★ yulduz</small></div><div><b>${COURSES.modules.filter(modDone).length}</b><small>🏆 sertifikat</small></div><div class="tr"><i style="width:${Math.max(2, okN / all * 100)}%"></i></div></div>
     ${nx ? `<button type="button" class="crsNext" data-go="lesson" data-lid="${nx.id}"><span class="ic">▶</span><span><small>${lesDone(nx.id) ? 'Davom ettirish' : 'Keyingi dars'}</small>${esc(nx.title)}<small>≈${nx.min} daqiqa · ${nx.slides.length} slayd · imtihonda ${esc(nx.exam)}</small></span></button>` : ''}
     <div class="crsMods">${COURSES.modules.map(m => {
-      const ready = m.lessons.filter(l => l.ready).length, ok = m.lessons.filter(l => lesOk(l.id)).length;
-      return `<button type="button" class="crsMod" data-mod="${m.id}" style="--mc:${m.color}"><span class="mi">${m.icon}</span><span><b>${esc(m.title)}</b><small>imtihonda ${m.q} ta savol · ${m.lessons.length} dars${ready < m.lessons.length ? ` · ${ready} tasi tayyor` : ''}</small><span class="tr"><i style="width:${Math.max(2, ok / m.lessons.length * 100)}%"></i></span></span><span class="cnt">${ok}/${m.lessons.length}</span></button>`;
+      const ready = m.lessons.filter(l => l.ready).length, ok = m.lessons.filter(l => lesOk(l.id)).length, inP = m.lessons.filter(l => PS.has(l.id)).length;
+      return `<button type="button" class="crsMod" data-mod="${m.id}" style="--mc:${m.color}"><span class="mi">${m.icon}</span><span><b>${esc(m.title)}</b><small>imtihonda ${m.q} ta savol · ${m.lessons.length} dars${st.goal && inP < m.lessons.length ? ` · ★ yo'lingizda ${inP}` : ''}</small><span class="tr"><i style="width:${Math.max(2, ok / m.lessons.length * 100)}%"></i></span></span><span class="cnt">${ok}/${m.lessons.length}</span></button>`;
     }).join('')}</div>
-    <p class="note" style="margin-top:14px">Darslar ilova uchun yangidan yozilgan va ekspert tomonidan tekshiriladi. Qolgan darslar bosqichma-bosqich qo'shiladi.</p>`;
+    <p class="note" style="margin-top:14px">${all} ta dars ilova uchun yangidan yozilgan; darsliklarga bet bilan havola beriladi. Har dars oxirida bazadan 5 ta savol: 4 tasi to'g'ri bo'lsa — o'zlashtirildi.</p>`;
 }
 function renderModule(mid) {
   const m = COURSES.modules.find(x => x.id === mid); if (!m) { crs.mod = null; return renderCourses(); }
-  const prem = isPrem();
+  const prem = isPrem(), PS = typeof pathSet === 'function' && st.goal ? pathSet() : null;
   $('crsBody').innerHTML = `<button type="button" class="crsBack" data-crs="back">‹ Kurslar</button>
     <div class="crsMH" style="--mc:${m.color}"><span class="mi">${m.icon}</span><div><div class="kicker" style="color:inherit">modul ${esc(m.sec.split('.')[0])} · imtihonda ${m.q} ta savol</div><h2>${esc(m.title)}</h2></div></div>
     ${modDone(m) ? `<div class="cert" style="--mc:${m.color}"><div class="ci">🏆</div><div><small>Sertifikat</small><b>«${esc(m.title)}» moduli to'liq o'zlashtirildi</b><small>${m.lessons.length} dars · ${m.lessons.reduce((t, l) => t + ((lesDone(l.id) || {}).stars || 0), 0)} ★</small></div></div>` : ''}
@@ -59,7 +61,7 @@ function renderModule(mid) {
       const d = lesDone(l.id), ok = lesOk(l.id), L = COURSES.lessons[l.id], lock = l.ready && !l.free && !prem;
       const state = !l.ready ? 'soon' : ok ? 'ok' : lock ? 'lock' : 'open';
       const sub = !l.ready ? 'Tez orada' : lock ? '🔒 Premium' : `≈${L.min} daqiqa · ${L.slides.length} slayd${d ? ` · <span class="st">${starStr(d.stars || 0)}</span>` : ''}${l.free && !prem ? ' · bepul' : ''}`;
-      return `<li class="${state}"><button type="button" ${l.ready ? `data-go="lesson" data-lid="${l.id}"` : 'disabled'}><span class="nd">${ok ? '✓' : !l.ready ? '·' : i + 1}</span><span><b>${esc(l.title)}</b><small>${sub}</small></span></button></li>`;
+      return `<li class="${state}"><button type="button" ${l.ready ? `data-go="lesson" data-lid="${l.id}"` : 'disabled'}><span class="nd">${ok ? '✓' : !l.ready ? '·' : i + 1}</span><span><b>${esc(l.title)}${PS && PS.has(l.id) ? ' <span class="pstar" title="Yo\'lingizda">★</span>' : ''}</b><small>${sub}</small></span></button></li>`;
     }).join('')}</ol>`;
 }
 $('crsBody').addEventListener('click', e => {
@@ -200,7 +202,7 @@ $('lsStage').addEventListener('click', e => {
     else if (ds.mr != null) { if (X.sel == null) return; if (+ds.mr === X.sel) { X.ok[X.sel] = +ds.mr; X.sel = null; X.bad = null; } else { X.err++; X.bad = +ds.mr; vib(); } }
     else if (ds.mu != null) { const v = +ds.mu, j = X.sel.indexOf(v); if (j >= 0) X.sel.splice(j, 1); else X.sel.push(v); }
     else if (ds.mchk) { X.done = true; if (!(X.sel.length === S.a.length && S.a.every(v => X.sel.includes(v)))) vib(); }
-    else if (ds.ichk) { const raw = $('lsIn').value; X.val = raw; const nz = t => String(t).toLowerCase().replace(/\s+/g, '').replace(/[ʻʼ‘’`']/g, "'").replace(',', '.');
+    else if (ds.ichk) { const raw = $('lsIn').value; X.val = raw; const nz = t => String(t).toLowerCase().replace(/\s+/g, '').replace(/[‘’‘’`']/g, "'").replace(',', '.');
       if (S.ans.some(a => nz(a) === nz(raw))) { X.done = true; X.ok = true; } else { X.tries++; X.miss = true; vib(); if (X.tries >= 2) { X.done = true; X.ok = false; } } }
     else if (ds.tf != null) { const v = ds.tf === '1'; X.ans.push(v); if (v !== S.items[X.ans.length - 1][1]) vib(); }
     else if (ds.gap != null) X.cur = +ds.gap;

@@ -23,6 +23,20 @@ try { const t = localStorage.getItem('inf86-theme'); if (t) document.documentEle
   --codebg:#0d1628;--codeink:#dce6f5;--codemut:#62749a;--codecur:#1a2a4a;
   --r:14px;--sh:0 1px 2px rgba(13,21,38,.06),0 4px 16px rgba(13,21,38,.05);
 }
+:root[data-theme=okean]{color-scheme:light;--bg:#eef7f8;--surface:#ffffff;--surface2:#dbeef0;--ink:#0b2429;--ink2:#46656b;--line:#c9e1e4;--acc:#0b7f86;--acc-ink:#ffffff;--acc-soft:#d3eff0;--head:#05252b;--head2:#0a3a42;--glow:#5ee0d6;}
+:root[data-theme=orman]{color-scheme:light;--bg:#f1f6ee;--surface:#ffffff;--surface2:#e1ebda;--ink:#14240f;--ink2:#4d6145;--line:#d1dfc8;--acc:#2b7a2f;--acc-ink:#ffffff;--acc-soft:#dbeed7;--head:#0f210c;--head2:#1c3816;--glow:#9be15d;}
+:root[data-theme=shafaq]{color-scheme:light;--bg:#fbf4ee;--surface:#ffffff;--surface2:#f3e4d7;--ink:#2a160b;--ink2:#6b5040;--line:#ead6c5;--acc:#c8410c;--acc-ink:#ffffff;--acc-soft:#fde2d1;--head:#2a1208;--head2:#47200f;--glow:#ffb26b;}
+:root[data-theme=lavanda]{color-scheme:light;--bg:#f5f3fb;--surface:#ffffff;--surface2:#e8e3f6;--ink:#1d1533;--ink2:#5a5277;--line:#dbd4ef;--acc:#6741d9;--acc-ink:#ffffff;--acc-soft:#e7defd;--head:#190f31;--head2:#2b1c52;--glow:#b197fc;}
+:root[data-theme=kitob]{color-scheme:light;--bg:#f4ecd8;--surface:#fbf6e9;--surface2:#ebe0c4;--ink:#3a2e1d;--ink2:#6b5a41;--line:#dfd1b2;--acc:#8a5a19;--acc-ink:#ffffff;--acc-soft:#efdfbd;--head:#3a2b16;--head2:#53401f;--glow:#e9b872;}
+:root[data-theme=amoled]{color-scheme:dark;--bg:#000000;--surface:#0b0b0e;--surface2:#17171c;--ink:#f1f1f4;--ink2:#9d9dab;--line:#26262e;--acc:#4dabf7;--acc-ink:#00121f;--acc-soft:#0c2235;--head:#000000;--head2:#0c0c10;--glow:#74c0fc;--ok:#3ddc97;--ok-soft:#0f2e24;--mid:#ffb547;--bad:#ff6b6b;--bad-soft:#341619;--codebg:#050a14;--codecur:#16264a;--sh:none;}
+:root[data-theme=kecha]{color-scheme:dark;--bg:#04161a;--surface:#0a2429;--surface2:#10333a;--ink:#e0f4f5;--ink2:#8fb6bb;--line:#1b444c;--acc:#3fd0c9;--acc-ink:#021214;--acc-soft:#0c3a3d;--head:#021013;--head2:#072a30;--glow:#63e6be;--ok:#3ddc97;--ok-soft:#0f2e24;--mid:#ffb547;--bad:#ff6b6b;--bad-soft:#341619;--codebg:#050a14;--codecur:#16264a;--sh:none;}
+:root[data-theme=kontrast]{color-scheme:dark;--bg:#000000;--surface:#000000;--surface2:#141414;--ink:#ffffff;--ink2:#ececec;--line:#bdbdbd;--acc:#ffd43b;--acc-ink:#000000;--acc-soft:#3a3000;--head:#000000;--head2:#000000;--glow:#ffd43b;--ok:#69db7c;--ok-soft:#0b2a12;--mid:#ffd43b;--bad:#ff8787;--bad-soft:#3a0d0d;--codebg:#000;--codecur:#222;--sh:none;--head-mut:#dcdcdc;}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;width:100%}
+.thm button{display:grid;gap:6px;padding:6px;min-height:0;background:var(--surface);border:2px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--ink);text-align:center}
+.thm button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.thm .sw{height:46px;border-radius:8px;display:grid;grid-template-rows:16px 1fr;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.thm .sw i{display:block}.thm .sw u{display:flex;align-items:center;gap:4px;padding:0 6px;text-decoration:none}.thm .sw u b{display:block;height:7px;border-radius:4px;flex:1}.thm .sw u em{display:block;width:14px;height:10px;border-radius:3px}
+.srow.col{display:block}
 :root[data-theme=dark]{
   color-scheme:dark;
   --bg:#070c17;--surface:#0f1729;--surface2:#16213a;--ink:#e4ebf7;--ink2:#97a6c1;--line:#22304d;
@@ -331,7 +345,7 @@ body.lsOn .tabs{display:none}
 .holdbtn{position:relative;overflow:hidden}
 .holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--bad) 25%,transparent);pointer-events:none}
 .xpb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--ok);color:#fff;font:600 12.5px "JetBrains Mono",monospace}
-.prem{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font:600 12.5px "JetBrains Mono",monospace;background:var(--surface2);color:var(--ink2)}
+.prem{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;white-space:nowrap;flex:none;border-radius:999px;font:600 12.5px "JetBrains Mono",monospace;background:var(--surface2);color:var(--ink2)}
 .prem.on{background:color-mix(in srgb,var(--mid) 22%,transparent);color:var(--ink)}
 .plan-c{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}
 .plan-c b{font-size:16px}.plan-c .pr{font:700 17px "JetBrains Mono",monospace;text-align:right}.plan-c small{color:var(--ink2);font-size:13.5px;grid-column:1/-1}
@@ -442,6 +456,40 @@ body.lsOn .tabs{display:none}
 .htC{width:100%;min-height:150px;font:500 14px/1.45 "JetBrains Mono",monospace;background:#0f1b33;color:#e6edf7;border-radius:12px;padding:10px;border:0;resize:vertical}
 .htL{font:600 12px "JetBrains Mono",monospace;color:var(--ink2);margin:8px 0 4px}.htF{width:100%;height:190px;border:1px solid var(--line);border-radius:12px;background:#fff}
 pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+/* ===== Maqsad va o'quv yo'li ===== */
+.hgoal{margin-top:6px;font-size:13.5px;color:var(--head-mut)}.hgoal b{color:var(--head-ink)}
+.pathc{padding:12px 14px;margin-bottom:16px}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.pc small{display:block;color:var(--ink2);font-size:13px}.pc b{display:block;font-size:16px;margin:1px 0}
+.pcs{display:flex;flex-direction:column;gap:3px}.pcs i{width:6px;height:9px;border-radius:3px;background:var(--surface2)}.pcs i.ok{background:var(--ok)}.pcs i.now{background:var(--acc);height:16px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.path li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh)}
+.path li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:700 14px "JetBrains Mono",monospace;color:var(--ink2)}
+.path li.ok .n{background:var(--ok);color:#fff}.path li.now{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}.path li.now .n{background:var(--acc);color:var(--acc-ink)}
+.path li b{display:block}.path li small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.path li .tr{display:block;height:5px;border-radius:3px;background:var(--surface2);margin-top:7px;overflow:hidden}.path li .tr i{display:block;height:100%;background:var(--acc)}
+.path li.ok{opacity:.8}
+.goalc{padding:14px}.gl1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.gl1 .gi{font-size:28px}.gl1 b{display:block;font-size:17px}.gl1 small{display:block;color:var(--ink2);font-size:13.5px;margin-top:3px}
+.gq{font-size:17px;margin:20px 0 8px}
+.gtoifa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gtoifa button,.gaims button,.ctsecs button,.ctn button{background:var(--surface);border:2px solid var(--line);color:var(--ink);text-align:left}
+.gtoifa button.on,.gaims button.on,.ctsecs button.on,.ctn button.on{border-color:var(--acc);background:var(--acc-soft)}
+.gaims{display:grid;gap:8px}.gaims button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px}
+.gaims button small{grid-column:1/-1;color:var(--ink2);font-weight:400;font-size:13.5px}.gaims .gb{font:700 18px "JetBrains Mono",monospace;color:var(--acc)}
+.gnote{font-size:13.5px;color:var(--ink2);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+.gsum{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--acc-soft);display:grid;gap:3px}.gsum span{font-size:14px;color:var(--ink2)}
+.ctsecs{display:grid;gap:6px;margin:12px 0}.ctsecs button{min-height:42px;font-size:14.5px}
+.ctn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.ctn button{text-align:center}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:15px;min-height:48px;color:var(--ink)}
+.rtop b{font:600 13px "JetBrains Mono",monospace;color:var(--bad);white-space:nowrap}
+.grid button.flg{box-shadow:inset 0 -4px 0 #ffb547}
+.flagb.on{border-color:#ffb547;background:#fff3bf;color:#5c3b00}
+.navq{display:flex;gap:8px;margin-top:18px}.navq>button{flex:1;min-width:0}.navq>.btn{flex:1.4}.navq>button[hidden]{display:none}
+.crsGoal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;margin-bottom:12px;width:100%;text-align:left;color:var(--ink);border:1px solid var(--line)}.crsGoal>span{font-size:26px}.crsGoal small{display:block;color:var(--ink2);font-size:13.5px;font-weight:400}
+.pstar{color:#f08c00}
+.gl1 small b{display:inline;font-size:inherit}.srow.col>b,.srow.col>small{display:block}.srow.col>small{color:var(--ink2);font-size:13.5px;margin-top:2px}
+.flagb{white-space:nowrap;font-size:14px;padding:0 8px}
 /* Taqdimot */
 #vLesson{min-height:100vh;display:flex;flex-direction:column}
 .lsTop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg)}
@@ -539,13 +587,14 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
       <div class="sp"></div>
       <button class="prem" type="button" data-go="premium" id="hPrem" style="border:0;min-height:32px;cursor:pointer">BEPUL</button>
       <button class="iconbtn" type="button" data-go="settings" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-      <button class="iconbtn" type="button" id="themeBtn" aria-label="Yorugʻ yoki qorongʻi mavzu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="iconbtn" type="button" id="themeBtn" aria-label="Yorug‘ yoki qorong‘i mavzu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
-    <div class="hl">prognoz<i>()</i> → ball</div>
+    <div class="hl">prognoz<i>()</i> → ball <span id="hGoalT"></span></div>
     <div class="big"><b id="hScore">—</b><span id="hRange"></span></div>
-    <div class="gauge"><div class="gm"><i id="hBand"></i><u id="hBar" style="width:0"></u></div><em style="left:70%"></em><em style="left:80%"></em><em class="t" style="left:86%"></em></div>
-    <div class="gl"><span style="left:3%">0</span><span style="left:68%">70</span><span style="left:79%">80</span><span class="t" style="left:90%">86</span></div>
-    <div class="stats"><div><strong id="sAns">0</strong>javob</div><div><strong id="sAcc">—</strong>toʻgʻri</div><div><strong id="sDue">0</strong>takror</div></div>
+    <div class="gauge" id="hGauge"><div class="gm"><i id="hBand"></i><u id="hBar" style="width:0"></u></div></div>
+    <div class="gl" id="hGl"></div>
+    <div class="hgoal" id="hGoal"></div>
+    <div class="stats"><div><strong id="sAns">0</strong>javob</div><div><strong id="sAcc">—</strong>to‘g‘ri</div><div><strong id="sDue">0</strong>takror</div></div>
   </div>
   <div class="pad">
     <div class="card strict" id="strictBar" hidden><span class="lk" id="strictIc">🔒</span><div style="flex:1"><b id="strictT"></b><small id="strictS"></small>
@@ -555,28 +604,32 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
       <div><b id="dayTxt">Bugun 0 / 20 savol</b><small id="daySub">Imtihon sanasini kiriting — kunlik reja tuziladi</small></div>
       <button class="btn2" type="button" id="planBtn">Reja</button>
     </div>
+    <div class="card pathc" id="pathCard" hidden></div>
     <div class="kicker">bugungi reja</div>
     <h2 class="s">Bugungi vazifalar</h2>
     <div class="todo">
+      <button type="button" class="pilot" data-go="goal" id="tdGoal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M15 5h4v4"/></svg></span><span>Maqsadingizni tanlang<small>2-toifa, 1-toifa, oliy toifa yoki 86+ (70% ustama)</small></span><b>🎯</b></button>
       <button type="button" class="pilot" data-go="diag" id="tdDiag"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span>Diagnostikadan boshlang<small>29 savol · darajangiz va shaxsiy reja</small></span><b>1</b></button>
       <button type="button" data-go="lesson" id="tdLes" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h4"/></svg></span><span>Bugungi dars<small id="tdLesS"></small></span><b>▶</b></button>
-      <button type="button" data-go="plan" id="tdPlan" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Shaxsiy reja<small id="tdPlanS">Bu haftaning fokus boʻlimlari</small></span><b>›</b></button>
-      <button type="button" data-go="review"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></span><span>Takrorlash<small id="tdRev">Navbat boʻsh</small></span><b id="tdRevN">0</b></button>
-      <button type="button" data-go="practice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Adaptiv mashq<small id="tdPr">Zaif boʻlimdan 10 ta savol</small></span><b>10</b></button>
+      <button type="button" data-go="plan" id="tdPlan" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Shaxsiy reja<small id="tdPlanS">Bu haftaning fokus bo‘limlari</small></span><b>›</b></button>
+      <button type="button" data-go="review"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></span><span>Takrorlash<small id="tdRev">Navbat bo‘sh</small></span><b id="tdRevN">0</b></button>
+      <button type="button" data-go="practice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Adaptiv mashq<small id="tdPr">Zaif bo‘limdan 10 ta savol</small></span><b>10</b></button>
+      <button type="button" data-go="mist" id="tdMist" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span>Xatolar daftari<small id="tdMistS">Oxirgi marta xato javob berilgan savollar</small></span><b id="tdMistN">0</b></button>
+      <button type="button" data-go="custom"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span><span>O'z testingiz<small>Bo'limlarni va savollar sonini o'zingiz tanlang</small></span><b>⚙</b></button>
       <button type="button" data-go="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg></span><span>Hisob-kitob trenajyori<small id="tdCalc">Sanoq sistemalari, mantiq, kod natijasi — cheksiz yangi savollar</small></span><b>∞</b></button>
       <button type="button" data-go="exam"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span>Real formatdagi sinov<small>50 savol · 120 daqiqa · 35 + 5 + 10</small></span><b>50</b></button>
       <button type="button" class="pilot" id="pJoin" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 .9 1.5h12.2A1 1 0 0 0 19 19l-5-10V3"/><path d="M7.5 14h9"/></svg></span><span>Pilot sinovida qatnashing<small>Ilovani sinab, fikringizni bildiring</small></span><b>β</b></button>
-      <button type="button" class="pilot" id="pFb" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span>Fikr bildirish (pilot)<small id="pFbS">10 savollik soʻrovnoma · 3 daqiqa</small></span><b>✎</b></button>
+      <button type="button" class="pilot" id="pFb" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span>Fikr bildirish (pilot)<small id="pFbS">10 savollik so‘rovnoma · 3 daqiqa</small></span><b>✎</b></button>
       <button type="button" data-go="ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span>AI-ustozga savol<small>Darsliklarga tayanib tushuntiradi</small></span><b>?</b></button>
     </div>
   </div>
   <div class="pad" style="padding-top:2px">
     <div class="kicker">elo modeli</div>
     <h2 class="s">Mahorat xaritasi</h2>
-    <p class="note" style="margin-bottom:4px">Har boʻlimdan tasodifiy savolga toʻgʻri javob berish ehtimoli.</p>
+    <p class="note" style="margin-bottom:4px">Har bo‘limdan tasodifiy savolga to‘g‘ri javob berish ehtimoli.</p>
     <div id="mastery"></div>
     <div id="ownPanel" class="own" hidden>
-      <div class="kicker" style="margin-top:22px">faqat sizga koʻrinadi</div>
+      <div class="kicker" style="margin-top:22px">faqat sizga ko‘rinadi</div>
       <h2 class="s">Pilot natijalari <button class="btn2" type="button" id="ownRef" style="min-height:34px;font-size:13px;padding:0 10px;margin-left:auto">Yangilash</button></h2>
       <div id="ownBody"><p class="note">Yuklanmoqda…</p></div>
     </div>
@@ -601,12 +654,12 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
       <div class="qt" id="qText"></div>
       <div id="qAns"></div>
       <div id="qFb"></div>
-      <div class="navq"><button class="btn2" type="button" id="qPrev">Oldingi</button><button class="btn" type="button" id="qNext">Keyingi</button></div>
+      <div class="navq"><button class="btn2" type="button" id="qPrev">Oldingi</button><button class="btn2 flagb" type="button" id="qFlag" hidden aria-pressed="false" title="Keyinroq qaytish uchun belgilash">⚑ Keyin</button><button class="btn" type="button" id="qNext">Keyingi</button></div>
     </div>
   </div>
   <div class="dlg" id="qDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="qDlgT">
     <h3 id="qDlgT">Sinovni yakunlaysizmi?</h3><p id="qDlgP"></p>
-    <button class="btn" type="button" id="qDlgY">Ha, natijani koʻrish</button><button class="btn2" type="button" id="qDlgN">Davom etish</button>
+    <button class="btn" type="button" id="qDlgY">Ha, natijani ko‘rish</button><button class="btn2" type="button" id="qDlgN">Davom etish</button>
   </div></div>
 </section>
 
@@ -617,10 +670,13 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
     <p id="rVerdict" style="margin:12px 0 0;color:var(--head-ink)"></p>
   </div>
   <div class="pad">
-    <h2 class="s">Boʻlimlar boʻyicha</h2>
+    <h2 class="s">Bo‘limlar bo‘yicha</h2>
     <div id="rSecs"></div>
+    <h2 class="s" style="margin-top:20px">Qo'shimcha tayyorgarlik kerak bo'lgan mavzular</h2>
+    <p class="note" style="margin-bottom:8px">Xato javoblar qaysi darslarga tegishli. Darsni ochib, keyin xatolar daftarida qayta yeching.</p>
+    <div id="rTopics"></div>
     <h2 class="s" style="margin-top:20px">Xatolar tahlili</h2>
-    <p class="note" style="margin-bottom:10px">Xato javoblar takrorlash navbatiga qoʻshildi. Har biri boʻyicha AI-ustozdan tushuntirish soʻrash mumkin.</p>
+    <p class="note" style="margin-bottom:10px">Xato javoblar takrorlash navbatiga qo‘shildi. Har biri bo‘yicha AI-ustozdan tushuntirish so‘rash mumkin.</p>
     <div id="rReview"></div>
     <button class="btn" type="button" data-go="home" style="width:100%;margin-top:10px">Bosh sahifaga</button>
   </div>
@@ -637,18 +693,18 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
     <div id="cList">
       <div class="kicker">primm: taxmin → bajar → tekshir</div>
       <h2 class="s">Kod trenajyori</h2>
-      <p class="note" style="margin-bottom:14px">Avval natijani taxmin qiling, keyin dasturni qadamba-qadam bajarib, oʻzgaruvchilarni kuzating. Kod savollaridagi eng koʻp xato — siklni qoʻlda kuzatishda.</p>
+      <p class="note" style="margin-bottom:14px">Avval natijani taxmin qiling, keyin dasturni qadamba-qadam bajarib, o‘zgaruvchilarni kuzating. Kod savollaridagi eng ko‘p xato — siklni qo‘lda kuzatishda.</p>
       <div class="clist" id="cItems"></div>
     </div>
     <div id="cRun" hidden>
-      <button class="btn2" type="button" id="cBack" style="min-height:40px;margin-bottom:12px">← Roʻyxat</button>
+      <button class="btn2" type="button" id="cBack" style="min-height:40px;margin-bottom:12px">← Ro‘yxat</button>
       <h2 class="s" id="cTitle"></h2>
       <div class="ide"><div class="tb"><i></i><i></i><i></i><span id="cLang"></span></div><div class="code" id="cCode"></div></div>
       <div id="cGuessBox">
         <div class="guess"><input id="cGuess" placeholder="Dastur nima chiqaradi?" aria-label="Taxminingiz" autocomplete="off"><button class="btn" type="button" id="cGo">Tekshirish</button></div>
       </div>
       <div id="cTrace" hidden>
-        <table class="vars"><thead><tr><th>oʻzgaruvchi</th><th>qiymat</th></tr></thead><tbody id="cVars"></tbody></table>
+        <table class="vars"><thead><tr><th>o‘zgaruvchi</th><th>qiymat</th></tr></thead><tbody id="cVars"></tbody></table>
         <div class="outp" id="cOut"></div>
         <div class="steps"><button class="btn2" type="button" id="cPrev">← Orqaga</button><button class="btn" type="button" id="cNext">Qadam →</button><button class="btn2" type="button" id="cEndB">Oxiriga</button></div>
         <p class="note mono" id="cStep" style="margin-top:8px;font-size:13px"></p>
@@ -659,6 +715,8 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
 </section>
 
 <section id="vPlan" hidden>
+  <div class="pad" id="plEmpty" hidden></div>
+  <div id="plFull">
   <div class="hero">
     <div class="hl">diagnostika<i>.natija</i></div>
     <div class="big"><b id="plScore">—</b><span id="plRange"></span></div>
@@ -666,24 +724,32 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
     <p id="plMeta" class="hl" style="margin-top:6px"></p>
   </div>
   <div class="pad">
-    <div class="kicker">qayerda ball yoʻqotilmoqda</div>
-    <h2 class="s">Boʻlimlar boʻyicha</h2>
-    <p class="note" style="margin-bottom:4px">«−X» — shu boʻlimda imtihonda taxminan yoʻqotilayotgan ball. Eng koʻp yoʻqotilayotgan boʻlimlar rejada birinchi turadi.</p>
+    <div class="kicker">maqsad</div>
+    <div class="card goalc" id="plGoal"></div>
+    <div class="kicker" style="margin-top:22px">o'quv yo'li</div>
+    <h2 class="s">Boshidan oxirigacha</h2>
+    <div id="plPath"></div>
+    <div class="kicker" style="margin-top:22px">qayerda ball yo‘qotilmoqda</div>
+    <h2 class="s">Bo‘limlar bo‘yicha</h2>
+    <p class="note" style="margin-bottom:4px">«−X» — shu bo‘limda imtihonda taxminan yo‘qotilayotgan ball. Eng ko‘p yo‘qotilayotgan bo‘limlar rejada birinchi turadi.</p>
     <div id="plSecs"></div>
     <div class="kicker" style="margin-top:22px">tavsiya</div>
     <h2 class="s">Kunlik rejim</h2>
     <div class="card" style="padding:14px" id="plRec"></div>
     <div class="kicker" style="margin-top:22px">haftalik reja</div>
-    <h2 class="s">Haftalar boʻyicha</h2>
+    <h2 class="s">Haftalar bo‘yicha</h2>
     <div id="plWeeks"></div>
     <div style="display:grid;gap:10px;margin-top:16px">
       <button class="btn" type="button" data-go="practice">Bugungi mashqni boshlash</button>
-      <button class="btn2" type="button" id="plEdit">Sana va kunlik maqsadni oʻzgartirish</button>
+      <button class="btn2" type="button" id="plEdit">Sana va kunlik maqsadni o‘zgartirish</button>
       <button class="btn2" type="button" data-go="diag">Qayta diagnostika</button>
     </div>
-    <p class="note" style="margin-top:12px">Prognoz taxminiy: diagnostikada har boʻlimdan 2–5 ta savol bor, shuning uchun oraliq keng. Mashq qilgan sari aniqlashadi.</p>
+    <p class="note" style="margin-top:12px">Prognoz taxminiy: diagnostikada har bo‘limdan 2–5 ta savol bor, shuning uchun oraliq keng. Mashq qilgan sari aniqlashadi.</p>
+  </div>
   </div>
 </section>
+
+<section id="vGoal" hidden><div class="pad" id="goalBody"></div></section>
 
 <section id="vSettings" hidden>
   <div class="pad">
@@ -695,7 +761,7 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
     </div></div>
 
     <div class="sgroup"><div class="kicker">ko'rinish</div><div class="card">
-      <div class="srow"><b>Mavzu</b><div class="seg3" id="sTheme"><button type="button" data-v="auto">Tizim</button><button type="button" data-v="light">Yorug'</button><button type="button" data-v="dark">Qorong'i</button></div></div>
+      <div class="srow col"><b>Rang mavzusi</b><small>O'zingizga yoqqanini tanlang. «Tizim» — telefon sozlamasiga qarab yorug' yoki tungi.</small><div class="thm" id="sTheme"><button type="button" data-v="auto"><span class="sw" style="background:#f3f6fb"><i style="background:#0a1222"></i><u><b style="background:#070c17"></b><em style="background:#1d5bd8"></em></u></span>Tizim</button><button type="button" data-v="light"><span class="sw" style="background:#f3f6fb"><i style="background:#0a1222"></i><u><b style="background:#ffffff"></b><em style="background:#1d5bd8"></em></u></span>Standart</button><button type="button" data-v="dark"><span class="sw" style="background:#070c17"><i style="background:#050a14"></i><u><b style="background:#0f1729"></b><em style="background:#5b9dff"></em></u></span>Tungi</button><button type="button" data-v="okean"><span class="sw" style="background:#eef7f8"><i style="background:#05252b"></i><u><b style="background:#ffffff"></b><em style="background:#0b7f86"></em></u></span>Okean</button><button type="button" data-v="orman"><span class="sw" style="background:#f1f6ee"><i style="background:#0f210c"></i><u><b style="background:#ffffff"></b><em style="background:#2b7a2f"></em></u></span>O'rmon</button><button type="button" data-v="shafaq"><span class="sw" style="background:#fbf4ee"><i style="background:#2a1208"></i><u><b style="background:#ffffff"></b><em style="background:#c8410c"></em></u></span>Shafaq</button><button type="button" data-v="lavanda"><span class="sw" style="background:#f5f3fb"><i style="background:#190f31"></i><u><b style="background:#ffffff"></b><em style="background:#6741d9"></em></u></span>Lavanda</button><button type="button" data-v="kitob"><span class="sw" style="background:#f4ecd8"><i style="background:#3a2b16"></i><u><b style="background:#fbf6e9"></b><em style="background:#8a5a19"></em></u></span>Kitob (ko'z uchun)</button><button type="button" data-v="kecha"><span class="sw" style="background:#04161a"><i style="background:#021013"></i><u><b style="background:#0a2429"></b><em style="background:#3fd0c9"></em></u></span>Tungi okean</button><button type="button" data-v="amoled"><span class="sw" style="background:#000000"><i style="background:#000000"></i><u><b style="background:#0b0b0e"></b><em style="background:#4dabf7"></em></u></span>Qora (AMOLED)</button><button type="button" data-v="kontrast"><span class="sw" style="background:#000000"><i style="background:#000000"></i><u><b style="background:#000000"></b><em style="background:#ffd43b"></em></u></span>Yuqori kontrast</button></div></div>
       <div class="srow"><b>Matn o'lchami</b><div class="seg3" id="sScale"><button type="button" data-v="1">Oddiy</button><button type="button" data-v="1.12">Katta</button><button type="button" data-v="1.25">Juda katta</button></div></div>
     </div></div>
 
@@ -808,8 +874,8 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
     <div class="seg" role="group" aria-label="Rejim"><button type="button" id="mChat" aria-pressed="true">Suhbat</button><button type="button" id="mFind" aria-pressed="false">Darslik qidiruvi</button></div>
 
     <div id="aiChatBox">
-      <p class="note" id="aiIntro" style="margin-top:12px">Mavzuni tushuntiradi, kodni qadamba-qadam tahlil qiladi va qaysi darslikning qaysi betini oʻqish kerakligini aytadi. Javoblar tekshirilmagan boʻlishi mumkin — muhim faktlarni darslikdan tekshiring.</p>
-      <p class="note" id="aiOff" hidden style="margin-top:12px">AI-ustoz bu koʻrinishda ishlamaydi (ilovani Claude ichida oching yoki ruxsat bering). «Darslik qidiruvi» oflayn ishlaydi.</p>
+      <p class="note" id="aiIntro" style="margin-top:12px">Mavzuni tushuntiradi, kodni qadamba-qadam tahlil qiladi va qaysi darslikning qaysi betini o‘qish kerakligini aytadi. Javoblar tekshirilmagan bo‘lishi mumkin — muhim faktlarni darslikdan tekshiring.</p>
+      <p class="note" id="aiOff" hidden style="margin-top:12px">AI-ustoz bu ko‘rinishda ishlamaydi (ilovani Claude ichida oching yoki ruxsat bering). «Darslik qidiruvi» oflayn ishlaydi.</p>
       <div class="sugg" id="aiSugg"></div>
       <div class="chat" id="aiChat" aria-live="polite"></div>
       <form class="compose" id="aiForm">
@@ -830,6 +896,14 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
 </div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<div class="dlg" id="ctDlg" hidden><div class="wide" role="dialog" aria-modal="true" aria-labelledby="ctDlgT">
+  <div class="kicker">maxsus test</div>
+  <h3 id="ctDlgT" style="font-size:21px">O'z testingiz</h3>
+  <p class="note">Qaysi bo'limlardan va nechta savol? Javob har savoldan keyin ko'rsatiladi.</p>
+  <div id="ctBody"></div>
+  <button class="btn" type="button" id="ctGo">Boshlash</button>
+  <button class="btn2" type="button" id="ctNo">Bekor qilish</button>
+</div></div>
 <div class="dlg" id="plDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="plDlgT">
   <div class="kicker">kunlik reja</div>
   <h3 id="plDlgT" style="font-size:21px">Tayyorgarlik rejasi</h3>
@@ -843,31 +917,31 @@ pre,code,kbd,textarea,input,.lsCode,.htC,.lsBig,.chip,.mono{font-variant-ligatur
 <div class="dlg" id="pDlg" hidden><div class="wide" role="dialog" aria-modal="true" aria-labelledby="pDlgT">
   <div class="kicker">pilot · ishtirokchi</div>
   <h3 id="pDlgT" style="font-size:21px">Pilot sinovida qatnashish</h3>
-  <p>Ilova 2 hafta davomida 5–10 oʻqituvchida sinab koʻriladi. Sizdan: haftasiga kamida 3 marta 15–20 daqiqa mashq, 2 ta toʻliq sinov va oxirida qisqa soʻrovnoma.</p>
+  <p>Ilova 2 hafta davomida 5–10 o‘qituvchida sinab ko‘riladi. Sizdan: haftasiga kamida 3 marta 15–20 daqiqa mashq, 2 ta to‘liq sinov va oxirida qisqa so‘rovnoma.</p>
   <label class="fld">Ishtirokchi kodi (masalan, P03)<input id="pCode" maxlength="12" autocomplete="off" placeholder="Tashkilotchi bergan kod"></label>
   <label class="fld">Toifangiz<select id="pCat"><option value="">Tanlang</option><option>Toifasiz</option><option>Ikkinchi toifa</option><option>Birinchi toifa</option><option>Oliy toifa</option></select></label>
-  <label class="fld">Pedagogik staj<select id="pExp"><option value="">Tanlang</option><option>0–3 yil</option><option>4–10 yil</option><option>11–20 yil</option><option>20 yildan koʻp</option></select></label>
+  <label class="fld">Pedagogik staj<select id="pExp"><option value="">Tanlang</option><option>0–3 yil</option><option>4–10 yil</option><option>11–20 yil</option><option>20 yildan ko‘p</option></select></label>
   <label class="fld">Oxirgi attestatsiya natijasi (ixtiyoriy)<input id="pLast" inputmode="numeric" maxlength="3" placeholder="masalan, 72"></label>
-  <label class="chk"><input type="checkbox" id="pOk"><span>Roziman: mashq va sinov natijalarim, AI-ustozga bergan savollarim va uning javoblari, soʻrovnoma javoblarim ilovani yaxshilash uchun pilot tashkilotchisiga koʻrinadi. Ism-familiya soʻralmaydi. Istalgan vaqtda qatnashishni toʻxtatishim mumkin.</span></label>
+  <label class="chk"><input type="checkbox" id="pOk"><span>Roziman: mashq va sinov natijalarim, AI-ustozga bergan savollarim va uning javoblari, so‘rovnoma javoblarim ilovani yaxshilash uchun pilot tashkilotchisiga ko‘rinadi. Ism-familiya so‘ralmaydi. Istalgan vaqtda qatnashishni to‘xtatishim mumkin.</span></label>
   <p class="note" id="pErr" style="color:var(--bad)"></p>
   <button class="btn" type="button" id="pSave">Qatnashaman</button>
   <button class="btn2" type="button" id="pNo">Hozir emas</button>
 </div></div>
 
 <div class="dlg" id="sDlg" hidden><div class="wide" role="dialog" aria-modal="true" aria-labelledby="sDlgT">
-  <div class="kicker">pilot · soʻrovnoma</div>
+  <div class="kicker">pilot · so‘rovnoma</div>
   <h3 id="sDlgT" style="font-size:21px">Ilova haqida fikringiz</h3>
-  <p class="note">1 — umuman qoʻshilmayman, 5 — toʻliq qoʻshilaman.</p>
+  <p class="note">1 — umuman qo‘shilmayman, 5 — to‘liq qo‘shilaman.</p>
   <div id="sItems"></div>
   <label class="fld" style="margin-top:6px">Eng foydali qism qaysi?<textarea id="sBest" rows="2" maxlength="600"></textarea></label>
-  <label class="fld">Nima xalaqit berdi yoki tushunarsiz boʻldi?<textarea id="sBad" rows="2" maxlength="600"></textarea></label>
-  <label class="fld">Ilovaga yana nima qoʻshish kerak?<textarea id="sAdd" rows="2" maxlength="600"></textarea></label>
+  <label class="fld">Nima xalaqit berdi yoki tushunarsiz bo‘ldi?<textarea id="sBad" rows="2" maxlength="600"></textarea></label>
+  <label class="fld">Ilovaga yana nima qo‘shish kerak?<textarea id="sAdd" rows="2" maxlength="600"></textarea></label>
   <p class="note" id="sErr" style="color:var(--bad)"></p>
   <button class="btn" type="button" id="sSave">Yuborish</button>
   <button class="btn2" type="button" id="sNo">Bekor qilish</button>
 </div></div>
 
-<nav class="tabs" aria-label="Boʻlimlar"><div>
+<nav class="tabs" aria-label="Bo‘limlar"><div>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Asosiy</button>
   <button type="button" data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Mashq</button>
   <button type="button" data-go="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Sinov</button>
@@ -921,7 +995,7 @@ const save = () => {
 };
 window.appFlush = flushNative;
 
-// --- Qurilmalararo sinxronlash (Claude maʼlumotlar bazasi, faqat foydalanuvchining oʻzi koʻradi)
+// --- Qurilmalararo sinxronlash (Claude ma’lumotlar bazasi, faqat foydalanuvchining o‘zi ko‘radi)
 let sRef = null, pushT = null, pushing = false, dirty = false;
 const clk = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function syncMsg(t) { const el = document.getElementById('syncTxt'); if (el) { el.hidden = false; el.textContent = t; } }
@@ -931,13 +1005,13 @@ async function pushNow() {
   pushing = true; dirty = false;
   const c = Object.assign({}, st, { hist: st.hist.slice(-1500) });
   try { await sRef.set({ v: 1, saved: st.saved || Date.now(), s: JSON.stringify(c) }); syncMsg('☁ natijalar sinxronlandi · ' + clk(Date.now())); }
-  catch (e) { syncMsg('☁ sinxronlab boʻlmadi — natijalar shu qurilmada saqlanmoqda'); }
+  catch (e) { syncMsg('☁ sinxronlab bo‘lmadi — natijalar shu qurilmada saqlanmoqda'); }
   pushing = false;
   if (dirty) pushT = setTimeout(pushNow, 4000);
 }
 function merge(a, b) {
   const out = blank(), newer = (a.saved || 0) >= (b.saved || 0) ? a : b, older = newer === a ? b : a;
-  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set); out.lic = newer.lic || older.lic; out.pilot = newer.pilot || older.pilot; out.reports = (newer.reports || []).length >= (older.reports || []).length ? newer.reports : older.reports;
+  out.th = Object.assign({}, older.th, newer.th); out.nth = Object.assign({}, older.nth, newer.nth); out.plan = newer.plan || older.plan; out.goal = newer.goal || older.goal; out.diag = newer.diag || older.diag; out.set = Object.assign({}, older.set, newer.set); out.lic = newer.lic || older.lic; out.pilot = newer.pilot || older.pilot; out.reports = (newer.reports || []).length >= (older.reports || []).length ? newer.reports : older.reports;
   out.course = { done: Object.assign({}, (older.course || {}).done, (newer.course || {}).done), pos: Object.assign({}, (older.course || {}).pos, (newer.course || {}).pos) };
   const cm = new Map(); [...(a.cx || []), ...(b.cx || [])].forEach(h => cm.set(h.t + ':' + h.l, h)); out.cx = [...cm.values()].sort((p, q) => p.t - q.t);
   for (const id of new Set([...Object.keys(a.it), ...Object.keys(b.it)])) { const x = a.it[id], y = b.it[id]; out.it[id] = !x ? y : !y ? x : (x.last >= y.last ? x : y); }
@@ -1012,10 +1086,10 @@ function forecast() {
 }
 
 // --- Ko'rinishlar
-const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vCourse', 'vLesson', 'vAI', 'vPlan', 'vSettings', 'vPremium', 'vPilot', 'vSurvey'];
+const VIEWS = ['vHome', 'vQuiz', 'vResult', 'vCode', 'vCourse', 'vLesson', 'vAI', 'vPlan', 'vGoal', 'vSettings', 'vPremium', 'vPilot', 'vSurvey'];
 function show(v) {
   for (const s of VIEWS) $(s).hidden = s !== v;
-  const tab = { vHome: 'home', vCode: 'course', vCourse: 'course', vLesson: 'course', vAI: 'ai' }[v] || (quiz ? (quiz.mode === 'lesson' ? 'course' : quiz.mode) : '');
+  const tab = { vHome: 'home', vCode: 'course', vCourse: 'course', vLesson: 'course', vAI: 'ai' }[v] || (quiz ? ({ lesson: 'course', mist: 'practice', custom: 'practice', review: 'practice', calc: 'practice', diag: 'exam' }[quiz.mode] || quiz.mode) : '');
   document.body.classList.toggle('lsOn', v === 'vLesson');
   for (const b of document.querySelectorAll('.tabs button')) { if (b.dataset.go === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   window.scrollTo(0, 0);
@@ -1024,8 +1098,18 @@ const col = p => p >= .8 ? 'var(--ok)' : p >= .55 ? 'var(--mid)' : 'var(--bad)';
 function renderHome() {
   if (!BANK.length) return;
   const f = forecast(), any = st.hist.length > 0;
-  $('hScore').textContent = any ? f.mid : '—';
-  $('hRange').textContent = any ? `/ 100 · ${f.lo}–${f.hi}` : '/ 100 · mashqdan keyin';
+  $('hScore').textContent = any ? f.mid : '?';
+  $('hRange').textContent = any ? `/ 100 · ${f.lo}–${f.hi}` : '/ 100 · diagnostikadan keyin';
+  { const T = goalB(), marks = [60, 70, 80, 86]; if (!marks.includes(T)) marks.push(T);
+    $('hGauge').querySelectorAll('em').forEach(x => x.remove());
+    $('hGauge').insertAdjacentHTML('beforeend', marks.map(m => `<em class="${m === T ? 't' : ''}" style="left:${m}%"></em>`).join(''));
+    $('hGl').innerHTML = '<span style="left:3%">0</span>' + marks.map(m => `<span class="${m === T ? 't' : ''}" style="left:${m}%">${m}</span>`).join('');
+    $('hGoalT').textContent = `· maqsad ${T}`;
+    const rd = readiness();
+    $('hGoal').innerHTML = st.goal ? `🎯 ${esc(goalName())} · ${rd == null ? 'erishish ehtimoli mashqdan keyin hisoblanadi' : `erishish ehtimoli <b>${rd}%</b>`}` : '🎯 Maqsad tanlanmagan — hozircha 86+ deb olingan';
+    $('tdGoal').hidden = !!st.goal;
+    const pc = $('pathCard'); pc.hidden = !st.goal; if (st.goal) pc.innerHTML = pathHtml(true);
+    const mn = mistN(); $('tdMist').hidden = !mn; $('tdMistN').textContent = mn; }
   const w = any ? f.mid : 0;
   $('hBar').style.width = w + '%';
   $('hBand').style.left = (any ? f.lo : 0) + '%'; $('hBand').style.width = (any ? f.hi - f.lo : 0) + '%';
@@ -1034,11 +1118,11 @@ function renderHome() {
   $('sDue').textContent = due; $('tdRevN').textContent = due;
   const sched = Object.values(st.it).filter(it => it.S).map(it => it.last + it.S * DAY).filter(t => t > Date.now()).sort((a, b) => a - b);
   const inT = ms => ms < 36e5 ? Math.ceil(ms / MIN) + ' daqiqadan' : ms < DAY ? Math.ceil(ms / 36e5) + ' soatdan' : Math.ceil(ms / DAY) + ' kundan';
-  $('tdRev').textContent = due ? 'Unutish arafasidagi savollar' : sched.length ? `${sched.length} ta savol rejada · eng yaqini ${inT(sched[0] - Date.now())} keyin` : 'Navbat boʻsh — xato javoblar shu yerga tushadi';
+  $('tdRev').textContent = due ? 'Unutish arafasidagi savollar' : sched.length ? `${sched.length} ta savol rejada · eng yaqini ${inT(sched[0] - Date.now())} keyin` : 'Navbat bo‘sh — xato javoblar shu yerga tushadi';
   const foc = weekFocus();
   $('tdPr').textContent = foc.length ? `Bu hafta fokus: ${foc.map(short).join(', ')}` : `Eng zaif: ${short(weakest())} — 10 ta savol`;
-  $('tdDiag').hidden = !!st.diag; $('tdPlan').hidden = !st.diag;
-  if (st.diag) { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; $('tdPlanS').textContent = w ? (w.last ? 'Imtihon haftasi: toʻliq sinovlar' : `${weekIdx() + 1}-hafta · ${w.focus.map(short).join(' + ')}`) : 'Reja muddati tugadi — qayta diagnostika qiling'; }
+  $('tdDiag').hidden = !!st.diag || !st.goal; $('tdPlan').hidden = !st.diag;
+  if (st.diag) { const w = st.plan && st.plan.weeks && st.plan.weeks[weekIdx()]; $('tdPlanS').textContent = w ? (w.last ? 'Imtihon haftasi: to‘liq sinovlar' : `${weekIdx() + 1}-hafta · ${w.focus.map(short).join(' + ')}`) : 'Reja muddati tugadi — qayta diagnostika qiling'; }
   renderDay();
   { const nx = typeof nextLesson === 'function' && COURSES ? nextLesson() : null; $('tdLes').hidden = !nx; if (nx) { $('tdLes').dataset.lid = nx.id; $('tdLesS').textContent = `${nx.title} · ≈${nx.min} daqiqa · taqdimot + 5 savol`; } }
   const cb = document.querySelector('.todo [data-go="calc"]'); if (cb) cb.hidden = !st.set.gen;
@@ -1060,9 +1144,14 @@ const goalXP = () => (st.plan && st.plan.xp) || 50;
 const daysLeft = () => st.plan && st.plan.date ? Math.round((new Date(st.plan.date + 'T00:00').getTime() - dayStart()) / DAY) : null;
 function streak() {
   const thr = Math.max(10, Math.round(goalXP() / 2));
-  let d = dayStart(), k = 0;
+  let d = dayStart(), k = 0, lastFreeze = -99, i = 0;
   if (xpDay(d) < thr) d -= DAY;
-  while (xpDay(d) >= thr && k < 400) { k++; d -= DAY; }
+  while (k < 400) {
+    if (xpDay(d) >= thr) { k++; }
+    else if (k > 0 && i - lastFreeze >= 7 && xpDay(d - DAY) >= thr) { lastFreeze = i; }
+    else break;
+    d -= DAY; i++;
+  }
   return k;
 }
 function renderDay() {
@@ -1073,16 +1162,16 @@ function renderDay() {
   const k = streak(), dl = daysLeft(), parts = [];
   if (k) parts.push(`🔥 ${k} kun ketma-ket`);
   if (dl === null) parts.push('«Reja» orqali imtihon sanasini kiriting');
-  else if (dl > 0) parts.push(`imtihongacha ${dl} kun` + (dl <= 14 ? ' · har 2 kunda 1 ta toʻliq sinov' : ''));
+  else if (dl > 0) parts.push(`imtihongacha ${dl} kun` + (dl <= 14 ? ' · har 2 kunda 1 ta to‘liq sinov' : ''));
   else if (dl === 0) parts.push('imtihon bugun — omad!');
-  else parts.push('imtihon sanasi oʻtgan — yangilang');
+  else parts.push('imtihon sanasi o‘tgan — yangilang');
   $('daySub').textContent = parts.join(' · ');
 }
 function planHint() {
   const v = $('plDate').value, g = +$('plGoal').value;
   if (!v) { $('plHint').textContent = ''; return; }
   const n = Math.round((new Date(v + 'T00:00').getTime() - dayStart()) / DAY);
-  $('plHint').textContent = n > 0 ? `${n} kun × ${g} XP. XP faqat toʻgʻri javob uchun beriladi (2–3 XP). Oxirgi 2 haftada har 2 kunda bitta toʻliq sinov tavsiya etiladi.` : 'Kelajakdagi sanani tanlang.';
+  $('plHint').textContent = n > 0 ? `${n} kun × ${g} XP. XP faqat to‘g‘ri javob uchun beriladi (2–3 XP). Oxirgi 2 haftada har 2 kunda bitta to‘liq sinov tavsiya etiladi.` : 'Kelajakdagi sanani tanlang.';
 }
 $('planBtn').addEventListener('click', () => {
   $('plDate').min = new Date(Date.now() + DAY).toISOString().slice(0, 10);
@@ -1102,7 +1191,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $('plDlg').h
 
 // --- Diagnostika va shaxsiy reja
 const MON = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
-const LEVELS = [[86, 'Maqsad darajasi (86+)'], [80, 'Oliy toifa chegarasida (80–85)'], [70, 'Birinchi toifa darajasi (70–79)'], [56, 'Oʻrta daraja (56–69)'], [0, 'Boshlangʻich daraja (55 dan past)']];
+const LEVELS = [[86, 'Maqsad darajasi (86+)'], [80, 'Oliy toifa chegarasida (80–85)'], [70, 'Birinchi toifa darajasi (70–79)'], [56, 'O‘rta daraja (56–69)'], [0, 'Boshlang‘ich daraja (55 dan past)']];
 const levelOf = f => LEVELS.find(l => f >= l[0])[1];
 const logit = p => Math.log(p / (1 - p));
 function finishDiag(res) {
@@ -1121,7 +1210,7 @@ function finishDiag(res) {
   quiz = null; renderPlan(); show('vPlan');
 }
 function recGoal(f, dl) {
-  const gap = Math.max(0, 86 - f);
+  const gap = Math.max(0, goalSafe() - f);
   let g = gap >= 30 ? 40 : gap >= 18 ? 30 : gap >= 8 ? 20 : 15;
   if (dl !== null && dl < 21) g += 10;
   return Math.min(50, g);
@@ -1149,26 +1238,32 @@ function lessonsFor(sec) {
   return ids.slice(0, 2).map(id => LESSONS[id]);
 }
 function renderPlan() {
-  const d = st.diag; if (!d) return;
+  const d = st.diag;
+  $('plEmpty').hidden = !!d; $('plFull').hidden = !d;
+  if (!d) { $('plEmpty').innerHTML = `<div class="kicker">o'quv yo'li</div><h2 class="s" style="font-size:24px">Shaxsiy reja</h2><p class="note" style="margin-bottom:12px">Reja maqsadingiz va diagnostika natijasiga qarab tuziladi. Yo'l 5 bosqichdan iborat:</p>${pathHtml(false)}`; return; }
   const f = forecast(), dl = daysLeft();
+  { const T = goalB(), rd = readiness();
+    $('plGoal').innerHTML = st.goal ? `<div class="gl1"><span class="gi">🎯</span><div><b>${esc(goalName())}</b><small>${esc(TOIFA[st.goal.cur])} · kerakli ball <b>${T}</b> · xavfsiz zona <b>${goalSafe()}+</b>${rd == null ? '' : ` · erishish ehtimoli <b>${rd}%</b>`}</small><small>Prognoz bilan: ${esc(outcome(st.goal.cur, f.mid)[0])}${ustama(st.goal.cur, f.mid) ? ' + 70% ustama' : ''}</small></div><button type="button" class="btn2 sm" data-go="goal">O'zgartirish</button></div>`
+      : `<div class="gl1"><span class="gi">🎯</span><div><b>Maqsad tanlanmagan</b><small>Hozircha 86+ deb olingan. Toifangiz va maqsadingizni tanlang — reja moslashadi.</small></div><button type="button" class="btn sm" data-go="goal">Tanlash</button></div>`;
+    $('plPath').innerHTML = pathHtml(false); }
   $('plScore').textContent = f.mid; $('plRange').textContent = `/ 100 · ${f.lo}–${f.hi}`;
-  $('plLevel').textContent = levelOf(f.mid);
-  $('plMeta').textContent = `diagnostika: ${d.raw}/${d.n} toʻgʻri · ${new Date(d.t).getDate()}-${MON[new Date(d.t).getMonth()]} · ${d.f !== f.mid ? `oʻshanda ${d.f} → hozir ${f.mid}` : `${d.min} daqiqa`}`;
+  $('plLevel').textContent = st.goal ? `${levelOf(f.mid)} · ${outcome(st.goal.cur, f.mid)[0]}` : levelOf(f.mid);
+  $('plMeta').textContent = `diagnostika: ${d.raw}/${d.n} to‘g‘ri · ${new Date(d.t).getDate()}-${MON[new Date(d.t).getMonth()]} · ${d.f !== f.mid ? `o‘shanda ${d.f} → hozir ${f.mid}` : `${d.min} daqiqa`}`;
   $('plSecs').innerHTML = lossBy().map(([sec, l]) => {
     const p = secP(sec, st.th[sec] || 0), x = d.secs[secCode(sec)] || [0, 0, []];
     return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))} <small>· diagnostika ${x[1]}/${x[0]}${x[2].length ? ' · xato: ' + esc(x[2].join(', ')) : ''}</small></span><span class="loss">−${l.toFixed(1)}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
   }).join('');
-  const goal = goalXP(), gap = Math.max(0, 86 - f.mid), top3 = lossBy().slice(0, 3);
-  $('plRec').innerHTML = `<p style="margin:0"><b>Kuniga ${goal} XP</b> (~${Math.round(goal / 2.3)} ta toʻgʻri javob, taxminan ${Math.round(goal / 2)} daqiqa)${dl !== null && dl > 0 ? `, imtihongacha ${dl} kun` : ''}.</p>
-    <p class="note" style="margin-top:6px">${gap ? `Maqsadgacha ~${gap} ball. Eng koʻp ball yoʻqotilayotgan 3 boʻlim: ${top3.map(x => `${esc(short(x[0]))} (−${x[1].toFixed(0)})`).join(', ')} — ular birgalikda ~${top3.reduce((a, x) => a + x[1], 0).toFixed(0)} ball beradi.` : 'Prognoz maqsad darajasida. Asosiy vazifa — barqarorlik: haftada 2 ta toʻliq sinov va takrorlash.'}</p>
-    <p class="note" style="margin-top:6px">Har kuni: avval «Takrorlash» (navbatdagi savollar), keyin adaptiv mashq — u bu haftaning fokus boʻlimlariga 2 barobar koʻp savol beradi.${dl === null ? ' <b>Imtihon sanasini kiriting</b> — haftalar soni shunga moslashadi.' : ''}</p>`;
+  const goal = goalXP(), gap = Math.max(0, goalSafe() - f.mid), top3 = lossBy().slice(0, 3);
+  $('plRec').innerHTML = `<p style="margin:0"><b>Kuniga ${goal} XP</b> (~${Math.round(goal / 2.3)} ta to‘g‘ri javob, taxminan ${Math.round(goal / 2)} daqiqa)${dl !== null && dl > 0 ? `, imtihongacha ${dl} kun` : ''}.</p>
+    <p class="note" style="margin-top:6px">${gap ? `Xavfsiz zonagacha (${goalSafe()}+) ~${gap} ball. Eng ko‘p ball yo‘qotilayotgan 3 bo‘lim: ${top3.map(x => `${esc(short(x[0]))} (−${x[1].toFixed(0)})`).join(', ')} — ular birgalikda ~${top3.reduce((a, x) => a + x[1], 0).toFixed(0)} ball beradi.` : 'Prognoz maqsad darajasida. Asosiy vazifa — barqarorlik: haftada 2 ta to‘liq sinov va takrorlash.'}</p>
+    <p class="note" style="margin-top:6px">Har kuni: avval «Takrorlash» (navbatdagi savollar), keyin adaptiv mashq — u bu haftaning fokus bo‘limlariga 2 barobar ko‘p savol beradi.${dl === null ? ' <b>Imtihon sanasini kiriting</b> — haftalar soni shunga moslashadi.' : ''}</p>`;
   const wi = weekIdx(), start = st.plan.start;
   $('plWeeks').innerHTML = (st.plan.weeks || []).map((w, k) => {
     const from = new Date(start + k * 7 * DAY), to = new Date(start + (k * 7 + 6) * DAY);
     const fmt = x => x.getDate() + '-' + MON[x.getMonth()];
     const ls = w.focus.flatMap(lessonsFor).slice(0, 3);
-    const title = w.last ? 'Imtihon rejimi: 3 ta toʻliq sinov, xatolarni takrorlash' : `Fokus: ${w.focus.map(s => esc(short(s))).join(' + ')}`;
-    const sub = w.last ? 'Yangi mavzu emas — faqat sinov, tahlil va takrorlash.' : `Mashqning ~60% shu boʻlimlardan${w.exam ? ' · hafta oxirida 1 ta nazorat sinovi' : ''}${w.focus.some(s => /^[1-6]\./.test(s)) ? ' · hisob-kitob trenajyori' : ''}`;
+    const title = w.last ? 'Imtihon rejimi: 3 ta to‘liq sinov, xatolarni takrorlash' : `Fokus: ${w.focus.map(s => esc(short(s))).join(' + ')}`;
+    const sub = w.last ? 'Yangi mavzu emas — faqat sinov, tahlil va takrorlash.' : `Mashqning ~60% shu bo‘limlardan${w.exam ? ' · hafta oxirida 1 ta nazorat sinovi' : ''}${w.focus.some(s => /^[1-6]\./.test(s)) ? ' · hisob-kitob trenajyori' : ''}`;
     return `<div class="wk${k === wi ? ' now' : ''}"><span class="n">${k === wi ? 'BU<br>HAFTA' : (k + 1) + '-h'}</span><div><b>${title}</b><small>${fmt(from)} – ${fmt(to)} · ${sub}</small>${ls.length ? '<ul>' + ls.map(l => `<li>${esc(l.b.replace(/ \(\d{4}\)$/, ''))}: ${esc(l.t)}${l.p ? ', ' + l.p + '-bet' : ''}</li>`).join('') + '</ul>' : ''}</div></div>`;
   }).join('');
 }
@@ -1245,20 +1340,25 @@ function startQuiz(mode) {
   refreshLic();
   if (!isPrem() && mode === 'exam' && st.exams.length >= (SHOP.free.exams || 1)) { paywall('exam'); return; }
   if (!isPrem() && !EX(mode) && freeLeft() <= 0) { paywall('daily'); return; }
-  let items = mode === 'diag' ? buildDiag() : mode === 'exam' ? buildExam() : mode === 'review' ? shuffle(dueList()).slice(0, 20).map(byId).filter(Boolean) : mode === 'calc' ? buildCalc() : buildPractice();
+  let items = mode === 'diag' ? buildDiag() : mode === 'exam' ? buildExam() : mode === 'review' ? shuffle(dueList()).slice(0, 20).map(byId).filter(Boolean) : mode === 'calc' ? buildCalc() : mode === 'mist' ? buildMist() : mode === 'custom' ? buildCustom() : buildPractice();
   quiz = { mode, items, cur: 0, ans: items.map(() => null), perm: items.map(q => q.t === 'Y1' ? (q.os ? q.o.map((_, i) => i) : shuffle([0, 1, 2, 3].slice(0, q.o.length))) : q.t === 'Y2' ? shuffle(q.R.map((_, i) => i)) : shuffle(q.L.map((_, i) => i))),
            checked: items.map(() => false), t0: Date.now(), started: !EX(mode) };
   show('vQuiz');
   $('qTimer').textContent = ''; $('qGridBtn').hidden = !EX(mode); $('qEnd').textContent = EX(mode) ? 'Yakunlash' : 'Chiqish';
   $('qGrid').hidden = true;
+  if (mode === 'mist' && !items.length) {
+    $('qIntro').hidden = false; $('qBody').hidden = true;
+    $('qIntro').innerHTML = '<div class="card"><h2>Xatolar daftari bo‘sh</h2><p class="note" style="margin-top:6px">Bu yerga oxirgi marta xato javob bergan savollaringiz tushadi. To‘g‘ri yechsangiz, daftardan chiqadi.</p></div><button class="btn" type="button" data-go="practice">Mashqni boshlash</button>';
+    $('qCount').textContent = 'xatolar'; return;
+  }
   if (mode === 'review' && !items.length) {
     $('qIntro').hidden = false; $('qBody').hidden = true;
-    $('qIntro').innerHTML = '<div class="card"><h2>Takrorlash navbati boʻsh</h2><p class="note" style="margin-top:6px">Xato javoblar 10 daqiqadan keyin, toʻgʻri javoblar 2 kundan keyin shu yerga qaytadi. Har safar toʻgʻri javob bersangiz, keyingi takrorlash oraligʻi uzayadi.</p></div><button class="btn" type="button" data-go="practice">Mashqni boshlash</button>';
+    $('qIntro').innerHTML = '<div class="card"><h2>Takrorlash navbati bo‘sh</h2><p class="note" style="margin-top:6px">Xato javoblar 10 daqiqadan keyin, to‘g‘ri javoblar 2 kundan keyin shu yerga qaytadi. Har safar to‘g‘ri javob bersangiz, keyingi takrorlash oralig‘i uzayadi.</p></div><button class="btn" type="button" data-go="practice">Mashqni boshlash</button>';
     $('qCount').textContent = 'takrorlash'; return;
   }
   if (mode === 'diag') {
     $('qIntro').hidden = false; $('qBody').hidden = true;
-    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: diagnostika</div><h2 style="margin-top:4px">Darajani aniqlash</h2><p class="note" style="margin-top:6px">${items.length} ta savol, barcha 9 boʻlimdan (imtihon ulushiga mos). Vaqt cheklanmagan, odatda 30–40 daqiqa. Javoblar oxirida koʻrsatiladi. Bilmagan savolni oʻtkazib yuboring — taxmin qilmang, shunda reja aniqroq chiqadi.</p><div class="secs">${SECS.map(([s]) => `<span>${esc(short(s))}</span><span>${items.filter(q => q.sec === s).length}</span>`).join('')}</div></div>
+    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: diagnostika</div><h2 style="margin-top:4px">Darajani aniqlash</h2><p class="note" style="margin-top:6px">${items.length} ta savol, barcha 9 bo‘limdan (imtihon ulushiga mos). Vaqt cheklanmagan, odatda 30–40 daqiqa. Javoblar oxirida ko‘rsatiladi. Bilmagan savolni o‘tkazib yuboring — taxmin qilmang, shunda reja aniqroq chiqadi.</p><div class="secs">${SECS.map(([s]) => `<span>${esc(short(s))}</span><span>${items.filter(q => q.sec === s).length}</span>`).join('')}</div></div>
       <label class="fld">Attestatsiya sanasi (reja shunga qarab tuziladi)<input type="date" id="dgDate" min="${new Date(Date.now() + DAY).toISOString().slice(0, 10)}" value="${(st.plan && st.plan.date) || ''}"></label>
       <button class="btn" type="button" id="qStart">Boshlash</button>`;
     $('qCount').textContent = items.length + ' savol';
@@ -1268,7 +1368,7 @@ function startQuiz(mode) {
   if (mode === 'exam') {
     $('qIntro').hidden = false; $('qBody').hidden = true;
     const real = items.filter(q => q.real).length;
-    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: imtihon</div><h2 style="margin-top:4px">Real formatdagi sinov</h2><p class="note" style="margin-top:6px">50 savol, 120 daqiqa, har toʻgʻri javob 2 ball. Test turlari: yagona javob, moslashtirish, ketma-ketlik. Oldingi savollarga qaytish mumkin. Savollar spetsifikatsiya asosida tuzilgan.</p><div class="secs">${SECS.map(([s, q]) => `<span>${esc(short(s))}</span><span>${q}</span>`).join('')}</div></div><button class="btn" type="button" id="qStart">Boshlash</button>`;
+    $('qIntro').innerHTML = `<div class="card"><div class="kicker">rejim: imtihon</div><h2 style="margin-top:4px">Real formatdagi sinov</h2><p class="note" style="margin-top:6px">50 savol, 120 daqiqa, har to‘g‘ri javob 2 ball. Test turlari: yagona javob, moslashtirish, ketma-ketlik. Oldingi savollarga qaytish mumkin. Savollar spetsifikatsiya asosida tuzilgan.</p><div class="secs">${SECS.map(([s, q]) => `<span>${esc(short(s))}</span><span>${q}</span>`).join('')}</div></div><button class="btn" type="button" id="qStart">Boshlash</button>`;
     $('qCount').textContent = '50 savol'; $('qStart').addEventListener('click', () => { quiz.started = true; quiz.t0 = Date.now(); $('qIntro').hidden = true; $('qBody').hidden = false; startTimer(); renderGrid(); renderQ(); });
     return;
   }
@@ -1312,13 +1412,14 @@ function renderQ() {
       '</div><div class="rlist">' + perm.map((ri, k) => `<div><b>${'abcdef'[k]})</b> ${esc(q.R[ri])}</div>`).join('') + '</div>';
   } else {
     const order = a || perm;
-    $('qAns').innerHTML = '<p class="note">Elementlarni ↑ ↓ tugmalari bilan toʻgʻri tartibga keltiring.</p><div class="seq" style="margin-top:8px">' + order.map((li, k) =>
+    $('qAns').innerHTML = '<p class="note">Elementlarni ↑ ↓ tugmalari bilan to‘g‘ri tartibga keltiring.</p><div class="seq" style="margin-top:8px">' + order.map((li, k) =>
       `<div><b>${k + 1}</b><span>${esc(q.L[li])}</span><button type="button" data-mv="${k}" data-d="-1" aria-label="Yuqoriga" ${done || k === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mv="${k}" data-d="1" aria-label="Pastga" ${done || k === order.length - 1 ? 'disabled' : ''}>↓</button></div>`).join('') + '</div>';
   }
   $('qFb').innerHTML = done ? fbHtml(q, isRight(q, a), i) : '';
   $('qPrev').hidden = !exam; $('qPrev').disabled = i === 0;
   $('qNext').textContent = exam ? (i === quiz.items.length - 1 ? 'Yakunlash' : 'Keyingi') : (done ? (i === quiz.items.length - 1 ? 'Natija' : 'Keyingisi') : 'Tekshirish');
-  for (const b of $('qGrid').children) { const k = +b.dataset.i; b.classList.toggle('done', quiz.ans[k] !== null); b.classList.toggle('cur', k === i); }
+  for (const b of $('qGrid').children) { const k = +b.dataset.i; b.classList.toggle('done', quiz.ans[k] !== null); b.classList.toggle('cur', k === i); b.classList.toggle('flg', !!(quiz.flags && quiz.flags[k])); }
+  { const fb = $('qFlag'); fb.hidden = !EX(quiz.mode); const on = !!(quiz.flags && quiz.flags[i]); fb.classList.toggle('on', on); fb.setAttribute('aria-pressed', on); }
 }
 function isRight(q, a) {
   if (a === null || a === undefined) return false;
@@ -1336,7 +1437,7 @@ function ansText(q, a) {
   if (q.t === 'Y2') return q.L.map((l, i) => `${l} → ${a[i] === '' ? '?' : q.R[a[i]]}`).join('; ');
   return a.map(i => q.L[i]).join(' → ');
 }
-const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ Toʻgʻri' : '✗ Notoʻgʻri'}${quiz && quiz.xp && quiz.xp[i] ? `<span class="xpb">+${quiz.xp[i]} XP</span>` : ''}</b>${ok ? '' : `<p>Toʻgʻri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}<button type="button" class="reportbtn" data-rep="${esc(String(q.id))}">⚑ Savolda xato bormi?</button>${(() => { const lid = quiz && quiz.mode !== 'lesson' ? lessonFor(q) : null; return lid ? `<button type="button" class="lesbtn" data-go="lesson" data-lid="${lid}">📘 Darsni ochish: ${esc(COURSES.lessons[lid].title)}</button>` : ''; })()}</div>` +
+const fbHtml = (q, ok, i) => `<div class="fb${ok ? '' : ' bad'}"><b>${ok ? '✓ To‘g‘ri' : '✗ Noto‘g‘ri'}${quiz && quiz.xp && quiz.xp[i] ? `<span class="xpb">+${quiz.xp[i]} XP</span>` : ''}</b>${ok ? '' : `<p>To‘g‘ri javob: ${esc(rightText(q))}</p>`}${q.e && st.set.explain ? `<p>${esc(q.e)}</p>` : ''}${q.m ? `<p class="src">Manba: ${esc(q.m)}</p>` : ''}<button type="button" class="reportbtn" data-rep="${esc(String(q.id))}">⚑ Savolda xato bormi?</button>${(() => { const lid = quiz && quiz.mode !== 'lesson' ? lessonFor(q) : null; return lid ? `<button type="button" class="lesbtn" data-go="lesson" data-lid="${lid}">📘 Darsni ochish: ${esc(COURSES.lessons[lid].title)}</button>` : ''; })()}</div>` +
   (AI_ON ? `<button type="button" class="askai" data-ask="q" data-qi="${i}">${AI_IC}${ok ? 'AI-ustoz: chuqurroq tushuntir' : 'AI-ustoz: nega xato?'}</button>` : '');
 $('qAns').addEventListener('click', e => {
   const i = quiz.cur;
@@ -1367,14 +1468,15 @@ $('qNext').addEventListener('click', () => {
   else if (quiz.mode === 'lesson') { finishLesson(quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, quiz.items.length); }
   else { const ok = quiz.items.filter((q, k) => isRight(q, quiz.ans[k])).length, n = quiz.items.length, wasRev = quiz.mode === 'review';
     const md_ = quiz.mode;
-    pilotLog(wasRev ? 'review' : md_ === 'calc' ? 'calc' : 'practice', { n, ok, secs: secStats(quiz.items.map((q, k) => ({ q, ok: isRight(q, quiz.ans[k]) }))), min: Math.round((Date.now() - quiz.t0) / MIN) }); quiz = null; renderHome(); show('vHome'); $(wasRev ? 'tdRev' : md_ === 'calc' ? 'tdCalc' : 'tdPr').textContent = `Oxirgi ${wasRev ? 'takrorlash' : 'mashq'}: ${n} tadan ${ok} ta toʻgʻri`; }
+    pilotLog(wasRev ? 'review' : md_ === 'calc' ? 'calc' : 'practice', { n, ok, secs: secStats(quiz.items.map((q, k) => ({ q, ok: isRight(q, quiz.ans[k]) }))), min: Math.round((Date.now() - quiz.t0) / MIN) }); quiz = null; renderHome(); show('vHome'); $(wasRev ? 'tdRev' : md_ === 'calc' ? 'tdCalc' : 'tdPr').textContent = `Oxirgi ${wasRev ? 'takrorlash' : 'mashq'}: ${n} tadan ${ok} ta to‘g‘ri`; }
 });
 $('qPrev').addEventListener('click', () => { if (quiz.cur > 0) { quiz.cur--; renderQ(); } });
 function renderGrid() { $('qGrid').innerHTML = quiz.items.map((_, k) => `<button type="button" data-i="${k}" aria-label="${k + 1}-savol">${k + 1}</button>`).join(''); }
 $('qGridBtn').addEventListener('click', () => { const g = $('qGrid'); g.hidden = !g.hidden; $('qGridBtn').setAttribute('aria-expanded', !g.hidden); });
+$('qFlag').addEventListener('click', () => { if (!quiz) return; quiz.flags = quiz.flags || {}; quiz.flags[quiz.cur] = !quiz.flags[quiz.cur]; renderQ(); });
 $('qGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; quiz.cur = +b.dataset.i; $('qGrid').hidden = true; renderQ(); });
 $('qEnd').addEventListener('click', () => { if (!quiz) return; if (quiz.mode === 'lesson') { const x = lesMeta(quiz.lesson); quiz = null; crs.mod = x ? x.m.id : null; crs.res = null; renderCourses(); show('vCourse'); return; } if (EX(quiz.mode) && quiz.started) askEnd(); else { quiz = null; clearInterval(tick); renderHome(); show('vHome'); } });
-function askEnd() { const left = quiz.ans.filter(a => a === null).length; $('qDlgP').textContent = left ? `${left} ta savolga javob berilmagan — ular 0 ball.` : 'Barcha savollarga javob berdingiz.'; $('qDlg').hidden = false; $('qDlgY').focus(); }
+function askEnd() { const left = quiz.ans.filter(a => a === null).length, fl = Object.values(quiz.flags || {}).filter(Boolean).length; $('qDlgP').textContent = (left ? `${left} ta savolga javob berilmagan — ular 0 ball.` : 'Barcha savollarga javob berdingiz.') + (fl ? ` «Keyinroq» belgisi: ${fl} ta savol.` : ''); $('qDlg').hidden = false; $('qDlgY').focus(); }
 $('qDlgN').addEventListener('click', () => $('qDlg').hidden = true);
 $('qDlgY').addEventListener('click', () => { $('qDlg').hidden = true; finishExam(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('qDlg').hidden = true; });
@@ -1389,13 +1491,15 @@ function finishExam() {
   st.exams.push({ t: Date.now(), score }); save();
   pilotLog('exam', { score, unanswered: res.filter(r => r.a === null).length, min: Math.round((Date.now() - quiz.t0) / MIN), secs: secStats(res) });
   $('rScore').textContent = score;
-  $('rVerdict').textContent = score >= 86 ? 'Maqsad darajasida! Endi barqarorlik: ketma-ket 3 ta sinovda 86+.' : score >= 80 ? `Oliy toifa chegarasidasiz. 86 gacha ${86 - score} ball.` : score >= 70 ? `Birinchi toifa darajasi. Oliy toifaga ${80 - score}, maqsadga ${86 - score} ball.` : `Maqsadga ${86 - score} ball qoldi. Zaif boʻlimlardan adaptiv mashq qiling.`;
+  $('rVerdict').textContent = verdictText(score);
+  { const tops = new Map(); res.filter(r => !r.ok).forEach(r => { const lid = lessonFor(r.q), L = lid && COURSES ? COURSES.lessons[lid] : null; const k = L ? L.id : r.q.top; if (!tops.has(k)) tops.set(k, { L, top: r.q.top, n: 0 }); tops.get(k).n++; });
+    $('rTopics').innerHTML = [...tops.values()].sort((a, b) => b.n - a.n).slice(0, 8).map(x => x.L ? `<button type="button" class="rtop" data-go="lesson" data-lid="${x.L.id}"><span>📘 ${esc(x.L.title)}</span><b>${x.n} xato</b></button>` : `<div class="rtop"><span>${esc(x.top)}</span><b>${x.n} xato</b></div>`).join('') || '<p class="note">Xato yo‘q — ajoyib!</p>'; }
   $('rSecs').innerHTML = SECS.map(([sec]) => {
     const rs = res.filter(r => r.q.sec === sec), ok = rs.filter(r => r.ok).length, p = rs.length ? ok / rs.length : 0;
     return `<div class="mrow"><span class="cd">${secCode(sec)}</span><span>${esc(short(sec))}</span><span class="p" style="color:${col(p)}">${ok}/${rs.length}</span><div class="tr"><i style="width:${Math.max(3, p * 100)}%;background:${col(p)}"></i></div></div>`;
   }).join('');
   $('rReview').innerHTML = res.map((r, k) => ({ r, k })).filter(x => !x.r.ok).map(({ r, k }) =>
-    `<div class="rv"><div class="h"><span>#${k + 1} · ${secCode(r.q.sec)}</span><span>${r.a === null ? 'javobsiz' : '✗ xato'}</span></div><div class="q">${esc(r.q.q.slice(0, 400))}</div>${r.q.svg ? `<div class="fig">${r.q.svg}</div>` : ''}${r.q.os ? `<div class="fig">${r.q.os[r.q.a]}</div>` : ''}<div class="a">Toʻgʻri javob: ${esc(rightText(r.q))}</div>${r.q.e ? `<div class="e">${esc(r.q.e)}</div>` : ''}${r.q.m ? `<div class="e">Manba: ${esc(r.q.m)}</div>` : ''}${AI_ON ? `<button type="button" class="askai" data-ask="r" data-qi="${k}">${AI_IC}AI-ustoz: tushuntir</button>` : ''}</div>`).join('') || '<p class="note">Xato yoʻq!</p>';
+    `<div class="rv"><div class="h"><span>#${k + 1} · ${secCode(r.q.sec)}</span><span>${r.a === null ? 'javobsiz' : '✗ xato'}</span></div><div class="q">${esc(r.q.q.slice(0, 400))}</div>${r.q.svg ? `<div class="fig">${r.q.svg}</div>` : ''}${r.q.os ? `<div class="fig">${r.q.os[r.q.a]}</div>` : ''}<div class="a">To‘g‘ri javob: ${esc(rightText(r.q))}</div>${r.q.e ? `<div class="e">${esc(r.q.e)}</div>` : ''}${r.q.m ? `<div class="e">Manba: ${esc(r.q.m)}</div>` : ''}${AI_ON ? `<button type="button" class="askai" data-ask="r" data-qi="${k}">${AI_IC}AI-ustoz: tushuntir</button>` : ''}</div>`).join('') || '<p class="note">Xato yo‘q!</p>';
   quiz = null; show('vResult');
 }
 
@@ -1422,7 +1526,7 @@ function renderStep() {
   if (s.end) {
     const g = $('cGuess').value.trim().replace(/\s+/g, ' '), real = tr.out.trim().replace(/\s+/g, ' ');
     if (!tr.logged) { tr.logged = true; pilotLog('code', { title: tr.title, ok: g === real }); }
-    $('cVerdict').innerHTML = `<div class="fb${g === real ? '' : ' bad'}"><b>${g === real ? '✓ Taxminingiz toʻgʻri' : '✗ Taxmin mos kelmadi'}</b><p>Natija: <code>${esc(tr.out.trim())}</code>${g && g !== real ? ` · Sizning taxmin: <code>${esc(g)}</code>` : ''}</p><p class="src">Oʻzgargan oʻzgaruvchilar qizil rangda. Qayta koʻrish uchun «Orqaga» tugmasini bosing.</p></div>` +
+    $('cVerdict').innerHTML = `<div class="fb${g === real ? '' : ' bad'}"><b>${g === real ? '✓ Taxminingiz to‘g‘ri' : '✗ Taxmin mos kelmadi'}</b><p>Natija: <code>${esc(tr.out.trim())}</code>${g && g !== real ? ` · Sizning taxmin: <code>${esc(g)}</code>` : ''}</p><p class="src">O‘zgargan o‘zgaruvchilar qizil rangda. Qayta ko‘rish uchun «Orqaga» tugmasini bosing.</p></div>` +
       (AI_ON ? `<button type="button" class="askai" data-ask="c">${AI_IC}AI-ustoz: kodni tushuntir</button>` : '');
   } else $('cVerdict').innerHTML = '';
 }
@@ -1436,7 +1540,7 @@ $('cBack').addEventListener('click', () => { $('cRun').hidden = true; $('cList')
 // =====================================================================
 // --- AI-ustoz: darsliklar indeksi (kitob, dars nomi, bet) + Claude
 // =====================================================================
-const norm = s => String(s).toLowerCase().replace(/[ʻʼ‘’`´]/g, "'").replace(/o'/g, 'o').replace(/g'/g, 'g').replace(/[^a-z0-9а-яё+#]+/g, ' ');
+const norm = s => String(s).toLowerCase().replace(/[‘’‘’`´]/g, "'").replace(/o'/g, 'o').replace(/g'/g, 'g').replace(/[^a-z0-9а-яё+#]+/g, ' ');
 const STOP = new Set('va bu bilan uchun qanday nima nega qaysi qanaqa ham yoki da ga ni dan bir haqida tushuntir tushuntiring menga kerak qilib qiling misol bering izoh the of'.split(' '));
 const toks = s => norm(s).split(' ').filter(w => w.length > 1 && !STOP.has(w));
 // O'zbek tili qo'shimchalari uchun: so'z boshi (o'zak) bo'yicha moslik + sinonimlar
@@ -1490,20 +1594,20 @@ function md(src) {
   return out.join('');
 }
 
-const SYS = `Sen «AI-ustoz»san — Oʻzbekistondagi informatika oʻqituvchilarini attestatsiyaga (86+ ball) tayyorlaydigan ilova ichidagi yordamchi.
+const SYS = `Sen «AI-ustoz»san — O‘zbekistondagi informatika o‘qituvchilarini attestatsiyaga (86+ ball) tayyorlaydigan ilova ichidagi yordamchi.
 Imtihon: 50 test (fan 35, kasb standarti 5, pedagogik mahorat 10), har biri 2 ball, 120 daqiqa. Darajalar: birinchi toifa 70, oliy toifa 80, maqsad 86+.
 Qoidalar:
-- Faqat oʻzbek tilida (lotin yozuvi) javob ber. Atamalarni oʻzbekcha ber, kerak boʻlsa qavsda inglizcha.
-- Qisqa va aniq: 4–10 gap yoki qisqa roʻyxat. Avval asosiy javob, keyin tushuntirish, oxirida bitta «Eslab qoling:» qatori.
-- Kod boʻlsa, qadamba-qadam bajarib oʻzgaruvchilar qiymatini koʻrsat. Hisob-kitobni tekshirib yoz.
-- Test savoli berilsa: toʻgʻri javob nega toʻgʻri, foydalanuvchi tanlagan javob nega xato ekanini va shunga oʻxshash savolni tez yechish usulini ayt.
-- Bilmasang yoki ishonching komil boʻlmasa, shuni ochiq ayt. Faktlarni toʻqima.
-- Darslik matnini koʻchirma, oʻz soʻzlaring bilan tushuntir.
-- Senga «Darsliklar indeksi» beriladi: [raqam] kitob, dars nomi, bet. Faqat shu roʻyxatdagi darslarga tayan; bet raqamlarini oʻzingdan toʻqima. Kerak boʻlsa «darslik_qidir» vositasi bilan qoʻshimcha qidir.
-- Javobning eng oxirgi qatori aynan shunday boʻlsin: MANBALAR: 12, 40 (oʻqishni tavsiya qiladigan 1–3 ta dars raqami). Mos dars boʻlmasa: MANBALAR: yoʻq`;
+- Faqat o‘zbek tilida (lotin yozuvi) javob ber. Atamalarni o‘zbekcha ber, kerak bo‘lsa qavsda inglizcha.
+- Qisqa va aniq: 4–10 gap yoki qisqa ro‘yxat. Avval asosiy javob, keyin tushuntirish, oxirida bitta «Eslab qoling:» qatori.
+- Kod bo‘lsa, qadamba-qadam bajarib o‘zgaruvchilar qiymatini ko‘rsat. Hisob-kitobni tekshirib yoz.
+- Test savoli berilsa: to‘g‘ri javob nega to‘g‘ri, foydalanuvchi tanlagan javob nega xato ekanini va shunga o‘xshash savolni tez yechish usulini ayt.
+- Bilmasang yoki ishonching komil bo‘lmasa, shuni ochiq ayt. Faktlarni to‘qima.
+- Darslik matnini ko‘chirma, o‘z so‘zlaring bilan tushuntir.
+- Senga «Darsliklar indeksi» beriladi: [raqam] kitob, dars nomi, bet. Faqat shu ro‘yxatdagi darslarga tayan; bet raqamlarini o‘zingdan to‘qima. Kerak bo‘lsa «darslik_qidir» vositasi bilan qo‘shimcha qidir.
+- Javobning eng oxirgi qatori aynan shunday bo‘lsin: MANBALAR: 12, 40 (o‘qishni tavsiya qiladigan 1–3 ta dars raqami). Mos dars bo‘lmasa: MANBALAR: yo‘q`;
 
 let sample = null, aiHist = [], aiBusy = false, aiAbort = null;
-const SUGG = ['Ikkilik sanoq sistemasidan oʻnlikka oʻtkazishni misol bilan tushuntir', 'Python’da for va while sikllarining farqi', 'IP-manzil va MAC-manzil farqi nima?', 'Excel’da nisbiy va absolyut murojaat', 'Didaktika tamoyillarini qisqacha ayt', 'Kasb standartida oʻqituvchining asosiy vazifalari'];
+const SUGG = ['Ikkilik sanoq sistemasidan o‘nlikka o‘tkazishni misol bilan tushuntir', 'Python’da for va while sikllarining farqi', 'IP-manzil va MAC-manzil farqi nima?', 'Excel’da nisbiy va absolyut murojaat', 'Didaktika tamoyillarini qisqacha ayt', 'Kasb standartida o‘qituvchining asosiy vazifalari'];
 $('aiSugg').innerHTML = SUGG.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');
 $('aiSugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.dataset.s); });
 
@@ -1518,7 +1622,7 @@ function renderFind() {
   const v = $('fIn').value.trim();
   if (!v) { $('fOut').innerHTML = `<p class="note">Indeksda ${LESSONS.length} ta dars: 5–11-sinf darsliklari, Cambridge 10–11, Mavlonova «Umumiy pedagogika», kasb standarti konspekti. Darslik matni emas — faqat dars nomi va beti.</p>`; return; }
   const ids = searchLessons(v, 12);
-  $('fOut').innerHTML = ids.length ? ids.map(lessonHtml).join('') : '<p class="note">Mos dars topilmadi. Boshqa soʻz bilan qidiring.</p>';
+  $('fOut').innerHTML = ids.length ? ids.map(lessonHtml).join('') : '<p class="note">Mos dars topilmadi. Boshqa so‘z bilan qidiring.</p>';
 }
 $('fIn').addEventListener('input', renderFind);
 
@@ -1533,7 +1637,7 @@ $('aiForm').addEventListener('submit', e => {
 });
 function setBusy(b) {
   aiBusy = b;
-  $('aiSend').setAttribute('aria-label', b ? 'Toʻxtatish' : 'Yuborish');
+  $('aiSend').setAttribute('aria-label', b ? 'To‘xtatish' : 'Yuborish');
   $('aiSend').innerHTML = b ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 }
 function addMsg(role, html) {
@@ -1555,9 +1659,9 @@ async function ask(text, display) {
   addMsg('u', display || text);
   const found = searchLessons(text, 6);
   const ctx = found.length ? found.map(lessonLine).join('\n') : '(mos dars topilmadi)';
-  const userTurn = `Darsliklar indeksi (soʻrovga eng yaqin darslar):\n${ctx}\n\nFoydalanuvchi savoli:\n${text}`;
+  const userTurn = `Darsliklar indeksi (so‘rovga eng yaqin darslar):\n${ctx}\n\nFoydalanuvchi savoli:\n${text}`;
   const msgs = [{ role: 'user', content: SYS + '\n\n' + (aiHist.length ? 'Suhbat davom etmoqda.' : 'Suhbat boshlanmoqda.') }, { role: 'assistant', content: 'Tushundim. Savolni kutyapman.' }, ...aiHist.slice(-8), { role: 'user', content: userTurn }];
-  const box = addMsg('a', `<div class="who">${AI_IC.replace('<svg', '<svg width="16" height="16"')}AI-ustoz</div><div class="md typing">Oʻylayapman</div><div class="srcs" hidden></div>`);
+  const box = addMsg('a', `<div class="who">${AI_IC.replace('<svg', '<svg width="16" height="16"')}AI-ustoz</div><div class="md typing">O‘ylayapman</div><div class="srcs" hidden></div>`);
   const mdEl = box.querySelector('.md'), srcEl = box.querySelector('.srcs');
   const used = new Set(found);
   aiAbort = new AbortController(); setBusy(true);
@@ -1565,8 +1669,8 @@ async function ask(text, display) {
     const res = await sample(msgs, {
       signal: aiAbort.signal, cache: false, modelTier: 'default',
       tools: [{
-        name: 'darslik_qidir', description: 'Darsliklar indeksidan (kitob, dars nomi, bet) mavzu boʻyicha qidiradi. Kalit soʻzlarni oʻzbekcha bering.',
-        inputSchema: { type: 'object', properties: { soz: { type: 'string', description: 'Qidiruv soʻzlari, masalan: sikl while' } }, required: ['soz'] },
+        name: 'darslik_qidir', description: 'Darsliklar indeksidan (kitob, dars nomi, bet) mavzu bo‘yicha qidiradi. Kalit so‘zlarni o‘zbekcha bering.',
+        inputSchema: { type: 'object', properties: { soz: { type: 'string', description: 'Qidiruv so‘zlari, masalan: sikl while' } }, required: ['soz'] },
         execute: ({ soz }) => { const ids = searchLessons(String(soz || ''), 6); ids.forEach(i => used.add(i)); return ids.length ? ids.map(lessonLine).join('\n') : 'Topilmadi'; }
       }],
       onText: ({ text: t }) => { mdEl.classList.remove('typing'); mdEl.innerHTML = md(splitSrc(t).body); }
@@ -1574,27 +1678,27 @@ async function ask(text, display) {
     const { body, ids } = splitSrc(res.text || '');
     mdEl.classList.remove('typing'); mdEl.innerHTML = md(body) + (res.truncated ? '<p class="note">(javob qisqartirildi)</p>' : '');
     const rec = (ids || []).filter(i => used.has(i));
-    if (rec.length) { srcEl.hidden = false; srcEl.innerHTML = '<div class="kicker">oʻqishga tavsiya</div>' + rec.map(lessonHtml).join(''); }
+    if (rec.length) { srcEl.hidden = false; srcEl.innerHTML = '<div class="kicker">o‘qishga tavsiya</div>' + rec.map(lessonHtml).join(''); }
     aiHist.push({ role: 'user', content: userTurn }, { role: 'assistant', content: res.text || '' });
     pilotAI(box, display || text, text, body);
   } catch (err) {
     mdEl.classList.remove('typing');
     const c = err && err.code;
     if (c === 'not_granted') { box.className = 'msg a err'; mdEl.innerHTML = '<p>AI-ustozga ruxsat berilmadi. «Darslik qidiruvi» rejimi ishlayveradi.</p>'; }
-    else if (c === 'rate_limited') { box.className = 'msg a err'; mdEl.innerHTML = '<p>Soʻrovlar limiti tugadi. Birozdan keyin qayta urinib koʻring.</p>'; }
-    else if (err && err.name === 'AbortError' || c === 'aborted') { mdEl.innerHTML = (err.text ? md(splitSrc(err.text).body) : '') + '<p class="note">(toʻxtatildi)</p>'; }
-    else { box.className = 'msg a err'; mdEl.innerHTML = (err && err.text ? md(splitSrc(err.text).body) : '') + '<p>Javob olishda xato yuz berdi. Qayta urinib koʻring.</p>'; }
+    else if (c === 'rate_limited') { box.className = 'msg a err'; mdEl.innerHTML = '<p>So‘rovlar limiti tugadi. Birozdan keyin qayta urinib ko‘ring.</p>'; }
+    else if (err && err.name === 'AbortError' || c === 'aborted') { mdEl.innerHTML = (err.text ? md(splitSrc(err.text).body) : '') + '<p class="note">(to‘xtatildi)</p>'; }
+    else { box.className = 'msg a err'; mdEl.innerHTML = (err && err.text ? md(splitSrc(err.text).body) : '') + '<p>Javob olishda xato yuz berdi. Qayta urinib ko‘ring.</p>'; }
   } finally { setBusy(false); aiAbort = null; box.scrollIntoView({ block: 'nearest' }); }
 }
 
 function qPrompt(q, a) {
   let s = `Attestatsiya test savoli (${short(q.sec)}, ${TYPE[q.t]}):\n${q.q}\n`;
   if (q.t === 'Y1') s += q.o.map((o, k) => `${'ABCD'[k]}) ${o}`).join('\n') + '\n';
-  else if (q.t === 'Y2') s += 'Chap ustun: ' + q.L.join(' | ') + '\nOʻng ustun: ' + q.R.join(' | ') + '\n';
+  else if (q.t === 'Y2') s += 'Chap ustun: ' + q.L.join(' | ') + '\nO‘ng ustun: ' + q.R.join(' | ') + '\n';
   else s += 'Elementlar: ' + q.L.join(' | ') + '\n';
-  s += `Mening javobim: ${ansText(q, a)}\nToʻgʻri javob: ${rightText(q)}\n`;
+  s += `Mening javobim: ${ansText(q, a)}\nTo‘g‘ri javob: ${rightText(q)}\n`;
   if (q.e) s += `Ilovadagi izoh: ${q.e}\n`;
-  s += isRight(q, a) ? 'Javobim toʻgʻri. Mavzuni chuqurroq tushuntir va shunga oʻxshash qiyinroq savolda nimaga eʼtibor berishni ayt.' : 'Nega mening javobim xato va toʻgʻri javobni qanday topish kerak?';
+  s += isRight(q, a) ? 'Javobim to‘g‘ri. Mavzuni chuqurroq tushuntir va shunga o‘xshash qiyinroq savolda nimaga e’tibor berishni ayt.' : 'Nega mening javobim xato va to‘g‘ri javobni qanday topish kerak?';
   return s;
 }
 document.addEventListener('click', e => {
@@ -1602,13 +1706,13 @@ document.addEventListener('click', e => {
   let text, disp;
   if (b.dataset.ask === 'q') { const i = +b.dataset.qi, q = quiz.items[i]; text = qPrompt(q, quiz.ans[i]); disp = `Savol: «${q.q.split('\n')[0].slice(0, 90)}…» — tushuntirib bering.`; }
   else if (b.dataset.ask === 'r') { const r = lastRes[+b.dataset.qi]; text = qPrompt(r.q, r.a); disp = `Savol: «${r.q.q.split('\n')[0].slice(0, 90)}…» — tushuntirib bering.`; }
-  else { text = `Quyidagi ${tr.lang} dasturini qadamba-qadam tushuntir, oʻzgaruvchilar qiymatini kuzat. Natija: ${tr.out.trim()}\nMening taxminim: ${$('cGuess').value.trim() || '(taxmin yozmadim)'}\n\`\`\`\n${tr.code}\n\`\`\``; disp = `«${tr.title}» dasturini tushuntirib bering.`; }
+  else { text = `Quyidagi ${tr.lang} dasturini qadamba-qadam tushuntir, o‘zgaruvchilar qiymatini kuzat. Natija: ${tr.out.trim()}\nMening taxminim: ${$('cGuess').value.trim() || '(taxmin yozmadim)'}\n\`\`\`\n${tr.code}\n\`\`\``; disp = `«${tr.title}» dasturini tushuntirib bering.`; }
   openAI(); setMode(false); ask(text, disp);
 });
 function openAI() { show('vAI'); }
 
 // =====================================================================
-// --- Pilot sinov: rozilik, jurnal, AI javoblarini baholash, soʻrovnoma
+// --- Pilot sinov: rozilik, jurnal, AI javoblarini baholash, so‘rovnoma
 // =====================================================================
 let pdb = null, puid = null, pjoined = false, pOwner = false;
 const PKEY = 'inf86-pilot-off';
@@ -1639,7 +1743,7 @@ function pilotUI() {
 $('pJoin').addEventListener('click', () => { $('pErr').textContent = ''; $('pDlg').hidden = false; $('pCode').focus(); });
 $('pNo').addEventListener('click', () => { $('pDlg').hidden = true; try { localStorage.setItem(PKEY, '1'); } catch (e) {} pilotUI(); });
 $('pSave').addEventListener('click', async () => {
-  if (!$('pOk').checked) { $('pErr').textContent = 'Qatnashish uchun rozilik belgisini qoʻying.'; return; }
+  if (!$('pOk').checked) { $('pErr').textContent = 'Qatnashish uchun rozilik belgisini qo‘ying.'; return; }
   if (!$('pCat').value || !$('pExp').value) { $('pErr').textContent = 'Toifa va stajni tanlang.'; return; }
   const last = parseInt($('pLast').value, 10);
   $('pSave').disabled = true;
@@ -1647,10 +1751,10 @@ $('pSave').addEventListener('click', async () => {
     await pRef().set({ code: $('pCode').value.trim().slice(0, 12), cat: $('pCat').value, exp: $('pExp').value, last: last >= 0 && last <= 100 ? last : null, consent: true, joined: Date.now(),
       baseline: { answers: st.hist.length, forecast: st.hist.length ? forecast().mid : null } });
     pjoined = true; $('pDlg').hidden = true; pilotUI(); pilotLog('join', {});
-  } catch (e) { $('pErr').textContent = 'Saqlab boʻlmadi. Sizda ushbu sahifaga «Contributor» (ishtirokchi) huquqi boʻlishi kerak.'; }
+  } catch (e) { $('pErr').textContent = 'Saqlab bo‘lmadi. Sizda ushbu sahifaga «Contributor» (ishtirokchi) huquqi bo‘lishi kerak.'; }
   $('pSave').disabled = false;
 });
-const SUS = ['Bu ilovadan muntazam foydalanishni xohlayman.', 'Ilova keragidan ortiq murakkab.', 'Ilovadan foydalanish oson.', 'Ilovadan foydalanish uchun boshqa birovning yordami kerak boʻladi.', 'Ilovaning boʻlimlari bir-biri bilan yaxshi bogʻlangan.', 'Ilovada bir-biriga mos kelmaydigan joylar koʻp.', 'Koʻpchilik oʻqituvchilar bu ilovani tez oʻrganib oladi.', 'Ilovadan foydalanish noqulay.', 'Ilovadan foydalanishda oʻzimni ishonchli his qildim.', 'Ishlashni boshlashdan oldin koʻp narsani oʻrganishim kerak boʻldi.', 'Ilova attestatsiyaga tayyorlanishimga yordam berdi.', 'AI-ustoz tushuntirishlari foydali boʻldi.'];
+const SUS = ['Bu ilovadan muntazam foydalanishni xohlayman.', 'Ilova keragidan ortiq murakkab.', 'Ilovadan foydalanish oson.', 'Ilovadan foydalanish uchun boshqa birovning yordami kerak bo‘ladi.', 'Ilovaning bo‘limlari bir-biri bilan yaxshi bog‘langan.', 'Ilovada bir-biriga mos kelmaydigan joylar ko‘p.', 'Ko‘pchilik o‘qituvchilar bu ilovani tez o‘rganib oladi.', 'Ilovadan foydalanish noqulay.', 'Ilovadan foydalanishda o‘zimni ishonchli his qildim.', 'Ishlashni boshlashdan oldin ko‘p narsani o‘rganishim kerak bo‘ldi.', 'Ilova attestatsiyaga tayyorlanishimga yordam berdi.', 'AI-ustoz tushuntirishlari foydali bo‘ldi.'];
 $('sItems').innerHTML = SUS.map((t, i) => `<fieldset class="likert" style="border:0;margin:0;padding:10px 0"><p>${i + 1}. ${esc(t)}</p><div>${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="s${i}" value="${v}">${v}</label>`).join('')}</div></fieldset>`).join('');
 $('pFb').addEventListener('click', () => { $('sErr').textContent = ''; $('sDlg').hidden = false; });
 $('sNo').addEventListener('click', () => $('sDlg').hidden = true);
@@ -1661,7 +1765,7 @@ $('sSave').addEventListener('click', async () => {
   $('sSave').disabled = true;
   const r = await pilotLog('survey', { ans, sus, best: $('sBest').value.trim().slice(0, 600), bad: $('sBad').value.trim().slice(0, 600), add: $('sAdd').value.trim().slice(0, 600), forecast: forecast().mid });
   $('sSave').disabled = false;
-  if (!r) { $('sErr').textContent = 'Yuborib boʻlmadi. Qayta urinib koʻring.'; return; }
+  if (!r) { $('sErr').textContent = 'Yuborib bo‘lmadi. Qayta urinib ko‘ring.'; return; }
   $('sDlg').hidden = true; $('pFbS').textContent = 'Rahmat! Javobingiz qabul qilindi.';
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('pDlg').hidden = true; $('sDlg').hidden = true; } });
@@ -1671,7 +1775,7 @@ async function renderOwner() {
   const body = $('ownBody'); body.innerHTML = '<p class="note">Yuklanmoqda…</p>';
   try {
     const ps = await pdb.collection('pilot').get();
-    if (ps.empty) { body.innerHTML = '<p class="note">Hali ishtirokchi yoʻq. Sahifani oʻqituvchilarga «Contributor» huquqi bilan ulashing.</p>'; return; }
+    if (ps.empty) { body.innerHTML = '<p class="note">Hali ishtirokchi yo‘q. Sahifani o‘qituvchilarga «Contributor» huquqi bilan ulashing.</p>'; return; }
     const rows = [], flags = []; let ai = 0, up = 0, down = 0, bad = 0, susL = [], exL = [];
     for (const p of ps.docs) {
       const d = p.data() || {}, ev = (await pdb.collection('pilot/' + p.id + '/ev').get()).docs.map(x => x.data());
@@ -1685,12 +1789,12 @@ async function renderOwner() {
       rows.push(`<tr><td>${esc(d.code || '—')}<br><small class="note">${esc(d.cat || '')}</small></td><td class="n">${days}</td><td class="n">${pr.reduce((s, x) => s + x.n, 0)}</td><td class="n">${ex.length ? ex.map(x => x.score).join(' → ') : '—'}</td><td class="n">${a.length}</td><td class="n">${sv.length ? sv[sv.length - 1].sus : '—'}</td></tr>`);
     }
     const avg = l => l.length ? Math.round(l.reduce((s, x) => s + x, 0) / l.length) : '—';
-    body.innerHTML = `<div class="kpis"><div><b>${ps.size}</b>ishtirokchi</div><div><b>${avg(exL)}</b>oʻrtacha sinov balli</div><div><b>${avg(susL)}</b>SUS (68+ — yaxshi)</div><div><b>${ai ? Math.round(up / ai * 100) + '%' : '—'}</b>AI javob «foydali»</div></div>
+    body.innerHTML = `<div class="kpis"><div><b>${ps.size}</b>ishtirokchi</div><div><b>${avg(exL)}</b>o‘rtacha sinov balli</div><div><b>${avg(susL)}</b>SUS (68+ — yaxshi)</div><div><b>${ai ? Math.round(up / ai * 100) + '%' : '—'}</b>AI javob «foydali»</div></div>
       <table><thead><tr><th>kod</th><th>kun</th><th>savol</th><th>sinovlar</th><th>AI</th><th>SUS</th></tr></thead><tbody>${rows.join('')}</tbody></table>
       <h3 style="font-size:17px;margin:18px 0 4px">Tekshirilishi kerak AI javoblari (${flags.length})</h3>
-      <p class="note">«Xato bor» yoki «Tushunarsiz» deb belgilanganlar. Ekspert koʻrib chiqsin.</p>` +
-      (flags.slice(-20).reverse().map(f => `<div class="flag"><div class="h">${esc(f.who)} · ${f.x.rating === 'xato' ? '⚠ xato bor' : '👎 tushunarsiz'} · ${new Date(f.x.t).toLocaleDateString('uz')}</div><p style="margin:6px 0 4px"><b>Soʻrov:</b> ${esc(f.x.q)}</p><details><summary>AI javobi</summary><div class="md">${md(f.x.a)}</div></details></div>`).join('') || '<p class="note">Hozircha yoʻq.</p>');
-  } catch (e) { body.innerHTML = '<p class="note">Natijalarni yuklab boʻlmadi.</p>'; }
+      <p class="note">«Xato bor» yoki «Tushunarsiz» deb belgilanganlar. Ekspert ko‘rib chiqsin.</p>` +
+      (flags.slice(-20).reverse().map(f => `<div class="flag"><div class="h">${esc(f.who)} · ${f.x.rating === 'xato' ? '⚠ xato bor' : '👎 tushunarsiz'} · ${new Date(f.x.t).toLocaleDateString('uz')}</div><p style="margin:6px 0 4px"><b>So‘rov:</b> ${esc(f.x.q)}</p><details><summary>AI javobi</summary><div class="md">${md(f.x.a)}</div></details></div>`).join('') || '<p class="note">Hozircha yo‘q.</p>');
+  } catch (e) { body.innerHTML = '<p class="note">Natijalarni yuklab bo‘lmadi.</p>'; }
 }
 $('ownRef').addEventListener('click', renderOwner);
 
@@ -1731,8 +1835,9 @@ function applySettings() {
 }
 $('themeBtn').addEventListener('click', () => {
   const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  st.set.theme = dark ? 'light' : 'dark'; applySettings(); save();
+  const DK = { amoled: 1, kecha: 1, kontrast: 1, dark: 1 }, PAIR = { okean: 'kecha', kecha: 'okean', amoled: 'light', kontrast: 'light' };
+  const t = root.dataset.theme, dark = t ? !!DK[t] : matchMedia('(prefers-color-scheme: dark)').matches;
+  st.set.theme = PAIR[t] || (dark ? 'light' : 'dark'); applySettings(); save(); if (!$('vSettings').hidden) renderSettings();
 });
 
 // =====================================================================
@@ -2184,6 +2289,7 @@ function lessonFor(q) {
 function nextLesson() {
   if (!COURSES) return null;
   // zaif bo'limlar (diagnostika/Elo) birinchi navbatda
+  if (typeof pathLessons === 'function') { const p = pathLessons().find(id => !lesOk(id)); if (p) return COURSES.lessons[p]; }
   const weak = SECS.map(([s]) => [s, secP(s, st.th[s] || 0)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   const ready = Object.values(COURSES.lessons).filter(L => !lesOk(L.id));
   ready.sort((a, b) => weak.indexOf(a.sec) - weak.indexOf(b.sec));
@@ -2199,19 +2305,20 @@ function renderCourses() {
   const all = COURSES.modules.reduce((s, m) => s + m.lessons.length, 0);
   const okN = COURSES.modules.reduce((s, m) => s + m.lessons.filter(l => lesOk(l.id)).length, 0);
   const stars = Object.values(CRS_ST().done).reduce((s, d) => s + (d.stars || 0), 0);
-  const nx = nextLesson();
+  const nx = nextLesson(), PS = typeof pathSet === 'function' ? pathSet() : new Set(), pOk = [...PS].filter(id => lesOk(id)).length;
   el.innerHTML = `<div class="kicker">avval tushun → keyin yech</div><h2 class="s">Kurslar</h2>
+    ${st.goal ? `<div class="card crsGoal"><span>🎯</span><div><b>${esc(goalName())} · ${goalB()} ball</b><small>Yo'lingizda <b>${PS.size}</b> ta dars (${pOk} tasi o'zlashtirildi)${PS.size < all ? ` · qolgan ${all - PS.size} tasi ixtiyoriy, ★ belgisiz` : ' · 86+ uchun barcha darslar'}</small></div></div>` : `<button type="button" class="card crsGoal" data-go="goal"><span>🎯</span><div><b>Maqsadingizni tanlang</b><small>Qaysi darslar majburiy ekanini maqsadga qarab belgilaymiz</small></div></button>`}
     <div class="card crsHead"><div><b>${okN}</b><small>/ ${all} dars o'zlashtirildi</small></div><div><b>${stars}</b><small>★ yulduz</small></div><div><b>${COURSES.modules.filter(modDone).length}</b><small>🏆 sertifikat</small></div><div class="tr"><i style="width:${Math.max(2, okN / all * 100)}%"></i></div></div>
     ${nx ? `<button type="button" class="crsNext" data-go="lesson" data-lid="${nx.id}"><span class="ic">▶</span><span><small>${lesDone(nx.id) ? 'Davom ettirish' : 'Keyingi dars'}</small>${esc(nx.title)}<small>≈${nx.min} daqiqa · ${nx.slides.length} slayd · imtihonda ${esc(nx.exam)}</small></span></button>` : ''}
     <div class="crsMods">${COURSES.modules.map(m => {
-      const ready = m.lessons.filter(l => l.ready).length, ok = m.lessons.filter(l => lesOk(l.id)).length;
-      return `<button type="button" class="crsMod" data-mod="${m.id}" style="--mc:${m.color}"><span class="mi">${m.icon}</span><span><b>${esc(m.title)}</b><small>imtihonda ${m.q} ta savol · ${m.lessons.length} dars${ready < m.lessons.length ? ` · ${ready} tasi tayyor` : ''}</small><span class="tr"><i style="width:${Math.max(2, ok / m.lessons.length * 100)}%"></i></span></span><span class="cnt">${ok}/${m.lessons.length}</span></button>`;
+      const ready = m.lessons.filter(l => l.ready).length, ok = m.lessons.filter(l => lesOk(l.id)).length, inP = m.lessons.filter(l => PS.has(l.id)).length;
+      return `<button type="button" class="crsMod" data-mod="${m.id}" style="--mc:${m.color}"><span class="mi">${m.icon}</span><span><b>${esc(m.title)}</b><small>imtihonda ${m.q} ta savol · ${m.lessons.length} dars${st.goal && inP < m.lessons.length ? ` · ★ yo'lingizda ${inP}` : ''}</small><span class="tr"><i style="width:${Math.max(2, ok / m.lessons.length * 100)}%"></i></span></span><span class="cnt">${ok}/${m.lessons.length}</span></button>`;
     }).join('')}</div>
-    <p class="note" style="margin-top:14px">Darslar ilova uchun yangidan yozilgan va ekspert tomonidan tekshiriladi. Qolgan darslar bosqichma-bosqich qo'shiladi.</p>`;
+    <p class="note" style="margin-top:14px">${all} ta dars ilova uchun yangidan yozilgan; darsliklarga bet bilan havola beriladi. Har dars oxirida bazadan 5 ta savol: 4 tasi to'g'ri bo'lsa — o'zlashtirildi.</p>`;
 }
 function renderModule(mid) {
   const m = COURSES.modules.find(x => x.id === mid); if (!m) { crs.mod = null; return renderCourses(); }
-  const prem = isPrem();
+  const prem = isPrem(), PS = typeof pathSet === 'function' && st.goal ? pathSet() : null;
   $('crsBody').innerHTML = `<button type="button" class="crsBack" data-crs="back">‹ Kurslar</button>
     <div class="crsMH" style="--mc:${m.color}"><span class="mi">${m.icon}</span><div><div class="kicker" style="color:inherit">modul ${esc(m.sec.split('.')[0])} · imtihonda ${m.q} ta savol</div><h2>${esc(m.title)}</h2></div></div>
     ${modDone(m) ? `<div class="cert" style="--mc:${m.color}"><div class="ci">🏆</div><div><small>Sertifikat</small><b>«${esc(m.title)}» moduli to'liq o'zlashtirildi</b><small>${m.lessons.length} dars · ${m.lessons.reduce((t, l) => t + ((lesDone(l.id) || {}).stars || 0), 0)} ★</small></div></div>` : ''}
@@ -2220,7 +2327,7 @@ function renderModule(mid) {
       const d = lesDone(l.id), ok = lesOk(l.id), L = COURSES.lessons[l.id], lock = l.ready && !l.free && !prem;
       const state = !l.ready ? 'soon' : ok ? 'ok' : lock ? 'lock' : 'open';
       const sub = !l.ready ? 'Tez orada' : lock ? '🔒 Premium' : `≈${L.min} daqiqa · ${L.slides.length} slayd${d ? ` · <span class="st">${starStr(d.stars || 0)}</span>` : ''}${l.free && !prem ? ' · bepul' : ''}`;
-      return `<li class="${state}"><button type="button" ${l.ready ? `data-go="lesson" data-lid="${l.id}"` : 'disabled'}><span class="nd">${ok ? '✓' : !l.ready ? '·' : i + 1}</span><span><b>${esc(l.title)}</b><small>${sub}</small></span></button></li>`;
+      return `<li class="${state}"><button type="button" ${l.ready ? `data-go="lesson" data-lid="${l.id}"` : 'disabled'}><span class="nd">${ok ? '✓' : !l.ready ? '·' : i + 1}</span><span><b>${esc(l.title)}${PS && PS.has(l.id) ? ' <span class="pstar" title="Yo\'lingizda">★</span>' : ''}</b><small>${sub}</small></span></button></li>`;
     }).join('')}</ol>`;
 }
 $('crsBody').addEventListener('click', e => {
@@ -2361,7 +2468,7 @@ $('lsStage').addEventListener('click', e => {
     else if (ds.mr != null) { if (X.sel == null) return; if (+ds.mr === X.sel) { X.ok[X.sel] = +ds.mr; X.sel = null; X.bad = null; } else { X.err++; X.bad = +ds.mr; vib(); } }
     else if (ds.mu != null) { const v = +ds.mu, j = X.sel.indexOf(v); if (j >= 0) X.sel.splice(j, 1); else X.sel.push(v); }
     else if (ds.mchk) { X.done = true; if (!(X.sel.length === S.a.length && S.a.every(v => X.sel.includes(v)))) vib(); }
-    else if (ds.ichk) { const raw = $('lsIn').value; X.val = raw; const nz = t => String(t).toLowerCase().replace(/\s+/g, '').replace(/[ʻʼ‘’`']/g, "'").replace(',', '.');
+    else if (ds.ichk) { const raw = $('lsIn').value; X.val = raw; const nz = t => String(t).toLowerCase().replace(/\s+/g, '').replace(/[‘’‘’`']/g, "'").replace(',', '.');
       if (S.ans.some(a => nz(a) === nz(raw))) { X.done = true; X.ok = true; } else { X.tries++; X.miss = true; vib(); if (X.tries >= 2) { X.done = true; X.ok = false; } } }
     else if (ds.tf != null) { const v = ds.tf === '1'; X.ans.push(v); if (v !== S.items[X.ans.length - 1][1]) vib(); }
     else if (ds.gap != null) X.cur = +ds.gap;
@@ -2565,6 +2672,151 @@ function renderLessonResult() {
     <div class="card" style="padding:14px 16px;margin-top:14px"><div class="kicker">chuqurroq o'qish</div><ul class="lsList" style="margin-top:6px">${L.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`;
 }
 window.__crs = { openLesson, startLessonCheck, renderCourses, lessonFor, get C() { return COURSES; }, get ls() { return ls; }, get crs() { return crs; } };
+// ===== Maqsad va o'quv yo'li
+// Ball chegaralari: Vazirlar Mahkamasining 2021-yil 17-sentabrdagi 572-son qarori bilan tasdiqlangan Nizom, 44-band (toifa) va 48-band (70% ustama).
+const TOIFA = { mut: 'Mutaxassis', t2: 'Ikkinchi toifa', t1: 'Birinchi toifa', oliy: 'Oliy toifa' };
+const AIMS = {
+  mut: [{ k: 't2', b: 60, t: 'Ikkinchi toifani olish', s: '60 ball va undan yuqori' }, { k: 'keep', b: 55, t: 'Lavozimni saqlash', s: '55 ball va undan yuqori' }],
+  t2: [{ k: 'u86', b: 86, t: 'Birinchi toifa + 70% ustama', s: '86 ball va undan yuqori' }, { k: 't1', b: 70, t: 'Birinchi toifani olish', s: '70 ball va undan yuqori' }, { k: 'keep', b: 60, t: 'Ikkinchi toifani saqlash', s: '60 ball va undan yuqori' }],
+  t1: [{ k: 'u86', b: 86, t: 'Oliy toifa + 70% ustama', s: '86 ball va undan yuqori' }, { k: 'oliy', b: 80, t: 'Oliy toifani olish', s: '80 ball va undan yuqori' }, { k: 'keep', b: 70, t: 'Birinchi toifani saqlash', s: '70 ball va undan yuqori' }],
+  oliy: [{ k: 'u86', b: 86, t: 'Oliy toifa + 70% ustama', s: '86 ball va undan yuqori' }, { k: 'keep', b: 80, t: 'Oliy toifani saqlash', s: '80 ball va undan yuqori' }],
+};
+const MARGIN = 4;
+const goalB = () => (st.goal && st.goal.b) || 86;
+const goalSafe = () => Math.min(100, goalB() + MARGIN);
+const goalAim = () => st.goal ? (AIMS[st.goal.cur] || []).find(x => x.k === st.goal.aim) : null;
+const goalName = () => { const a = goalAim(); return a ? a.t : '86+ ball'; };
+function outcome(cur, s) { // Nizom 44-band
+  if (cur === 'oliy') return s >= 80 ? ['Oliy toifa saqlanadi', 1] : ['Birinchi toifaga tushiriladi', -1];
+  if (cur === 't1') return s >= 80 ? ['Oliy toifa beriladi', 2] : s >= 70 ? ['Birinchi toifa saqlanadi', 1] : ['Ikkinchi toifaga tushiriladi', -1];
+  if (cur === 't2') return s >= 70 ? ['Birinchi toifa beriladi', 2] : s >= 60 ? ['Ikkinchi toifa saqlanadi', 1] : ['Mutaxassis lavozimiga tushiriladi', -1];
+  return s >= 60 ? ['Ikkinchi toifa beriladi', 2] : s >= 55 ? ['Lavozim saqlanadi', 1] : ["Lavozimga muvofiq emas deb hisoblanadi", -1];
+}
+// 48-band: 86+ ball va natijada oliy yoki birinchi toifa olinsa/saqlansa
+const ustama = (cur, s) => s >= 86 && cur !== 'mut';
+const Phi = z => 0.5 * (1 + Math.tanh(0.7978845608 * (z + 0.044715 * z * z * z)));
+function readiness() {
+  if (!st.hist.length) return null;
+  const f = forecast(), sd = Math.max(3, (f.hi - f.lo) / 2);
+  return Math.max(1, Math.min(99, Math.round(100 * Phi((f.mid - goalB() + 0.5) / sd))));
+}
+function verdictText(score) {
+  const T = goalB(), parts = [];
+  if (st.goal) {
+    const [o] = outcome(st.goal.cur, score);
+    parts.push(`Bu natija bilan: ${o}${ustama(st.goal.cur, score) ? ' + 70% ustama' : ''}.`);
+  }
+  parts.push(score >= T ? `Maqsad («${goalName()}», ${T} ball) bajarildi${score < goalSafe() ? `, lekin xavfsiz zonaga (${goalSafe()}+) yana ${goalSafe() - score} ball kerak` : ''}.` : `Maqsadgacha («${goalName()}», ${T} ball) ${T - score} ball qoldi.`);
+  return parts.join(' ');
+}
+
+// --- O'quv yo'li: maqsadga yetish uchun majburiy darslar
+function pathLessons() {
+  if (!COURSES) return [];
+  const all = [];
+  COURSES.modules.forEach((m, mi) => {
+    const p = secP(m.sec, st.th[m.sec] || 0);
+    m.lessons.forEach((l, i) => all.push({ id: l.id, mi, i, v: 2 * m.q / m.lessons.length * (1 - p) * (i === 0 ? 1.15 : 1) }));
+  });
+  all.sort((a, b) => (b.v - a.v) || (a.mi - b.mi) || (a.i - b.i));
+  if (goalB() >= 86) return all.map(x => x.id);
+  const need = Math.max(0, goalSafe() - forecast().mid) / 0.55;
+  const out = []; let acc = 0;
+  for (const x of all) { if (out.length >= 6 && acc >= need) break; out.push(x.id); acc += x.v; }
+  return out;
+}
+const pathSet = () => new Set(pathLessons());
+function stages() {
+  const pl = pathLessons(), done = pl.filter(id => lesOk(id)).length, f = forecast(), T = goalB(), rd = readiness();
+  const ex = st.exams.slice(-2), exOk = ex.length === 2 && ex.every(e => e.score >= T + 2);
+  const any = st.hist.length > 0;
+  const S = [
+    { k: 'goal', ic: '🎯', t: 'Maqsad va diagnostika', s: !st.goal ? 'Hozirgi toifangiz va maqsadingizni tanlang (1 daqiqa).' : !st.diag ? `Maqsad: ${goalName()} — ${T} ball. Endi 29 savollik diagnostika (≈35 daqiqa).` : `Maqsad: ${goalName()} — ${T} ball. Diagnostika: ${st.diag.f} ball.`, ok: !!(st.goal && st.diag), go: !st.goal ? 'goal' : 'diag', b: !st.goal ? 'Tanlash' : 'Boshlash' },
+    { k: 'learn', ic: '📘', t: "Bilim: yo'lingizdagi darslar", s: `${done} / ${pl.length} dars o'zlashtirildi` + (pl.length < 58 ? ` · qolgan ${58 - pl.length} tasi ixtiyoriy` : ' · 86+ uchun barcha darslar'), ok: pl.length > 0 && done >= pl.length, pr: pl.length ? done / pl.length : 0, go: 'course', b: 'Darslar' },
+    { k: 'train', ic: '🎯', t: 'Mashq: prognozni maqsadga yetkazish', s: any ? `Prognoz ${f.mid} (oraliq ${f.lo}–${f.hi}) → maqsad ${T}, xavfsiz zona ${goalSafe()}+` : 'Har kuni takrorlash + adaptiv mashq. Prognoz shu yerda ko\'rinadi.', ok: any && f.lo >= T, pr: any ? Math.min(1, f.mid / goalSafe()) : 0, go: 'practice', b: 'Mashq' },
+    { k: 'mock', ic: '📝', t: 'Nazorat: ketma-ket 2 ta sinov', s: `Oxirgi sinovlar: ${ex.length ? ex.map(e => e.score).join(', ') : '—'} · ikkalasi ${T + 2}+ bo'lishi kerak`, ok: exOk, pr: ex.length ? ex.filter(e => e.score >= T + 2).length / 2 : 0, go: 'exam', b: 'Sinov' },
+    { k: 'ready', ic: '🏁', t: 'Imtihonga tayyor', s: rd == null ? "Maqsadga erishish ehtimoli mashqdan keyin hisoblanadi." : `Maqsadga erishish ehtimoli: ${rd}%`, ok: exOk && any && f.lo >= T },
+  ];
+  let cur = S.findIndex(x => !x.ok); if (cur < 0) cur = S.length - 1;
+  S.forEach((x, i) => x.now = i === cur);
+  return S;
+}
+function pathHtml(compact) {
+  const S = stages();
+  if (compact) {
+    const c = S.find(x => x.now), i = S.indexOf(c);
+    return `<div class="pc"><span class="pcs">${S.map((x, k) => `<i class="${x.ok ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</span><div><small>O'quv yo'li · ${i + 1}/${S.length}-bosqich</small><b>${c.ic} ${esc(c.t)}</b><small>${esc(c.s)}</small></div>${c.go ? `<button type="button" class="btn sm" data-go="${c.go}">${esc(c.b || 'Ochish')}</button>` : ''}</div>`;
+  }
+  return `<ol class="path">${S.map((x, k) => `<li class="${x.ok ? 'ok' : x.now ? 'now' : ''}"><span class="n">${x.ok ? '✓' : k + 1}</span><div><b>${x.ic} ${esc(x.t)}</b><small>${esc(x.s)}</small>${x.pr != null && !x.ok ? `<span class="tr"><i style="width:${Math.max(3, x.pr * 100)}%"></i></span>` : ''}</div>${x.go && !x.ok ? `<button type="button" class="btn2 sm" data-go="${x.go}">${esc(x.b || 'Ochish')}</button>` : ''}</li>`).join('')}</ol>`;
+}
+
+// --- Maqsad tanlash oynasi
+let gSel = null;
+function renderGoal() {
+  gSel = gSel || Object.assign({ cur: 't2', aim: null, date: (st.plan && st.plan.date) || '' }, st.goal || {});
+  const aims = AIMS[gSel.cur]; if (!aims.find(a => a.k === gSel.aim)) gSel.aim = aims[0].k;
+  $('goalBody').innerHTML = `<div class="kicker">maqsad</div><h2 class="s" style="font-size:24px">Maqsadingizni tanlang</h2>
+    <p class="note">Reja, darslar ro'yxati, kunlik XP va sinov chegaralari shu maqsadga moslashadi. Istalgan vaqtda o'zgartirish mumkin.</p>
+    <h3 class="gq">1. Hozirgi toifangiz</h3>
+    <div class="gtoifa">${Object.entries(TOIFA).map(([k, v]) => `<button type="button" data-gcur="${k}" class="${gSel.cur === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <h3 class="gq">2. Maqsadingiz</h3>
+    <div class="gaims">${aims.map(a => `<button type="button" data-gaim="${a.k}" class="${gSel.aim === a.k ? 'on' : ''}"><b>${esc(a.t)}</b><span class="gb">${a.b}+</span><small>${esc(a.s)}${a.k === 'u86' ? ' · ikkala bosqichda qatnashish shart' : ''}</small></button>`).join('')}</div>
+    ${gSel.cur === 'mut' ? `<p class="gnote">ℹ️ Toifa bir pog'onadan oshiriladi: mutaxassis 86 ball olsa ham ikkinchi toifani oladi. 70% ustama faqat oliy yoki birinchi toifa olingan/saqlanganda beriladi.</p>` : `<p class="gnote">ℹ️ Toifa bir pog'onadan oshiriladi. 70% ustama 86+ ball bilan oliy yoki birinchi toifa olinganda/saqlanganda 2 yilga beriladi; milliy sertifikat bilan berilgan ball 86 ga qo'shilmaydi.</p>`}
+    <h3 class="gq">3. Attestatsiya sanasi</h3>
+    <label class="fld" style="margin-top:0"><input type="date" id="gDate" min="${new Date(Date.now() + DAY).toISOString().slice(0, 10)}" value="${esc(gSel.date || '')}"></label>
+    <div class="gsum" id="gSum"></div>
+    <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" type="button" id="gSave">${st.diag ? 'Saqlash va rejani yangilash' : 'Saqlash va diagnostikaga o\'tish'}</button>${st.goal ? '<button class="btn2" type="button" data-go="plan">Bekor qilish</button>' : ''}</div>
+    <p class="note" style="margin-top:12px">Manba: Vazirlar Mahkamasining 2021-yil 17-sentabrdagi 572-son qarori bilan tasdiqlangan Nizom (44- va 48-bandlar). Chegaralar o'zgargan bo'lsa, lex.uz dagi amaldagi tahririni tekshiring.</p>`;
+  gSum();
+}
+function gSum() {
+  const a = AIMS[gSel.cur].find(x => x.k === gSel.aim), d = $('gDate').value;
+  const n = d ? Math.round((new Date(d + 'T00:00').getTime() - dayStart()) / DAY) : null;
+  $('gSum').innerHTML = `<b>${esc(TOIFA[gSel.cur])} → ${esc(a.t)}</b><span>Kerakli ball: <b>${a.b}</b> · xavfsiz zona: <b>${Math.min(100, a.b + MARGIN)}+</b>${n && n > 0 ? ` · ${n} kun qoldi` : ''}</span>`;
+}
+$('goalBody').addEventListener('click', e => {
+  const c = e.target.closest('[data-gcur]'), a = e.target.closest('[data-gaim]');
+  if (c) { gSel.date = $('gDate').value; gSel.cur = c.dataset.gcur; gSel.aim = null; renderGoal(); }
+  else if (a) { gSel.date = $('gDate').value; gSel.aim = a.dataset.gaim; renderGoal(); }
+  else if (e.target.id === 'gSave') {
+    const x = AIMS[gSel.cur].find(z => z.k === gSel.aim), d = $('gDate').value || null;
+    st.goal = { cur: gSel.cur, aim: x.k, b: x.b, t: Date.now() };
+    st.plan = Object.assign({}, st.plan, { date: d });
+    if (st.diag) makePlan();
+    save(); gSel = null;
+    if (st.diag) { renderPlan(); show('vPlan'); } else startQuiz('diag');
+  }
+});
+$('goalBody').addEventListener('input', e => { if (e.target.id === 'gDate') gSum(); });
+
+// --- Xatolar daftari: oxirgi javobi xato bo'lgan savollar
+function buildMist() {
+  const last = new Map(); for (const h of st.hist) last.set(h.id, h);
+  return [...last.values()].filter(h => !h.ok).sort((a, b) => b.t - a.t).map(h => byId(h.id)).filter(Boolean).slice(0, 20);
+}
+const mistN = () => { const last = new Map(); for (const h of st.hist) last.set(h.id, h.ok); let n = 0; for (const v of last.values()) if (!v) n++; return n; };
+
+// --- O'z testingiz (maxsus test)
+let cSel = null;
+function openCustom() {
+  cSel = cSel || { secs: new Set(SECS.map(([s]) => s)), n: 20 };
+  const body = `<div class="ctsecs">${SECS.map(([s]) => `<button type="button" data-cs="${esc(s)}" class="${cSel.secs.has(s) ? 'on' : ''}">${secCode(s)} · ${esc(short(s))}</button>`).join('')}</div>
+    <div class="ctn">${[10, 20, 30].map(n => `<button type="button" data-cn="${n}" class="${cSel.n === n ? 'on' : ''}">${n} ta</button>`).join('')}</div>`;
+  $('ctBody').innerHTML = body; $('ctDlg').hidden = false;
+}
+$('ctBody').addEventListener('click', e => {
+  const s = e.target.closest('[data-cs]'), n = e.target.closest('[data-cn]');
+  if (s) { const v = s.dataset.cs; if (cSel.secs.has(v)) { if (cSel.secs.size > 1) cSel.secs.delete(v); } else cSel.secs.add(v); openCustom(); }
+  if (n) { cSel.n = +n.dataset.cn; openCustom(); }
+});
+$('ctNo').addEventListener('click', () => $('ctDlg').hidden = true);
+$('ctGo').addEventListener('click', () => { $('ctDlg').hidden = true; startQuiz('custom'); });
+function buildCustom() {
+  const secs = [...cSel.secs], avoid = new Set(), out = [];
+  for (let i = 0; i < cSel.n * 3 && out.length < cSel.n; i++) { const sec = secs[i % secs.length], q = pick(sec, 1, avoid)[0]; if (q) { avoid.add(q.id); out.push(q); } }
+  return shuffle(out);
+}
+window.__goal = { goalB, outcome, ustama, pathLessons, stages, readiness, buildMist, renderGoal, AIMS };
 
 // --- Navigatsiya
 document.addEventListener('click', e => {
@@ -2573,6 +2825,8 @@ document.addEventListener('click', e => {
   if (g === 'ai') { openAI(); return; }
   if (g === 'lesson' && quiz && EX(quiz.mode) && quiz.started) return;
   if (g === 'plan') { renderPlan(); show('vPlan'); return; }
+  if (g === 'goal') { if (quiz && EX(quiz.mode) && quiz.started) return; quiz = null; renderGoal(); show('vGoal'); return; }
+  if (g === 'custom') { if (quiz && EX(quiz.mode) && quiz.started) return; openCustom(); return; }
   if (g === 'pilot') { if (quiz && EX(quiz.mode) && quiz.started) return; renderPilot(); show('vPilot'); return; }
   if (g === 'premium') { if (quiz && EX(quiz.mode) && quiz.started) return; renderPremium(); show('vPremium'); return; }
   if (g === 'settings') { if (quiz && EX(quiz.mode) && quiz.started) return; renderSettings(); show('vSettings'); return; }
@@ -2596,7 +2850,7 @@ Promise.all([fetch('data.json').then(r => r.json()), fetch('traces.json').then(r
   fetch('courses.json').then(r => r.ok ? r.json() : null).then(c => { if (c) { COURSES = c; renderHome(); if (!$('vCourse').hidden) renderCourses(); } }).catch(() => {});
   if (NATIVE && st.set.rem) remApply();
   if (NATIVE) { pushStrict(); strictCheck(); }
-}).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab boʻlmadi. Sahifani yangilang.</p>'; });
+}).catch(() => { $('mastery').innerHTML = '<p class="note">Savollar bazasini yuklab bo‘lmadi. Sahifani yangilang.</p>'; });
 
 // AI-ustoz imkoniyati (Claude ichida ochilganda)
 if (window.claude && typeof window.claude.use === 'function') {

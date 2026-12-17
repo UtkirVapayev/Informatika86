@@ -1,5 +1,5 @@
 // Informatika 86+ — service worker: ilova internetsiz ishlashi uchun
-const VERSION = 'i86-v7';
+const VERSION = 'i86-v8';
 const CORE = ['./', './index.html', './fonts.css', './gen.js', './data.json', './traces.json', './lessons.json', './courses.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => {
