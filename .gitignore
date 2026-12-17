@@ -8,3 +8,4 @@ android/local.properties
 
 # Doimiy (sideload) imzo kaliti ataylab repoda saqlanadi — yangilanishda ma'l umotlar saqlanishi uchun
 !android/app/signing/sideload.jks
+__pycache__/
