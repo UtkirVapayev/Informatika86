@@ -1,5 +1,5 @@
 // ===== Kurslar: xarita, modul, taqdimot (slaydlar) va dars tekshiruvi =====
-let COURSES = null, crs = { mod: null, res: null }, ls = null;
+let crs = { mod: null, res: null }, ls = null;
 const CRS_ST = () => (st.course = st.course || { done: {}, pos: {} });
 const cmd = s => esc(String(s || '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
 const lesMeta = lid => { if (!COURSES) return null; for (const m of COURSES.modules) for (const l of m.lessons) if (l.id === lid) return { m, l }; return null; };
@@ -7,12 +7,14 @@ const lesDone = lid => (CRS_ST().done[lid] || null);
 const lesOk = lid => { const d = lesDone(lid); return !!(d && d.best >= 4); };
 const lesFree = lid => { const x = lesMeta(lid); return !!(x && x.l.free); };
 const starsOf = ok => ok >= 5 ? 3 : ok >= 4 ? 2 : ok >= 3 ? 1 : 0;
+const modDone = m => m.lessons.every(l => l.ready && lesOk(l.id));
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const lesHas = (L, q) => (L.secs || [L.sec]).includes(q.sec) && (!L.top || (Array.isArray(L.top) ? L.top : [L.top]).includes(q.top));
 function lessonFor(q) {
   if (!COURSES || !q || !q.q) return null;
   const text = q.q + ' ' + (q.o || []).join(' ');
   for (const [lid, L] of Object.entries(COURSES.lessons)) {
-    if (q.sec !== L.sec || (L.top && q.top !== L.top)) continue;
+    if (!lesHas(L, q)) continue;
     try { if (new RegExp(L.match, 'i').test(text)) return lid; } catch (e) {}
   }
   return null;
@@ -37,7 +39,7 @@ function renderCourses() {
   const stars = Object.values(CRS_ST().done).reduce((s, d) => s + (d.stars || 0), 0);
   const nx = nextLesson();
   el.innerHTML = `<div class="kicker">avval tushun → keyin yech</div><h2 class="s">Kurslar</h2>
-    <div class="card crsHead"><div><b>${okN}</b><small>/ ${all} dars o'zlashtirildi</small></div><div><b>${stars}</b><small>★ yulduz</small></div><div class="tr"><i style="width:${Math.max(2, okN / all * 100)}%"></i></div></div>
+    <div class="card crsHead"><div><b>${okN}</b><small>/ ${all} dars o'zlashtirildi</small></div><div><b>${stars}</b><small>★ yulduz</small></div><div><b>${COURSES.modules.filter(modDone).length}</b><small>🏆 sertifikat</small></div><div class="tr"><i style="width:${Math.max(2, okN / all * 100)}%"></i></div></div>
     ${nx ? `<button type="button" class="crsNext" data-go="lesson" data-lid="${nx.id}"><span class="ic">▶</span><span><small>${lesDone(nx.id) ? 'Davom ettirish' : 'Keyingi dars'}</small>${esc(nx.title)}<small>≈${nx.min} daqiqa · ${nx.slides.length} slayd · imtihonda ${esc(nx.exam)}</small></span></button>` : ''}
     <div class="crsMods">${COURSES.modules.map(m => {
       const ready = m.lessons.filter(l => l.ready).length, ok = m.lessons.filter(l => lesOk(l.id)).length;
@@ -50,6 +52,7 @@ function renderModule(mid) {
   const prem = isPrem();
   $('crsBody').innerHTML = `<button type="button" class="crsBack" data-crs="back">‹ Kurslar</button>
     <div class="crsMH" style="--mc:${m.color}"><span class="mi">${m.icon}</span><div><div class="kicker" style="color:inherit">modul ${esc(m.sec.split('.')[0])} · imtihonda ${m.q} ta savol</div><h2>${esc(m.title)}</h2></div></div>
+    ${modDone(m) ? `<div class="cert" style="--mc:${m.color}"><div class="ci">🏆</div><div><small>Sertifikat</small><b>«${esc(m.title)}» moduli to'liq o'zlashtirildi</b><small>${m.lessons.length} dars · ${m.lessons.reduce((t, l) => t + ((lesDone(l.id) || {}).stars || 0), 0)} ★</small></div></div>` : ''}
     ${m.id === 'm4' ? `<button type="button" class="crsTool" data-go="code"><span>⌨️</span><span><b>Kod trenajyori</b><small>Kodni qadamba-qadam bajarib, o'zgaruvchilarni kuzating</small></span><b>›</b></button>` : ''}
     <ol class="crsPath" style="--mc:${m.color}">${m.lessons.map((l, i) => {
       const d = lesDone(l.id), ok = lesOk(l.id), L = COURSES.lessons[l.id], lock = l.ready && !l.free && !prem;
@@ -73,11 +76,17 @@ function openLesson(lid, fromStart) {
   refreshLic();
   if (!lesFree(lid) && !isPrem()) { paywall('lesson'); return; }
   const C = CRS_ST(); const pos = fromStart ? 0 : Math.min(C.pos[lid] || 0, L.slides.length - 1);
-  ls = { lid, L, i: pos, rev: {}, ans: {}, cls: {}, perm: {}, dir: 1 };
-  L.slides.forEach((s, k) => { if (s.t === 'quiz') ls.perm[k] = shuffle(s.o.map((_, j) => j)); });
+  ls = { lid, L, i: pos, rev: {}, ans: {}, cls: {}, perm: {}, x: {}, dir: 1 };
+  L.slides.forEach((s, k) => { if (s.t === 'quiz' || s.t === 'multi') ls.perm[k] = shuffle(s.o.map((_, j) => j)); if (s.t === 'order') ls.perm[k] = shuffle(s.items.map((_, j) => j)); if (s.t === 'match') ls.perm[k] = shuffle(s.pairs.map((_, j) => j)); });
   show('vLesson'); renderSlide();
 }
+const INTER = ['quiz', 'classify', 'order', 'match', 'multi', 'input', 'tf', 'fill'];
+const lsS = (k, def) => (ls.x[k] = ls.x[k] || def);
 function slideReady(s, k) {
+  const x = ls.x[k];
+  if (['order', 'multi', 'input', 'fill'].includes(s.t)) return !!(x && x.done);
+  if (s.t === 'match') return !!(x && Object.keys(x.ok || {}).length >= s.pairs.length);
+  if (s.t === 'tf') return !!(x && x.ans && x.ans.length >= s.items.length);
   if (s.t === 'steps') return (ls.rev[k] || 0) >= s.steps.length;
   if (s.t === 'quiz') return ls.ans[k] != null;
   if (s.t === 'classify') return Object.keys(ls.cls[k] || {}).length >= s.items.length;
@@ -117,16 +126,53 @@ function renderSlide() {
       const v = got[k];
       return `<div class="it${v != null ? (v === right ? ' ok' : ' bad') : ''}"><div class="t">${cmd(txt)}</div><div class="ch">${s.opts.map((o, j) => `<button type="button" data-ci="${k}" data-cj="${j}" class="${v != null && j === right ? 'right' : v === j ? 'wrong' : ''}" ${v != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></div>`;
     }).join('')}</div>${Object.keys(got).length >= s.items.length ? `<div class="lsFb ${okN === s.items.length ? 'ok' : 'bad'}"><b>${s.items.length} tadan ${okN} ta to'g'ri.</b> ${okN === s.items.length ? 'Ajoyib!' : 'Qizil belgilanganlarni yana bir bor ko\'rib chiqing.'}</div>` : ''}`;
+  } else if (s.t === 'order') {
+    const x = lsS(i, { pick: [] }), perm = ls.perm[i], done = x.done, ok = done && x.pick.every((v, k) => v === k);
+    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}<ol class="lsPick">${x.pick.map((v, k) => `<li class="${done ? (v === k ? 'ok' : 'bad') : ''}">${cmd(s.items[v])}</li>`).join('') || '<li class="ph">Bosqichlarni tartib bilan bosing…</li>'}</ol>
+      <div class="lsChipBox">${perm.filter(j => !x.pick.includes(j)).map(j => `<button type="button" class="chip" data-ord="${j}">${cmd(s.items[j])}</button>`).join('')}</div>
+      ${done ? `<div class="lsFb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ To\'g\'ri tartib!' : '✗ Tartib boshqacha.'}</b> ${ok ? cmd(s.e || '') : 'To\'g\'risi: ' + s.items.map((t, k) => `${k + 1}) ${cmd(t)}`).join('; ') + '. ' + cmd(s.e || '')}</div>` : (x.pick.length ? '<button type="button" class="btn2 sm" data-undo="1">↶ Oxirgisini qaytarish</button>' : '')}`;
+  } else if (s.t === 'match') {
+    const x = lsS(i, { ok: {}, sel: null, err: 0, bad: null }), perm = ls.perm[i];
+    const all = Object.keys(x.ok).length >= s.pairs.length;
+    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : '<p class="note">Chapdan birini, keyin o\'ngdan uning juftini bosing.</p>'}<div class="lsMatch"><div>${s.pairs.map((pp, k) => `<button type="button" data-ml="${k}" class="${x.ok[k] != null ? 'ok' : x.sel === k ? 'sel' : ''}" ${x.ok[k] != null ? 'disabled' : ''}>${cmd(pp[0])}</button>`).join('')}</div>
+      <div>${(all ? s.pairs.map((_, k) => k) : perm).map(k => { const used = Object.values(x.ok).includes(k); return `<button type="button" data-mr="${k}" class="${used ? 'ok' : x.bad === k ? 'bad' : ''}" ${used ? 'disabled' : ''}>${cmd(s.pairs[k][1])}</button>`; }).join('')}</div></div>
+      ${all ? `<div class="lsFb ${x.err ? 'bad' : 'ok'}"><b>${x.err ? `${x.err} ta xato bilan bajarildi.` : '✓ Hammasi birinchi urinishda!'}</b> ${cmd(s.e || '')}</div>` : ''}`;
+  } else if (s.t === 'multi') {
+    const x = lsS(i, { sel: [] }), perm = ls.perm[i], done = x.done;
+    const ok = done && x.sel.length === s.a.length && s.a.every(v => x.sel.includes(v));
+    h = `${s.lvl ? '' : '<div class="lsQk">☑ bir nechta javob</div>'}<h2>${cmd(s.q)}</h2>${fig(s.svg)}<div class="lsOpts">${perm.map((oi, k) => {
+      const on = x.sel.includes(oi); let c = on ? ' sel' : ''; if (done) c = s.a.includes(oi) ? (on ? ' right' : ' miss') : on ? ' wrong' : ' dim';
+      return `<button type="button" class="lsOpt${c}" data-mu="${oi}" ${done ? 'disabled' : ''}><span>${on ? '✓' : ''}</span>${cmd(s.o[oi])}</button>`; }).join('')}</div>
+      ${done ? `<div class="lsFb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Barakalla!' : '✗ To\'liq emas.'}</b> ${cmd(s.e)}</div>` : `<button type="button" class="btn sm lsCheck" data-mchk="1" ${x.sel.length ? '' : 'disabled'}>Tekshirish</button>`}`;
+  } else if (s.t === 'input') {
+    const x = lsS(i, { tries: 0, val: '' }), done = x.done;
+    h = `<div class="lsQk">⌨ javobni yozing</div><h2>${cmd(s.q)}</h2>${fig(s.svg)}${s.code ? `<pre class="lsCode">${esc(s.code)}</pre>` : ''}
+      <div class="lsInp"><input type="text" id="lsIn" value="${esc(x.val)}" placeholder="${esc(s.ph || 'Javob')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${done ? 'disabled' : ''} inputmode="${s.num ? 'numeric' : 'text'}">${done ? '' : '<button type="button" class="btn sm" data-ichk="1">Tekshirish</button>'}</div>
+      ${x.miss && !done ? `<div class="lsFb bad"><b>✗ Hali emas.</b> ${cmd(s.hint || 'Yana bir urinib ko\'ring.')}</div>` : ''}
+      ${done ? `<div class="lsFb ${x.ok ? 'ok' : 'bad'}"><b>${x.ok ? '✓ To\'g\'ri!' : '✗ To\'g\'ri javob: ' + esc(s.ans[0])}</b> ${cmd(s.e)}</div>` : ''}`;
+  } else if (s.t === 'tf') {
+    const x = lsS(i, { ans: [] }), k = x.ans.length, okN = x.ans.filter((v, j) => v === s.items[j][1]).length;
+    h = `<div class="lsQk">⚡ rost yoki yolg'on</div><h2>${cmd(s.h)}</h2>${k < s.items.length ? `<div class="lsTf"><small>${k + 1} / ${s.items.length}</small><div class="card">${cmd(s.items[k][0])}</div>
+      <div class="lsTfB"><button type="button" class="no" data-tf="0">✗ Yolg'on</button><button type="button" class="yes" data-tf="1">✓ Rost</button></div></div>` : ''}
+      <ul class="lsList tfl">${x.ans.map((v, j) => `<li class="${v === s.items[j][1] ? 'ok' : 'bad'}"><b>${s.items[j][1] ? 'Rost' : 'Yolg\'on'}:</b> ${cmd(s.items[j][0])}${s.items[j][2] ? `<small>${cmd(s.items[j][2])}</small>` : ''}</li>`).reverse().join('')}</ul>
+      ${k >= s.items.length ? `<div class="lsFb ${okN === k ? 'ok' : 'bad'}"><b>${k} tadan ${okN} ta to'g'ri.</b></div>` : ''}`;
+  } else if (s.t === 'fill') {
+    const x = lsS(i, { sel: s.opts.map(() => null), cur: 0 }), done = x.done, ok = done && x.sel.every((v, g) => v === s.a[g]);
+    let code = esc(s.code); s.opts.forEach((_, g) => { const v = x.sel[g]; code = code.replace(`[[${g}]]`, `<button type="button" class="gap${x.cur === g && !done ? ' cur' : ''}${done ? (v === s.a[g] ? ' ok' : ' bad') : ''}" data-gap="${g}">${v == null ? '___' : esc(s.opts[g][v])}</button>`); });
+    h = `<div class="lsQk">🧩 bo'sh joyni to'ldiring</div><h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}<pre class="lsCode fill">${code}</pre>
+      ${done ? `<div class="lsFb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ To\'g\'ri!' : '✗ To\'g\'risi: ' + s.a.map((v, g) => esc(s.opts[g][v])).join(', ')}</b> ${cmd(s.e)}</div>`
+        : `<div class="lsChipBox">${s.opts[x.cur].map((o, j) => `<button type="button" class="chip" data-fo="${j}">${esc(o)}</button>`).join('')}</div><button type="button" class="btn sm lsCheck" data-fchk="1" ${x.sel.every(v => v != null) ? '' : 'disabled'}>Tekshirish</button>`}`;
   } else if (s.t === 'try') {
     h = `<div class="lsQk" style="color:var(--ok)">🧪 ${cmd(s.h)}</div><p>${cmd(s.p)}</p><div class="lsTry" id="lsTry"></div>`;
   }
+  if (s.t !== 'cover') { const ph = s.lvl ? '⭐ Murakkabroq' : ['text', 'steps', 'key', 'trap', 'sum'].includes(s.t) ? '💡 Tushuntirish' : '✋ Sinab ko\'r'; h = `<div class="lsPh ${s.lvl ? 'hard' : ['text', 'steps', 'key', 'trap', 'sum'].includes(s.t) ? '' : 'try'}">${ph}</div>` + h; }
   const st_ = $('lsStage'), changed = ls.shown !== i; ls.shown = i; st_.className = 'lsStage' + (changed ? ' enter' + (ls.dir < 0 ? ' back' : '') : ''); st_.innerHTML = `<div class="lsSlide">${h}</div>`;
   void st_.offsetWidth;
   if (s.t === 'try') tryWidget(s);
   const ready = slideReady(s, i), last = i === n - 1;
   $('lsPrev').disabled = i === 0;
-  $('lsNext').textContent = s.t === 'steps' && !ready ? 'Keyingi qadam ›' : s.t === 'quiz' && !ready ? 'Javobni tanlang' : s.t === 'classify' && !ready ? 'Hammasini belgilang' : last ? 'Tekshiruv: 5 savol ›' : 'Keyingi ›';
-  $('lsNext').disabled = (s.t === 'quiz' || s.t === 'classify') && !ready;
+  $('lsNext').textContent = s.t === 'steps' && !ready ? 'Keyingi qadam ›' : INTER.includes(s.t) && !ready ? 'Topshiriqni bajaring' : last ? 'Tekshiruv: 5 savol ›' : 'Keyingi ›';
+  $('lsNext').disabled = INTER.includes(s.t) && !ready;
   const C = CRS_ST(); C.pos[ls.lid] = i; save();
   st_.scrollTop = 0; window.scrollTo(0, 0);
 }
@@ -144,14 +190,32 @@ $('lsX').addEventListener('click', () => { const x = lesMeta(ls.lid); ls = null;
 $('lsStage').addEventListener('click', e => {
   const o = e.target.closest('[data-qo]');
   if (o) { ls.ans[ls.i] = +o.dataset.qo; const s = ls.L.slides[ls.i]; if (ls.ans[ls.i] !== s.a) vib(); renderSlide(); return; }
+  const S = ls.L.slides[ls.i], X = ls.x[ls.i], d = e.target.closest('[data-ord],[data-undo],[data-ml],[data-mr],[data-mu],[data-mchk],[data-ichk],[data-tf],[data-gap],[data-fo],[data-fchk]');
+  if (d) {
+    const ds = d.dataset;
+    if (ds.ord != null) { X.pick.push(+ds.ord); if (X.pick.length === S.items.length) { X.done = true; if (!X.pick.every((v, k) => v === k)) vib(); } }
+    else if (ds.undo) X.pick.pop();
+    else if (ds.ml != null) X.sel = +ds.ml;
+    else if (ds.mr != null) { if (X.sel == null) return; if (+ds.mr === X.sel) { X.ok[X.sel] = +ds.mr; X.sel = null; X.bad = null; } else { X.err++; X.bad = +ds.mr; vib(); } }
+    else if (ds.mu != null) { const v = +ds.mu, j = X.sel.indexOf(v); if (j >= 0) X.sel.splice(j, 1); else X.sel.push(v); }
+    else if (ds.mchk) { X.done = true; if (!(X.sel.length === S.a.length && S.a.every(v => X.sel.includes(v)))) vib(); }
+    else if (ds.ichk) { const raw = $('lsIn').value; X.val = raw; const nz = t => String(t).toLowerCase().replace(/\s+/g, '').replace(/[ʻʼ‘’`']/g, "'").replace(',', '.');
+      if (S.ans.some(a => nz(a) === nz(raw))) { X.done = true; X.ok = true; } else { X.tries++; X.miss = true; vib(); if (X.tries >= 2) { X.done = true; X.ok = false; } } }
+    else if (ds.tf != null) { const v = ds.tf === '1'; X.ans.push(v); if (v !== S.items[X.ans.length - 1][1]) vib(); }
+    else if (ds.gap != null) X.cur = +ds.gap;
+    else if (ds.fo != null) { X.sel[X.cur] = +ds.fo; const nx = X.sel.findIndex(v => v == null); if (nx >= 0) X.cur = nx; }
+    else if (ds.fchk) { X.done = true; if (!X.sel.every((v, g) => v === S.a[g])) vib(); }
+    renderSlide(); return;
+  }
   const c = e.target.closest('[data-ci]');
   if (c) { const k = +c.dataset.ci; (ls.cls[ls.i] = ls.cls[ls.i] || {})[k] = +c.dataset.cj; if (+c.dataset.cj !== ls.L.slides[ls.i].items[k][1]) vib(); renderSlide(); }
 });
 let tX = null, tY = null;
+$('lsStage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lsIn') { const b = document.querySelector('[data-ichk]'); if (b) b.click(); } });
 $('lsStage').addEventListener('touchstart', e => { const t = e.touches[0]; tX = t.clientX; tY = t.clientY; }, { passive: true });
 $('lsStage').addEventListener('touchend', e => {
   if (tX == null) return; const t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY; tX = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,.lsTry')) lsGo(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,.lsTry,.lsMatch,.lsCode')) lsGo(dx < 0 ? 1 : -1);
 });
 document.addEventListener('keydown', e => { if (!ls || $('vLesson').hidden) return; if (e.key === 'ArrowRight') lsGo(1); if (e.key === 'ArrowLeft') lsGo(-1); });
 
@@ -171,6 +235,50 @@ function tryWidget(s) {
     $('twN').addEventListener('input', run);
     $('twB').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; base = +b.dataset.b; for (const x of $('twB').children) x.classList.toggle('on', x === b); run(); });
     run();
+  } else if (s.w === 'logic') {
+    const vs = s.vars, val = Object.fromEntries(vs.map(v => [v, 0]));
+    const f = new Function(...vs, `return (${s.expr}) ? 1 : 0;`);
+    const run = () => {
+      const out = f(...vs.map(v => val[v]));
+      const rows = []; for (let m = 0; m < 1 << vs.length; m++) { const bits = vs.map((_, k) => (m >> (vs.length - 1 - k)) & 1); rows.push({ bits, out: f(...bits), cur: bits.every((b, k) => b === val[vs[k]]) }); }
+      el.innerHTML = `${s.svg ? `<div class="fig lsFig">${s.svg}</div>` : ''}<div class="lgIn">${vs.map(v => `<button type="button" data-lv="${v}" class="${val[v] ? 'on' : ''}">${v} = ${val[v]}</button>`).join('')}</div>
+        <div class="lgOut ${out ? 'on' : ''}"><span>💡</span> F = ${esc(s.label)} = <b>${out}</b></div>
+        <table class="lgTab"><tr>${vs.map(v => `<th>${v}</th>`).join('')}<th>F</th></tr>${rows.map(r => `<tr class="${r.cur ? 'cur' : ''}">${r.bits.map(b => `<td>${b}</td>`).join('')}<td><b>${r.out}</b></td></tr>`).join('')}</table>`;
+    };
+    el.onclick = e => { const b = e.target.closest('[data-lv]'); if (!b) return; val[b.dataset.lv] ^= 1; run(); };
+    run();
+  } else if (s.w === 'turtle') {
+    el.innerHTML = `<label class="rng">Takrorlar soni (n): <b id="tuN"></b><input type="range" id="tuNi" min="3" max="12" value="${s.n || 5}"></label>
+      <label class="rng">Burilish burchagi: <b id="tuA"></b><input type="range" id="tuAi" min="30" max="170" step="1" value="${s.a || 72}"></label>
+      <div class="lsBig" id="tuP"></div><div class="fig lsFig" id="tuS"></div><p class="note" id="tuM"></p>`;
+    const run = () => {
+      const n = +$('tuNi').value, a = +$('tuAi').value; $('tuN').textContent = n; $('tuA').textContent = a + '°';
+      $('tuP').textContent = `REPEAT ${n} [FD 60 RT ${a}]`;
+      let x = 0, y = 0, h = 90; const pts = [[0, 0]];
+      for (let k = 0; k < n; k++) { x += 60 * Math.cos(h * Math.PI / 180); y += 60 * Math.sin(h * Math.PI / 180); pts.push([x, y]); h -= a; }
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys), sc = 200 / Math.max(mxx - mnx, mxy - mny, 1);
+      const P = pts.map(([px, py]) => `${(10 + (px - mnx) * sc).toFixed(1)},${(10 + (mxy - py) * sc).toFixed(1)}`);
+      $('tuS').innerHTML = `<svg viewBox="0 0 ${(20 + (mxx - mnx) * sc).toFixed(0)} ${(20 + (mxy - mny) * sc).toFixed(0)}" width="220"><polyline points="${P.join(' ')}" fill="none" stroke="#1b2a4a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${P[0].split(',')[0]}" cy="${P[0].split(',')[1]}" r="5" fill="#d9480f"/></svg>`;
+      const tot = n * a; $('tuM').textContent = tot % 360 === 0 ? (a * n === 360 ? `Yopiq muntazam ${n}-burchak: ${n} · ${a}° = 360°.` : `Yopiq shakl (yulduz): jami burilish ${tot}° = ${tot / 360} × 360°.`) : `Shakl yopilmadi: jami burilish ${tot}°, 360° ga karrali emas.`;
+    };
+    $('tuNi').addEventListener('input', run); $('tuAi').addEventListener('input', run); run();
+  } else if (s.w === 'ip') {
+    el.innerHTML = `<label class="rng">Prefiks: <b id="ipP"></b><input type="range" id="ipR" min="8" max="30" value="${s.p0 || 26}"></label><div id="ipO"></div>`;
+    const run = () => {
+      const p = +$('ipR').value; $('ipP').textContent = '/' + p;
+      const m = []; for (let k = 0; k < 4; k++) { const bits = Math.max(0, Math.min(8, p - 8 * k)); m.push(256 - 2 ** (8 - bits)); }
+      const bin = m.map(o => o.toString(2).padStart(8, '0')).join('.');
+      $('ipO').innerHTML = `<div class="lsBig" style="font-size:17px">${bin.replace(/1/g, '<span style="color:var(--acc)">1</span>')}</div><ul class="lsList"><li>Niqob: <b>${m.join('.')}</b></li><li>Tarmoq qismi: <b>${p}</b> bit, xostlar qismi: <b>${32 - p}</b> bit</li><li>Xostlar soni: 2<sup>${32 - p}</sup> − 2 = <b>${(2 ** (32 - p) - 2).toLocaleString('ru-RU')}</b></li></ul>`;
+    };
+    $('ipR').addEventListener('input', run); run();
+  } else if (s.w === 'rgb') {
+    el.innerHTML = ['R', 'G', 'B'].map((c, k) => `<label class="rng">${['Qizil', 'Yashil', "Ko'k"][k]} (${c}): <b id="cv${c}"></b><input type="range" id="cr${c}" min="0" max="255" value="${[255, 128, 0][k]}"></label>`).join('') + '<div id="cO"></div>';
+    const run = () => {
+      const v = ['R', 'G', 'B'].map(c => +$('cr' + c).value); ['R', 'G', 'B'].forEach((c, k) => $('cv' + c).textContent = v[k]);
+      const hx = '#' + v.map(x => x.toString(16).padStart(2, '0').toUpperCase()).join('');
+      $('cO').innerHTML = `<div class="rgbSw" style="background:${hx}"></div><div class="lsBig">${hx}</div><p class="note">rgb(${v.join(', ')}) → har bir son 16 likda 2 xonali: ${v.map(x => `${x} = ${x.toString(16).toUpperCase().padStart(2, '0')}`).join(', ')}</p>`;
+    };
+    ['R', 'G', 'B'].forEach(c => $('cr' + c).addEventListener('input', run)); run();
   } else if (s.w === 'countif') {
     const data = s.data;
     el.innerHTML = `<div class="seg" id="twOp">${['>', '>=', '<', '<=', '='].map((o, k) => `<button type="button" data-op="${esc(o)}" class="${k === 0 ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>
@@ -191,7 +299,7 @@ function tryWidget(s) {
 // --- Dars tekshiruvi (5 savol) va natija
 function lessonPool(L) {
   let re = null; try { re = new RegExp(L.match, 'i'); } catch (e) {}
-  return BANK.filter(q => !q.hide && q.sec === L.sec && (!L.top || q.top === L.top) && (!re || re.test(q.q + ' ' + (q.o || []).join(' '))));
+  return BANK.filter(q => !q.hide && lesHas(L, q) && (!re || re.test(q.q + ' ' + (q.o || []).join(' '))));
 }
 function startLessonCheck(lid) {
   const L = COURSES.lessons[lid]; let pool = lessonPool(L);
@@ -219,7 +327,7 @@ function renderLessonResult() {
   const { lid, ok, n, stars, xp } = crs.res, L = COURSES.lessons[lid], pass = ok >= 4;
   const nx = nextLesson();
   $('crsBody').innerHTML = `<div class="crsRes ${pass ? 'ok' : ''}"><div class="stars">${[0, 1, 2].map(k => `<span class="${k < stars ? 'on' : ''}" style="animation-delay:${k * 0.25}s">★</span>`).join('')}</div>
-    <h2>${pass ? 'Dars o\'zlashtirildi!' : 'Yana bir urinish kerak'}</h2><p>${esc(L.title)} · ${n} tadan <b>${ok}</b> ta to'g'ri${xp ? ` · <b class="xpb">+${xp} XP</b>` : ''}</p>
+    <h2>${pass ? 'Dars o\'zlashtirildi!' : 'Yana bir urinish kerak'}</h2>${crs.res.first ? (() => { const x = lesMeta(lid); return `<div class="badge" style="--mc:${x.m.color}"><span>${x.m.icon}</span><div><small>Yangi nishon</small><b>${esc(L.title)}</b>${modDone(x.m) ? '<small>🏆 Modul sertifikati ochildi!</small>' : `<small>${x.m.lessons.filter(l => lesOk(l.id)).length} / ${x.m.lessons.length} — «${esc(x.m.title)}»</small>`}</div></div>`; })() : ''}<p>${esc(L.title)} · ${n} tadan <b>${ok}</b> ta to'g'ri${xp ? ` · <b class="xpb">+${xp} XP</b>` : ''}</p>
     <p class="note">${pass ? 'Endi bu mavzu bo\'yicha mashq va takrorlash navbatida savollar ko\'proq chiqadi.' : 'Taqdimotdagi misollar va tuzoqlarni qayta ko\'ring, keyin tekshiruvni yana topshiring.'}</p></div>
     <div class="crsBtns">${pass && nx ? `<button class="btn" type="button" data-go="lesson" data-lid="${nx.id}">Keyingi dars: ${esc(nx.title)} ›</button>` : ''}
     ${pass ? '' : '<button class="btn" type="button" data-crs="replay">Taqdimotni qayta ko\'rish</button>'}

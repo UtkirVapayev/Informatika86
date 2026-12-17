@@ -224,6 +224,28 @@ L['m9-4'] = dict(
     ])
 
 
+import lessons_m3, lessons_m9
+lessons_m3.add(L); lessons_m9.add(L)
+
+
+def check(lid, d):
+    import re
+    re.compile(d['match'])
+    for k, s in enumerate(d['slides']):
+        t = s['t']; w = f'{lid} #{k} {t}'
+        if t == 'quiz': assert 0 <= s['a'] < len(s['o']) and len(set(s['o'])) == len(s['o']), w
+        if t == 'order': assert len(s['items']) >= 3 and len(set(s['items'])) == len(s['items']), w
+        if t == 'match': assert len(s['pairs']) >= 2 and len({p[1] for p in s['pairs']}) == len(s['pairs']), w
+        if t == 'multi': assert s['a'] and all(0 <= a < len(s['o']) for a in s['a']), w
+        if t == 'input': assert s['ans'] and s.get('e'), w
+        if t == 'tf': assert all(isinstance(x[1], bool) for x in s['items']), w
+        if t == 'fill':
+            assert len(s['opts']) == len(s['a']) and all(f'[[{g}]]' in s['code'] for g in range(len(s['a']))), w
+            assert all(0 <= a < len(o) for a, o in zip(s['a'], s['opts'])), w
+        if t == 'classify': assert all(0 <= it[1] < len(s['opts']) for it in s['items']), w
+    assert d['slides'][0]['t'] == 'cover' and d['slides'][-1]['t'] == 'sum', lid
+
+
 def build():
     mods = []
     for mid, sec, short, icon, color, q, titles in MODULES:
@@ -233,8 +255,9 @@ def build():
             lessons.append(dict(id=lid, title=t, free=(i == 1) if FREE_FIRST else False, ready=lid in L))
         mods.append(dict(id=mid, sec=sec, title=short, icon=icon, color=color, q=q, lessons=lessons))
     les = {}
-    for lid, d in L.items():
-        d = dict(d); d['id'] = lid
+    order = sorted(L, key=lambda k: L[k].get('spec') or 9)   # aniqroq darslar lessonFor da birinchi tekshiriladi
+    for lid in order:
+        d = dict(L[lid]); d.pop('spec', None); d['id'] = lid; check(lid, d)
         les[lid] = d
     out = dict(v=1, modules=mods, lessons=les)
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
