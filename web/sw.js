@@ -1,6 +1,6 @@
 // Informatika 86+ — service worker: ilova internetsiz ishlashi uchun
-const VERSION = 'i86-v1';
-const CORE = ['./', './index.html', './fonts.css', './gen.js', './data.json', './traces.json', './lessons.json', './manifest.webmanifest',
+const VERSION = 'i86-v2';
+const CORE = ['./', './index.html', './fonts.css', './gen.js', './data.json', './traces.json', './lessons.json', './courses.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
