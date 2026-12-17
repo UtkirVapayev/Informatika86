@@ -106,11 +106,11 @@ function renderSlide() {
     h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}${s.big ? `<div class="lsBig">${cmd(s.big)}</div>` : ''}${s.list ? `<ul class="lsList">${s.list.map(x => `<li>${cmd(x)}</li>`).join('')}</ul>` : ''}${fig(s.svg)}`;
   } else if (s.t === 'steps') {
     const r = ls.rev[i] || 0;
-    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}${fig(s.svg)}<ol class="lsSteps">${s.steps.slice(0, r).map((x, k) => `<li class="${x.ok ? 'ok' : ''}${k === r - 1 ? ' new' : ''}">${cmd(x.p)}</li>`).join('')}</ol>
+    h = `<h2>${cmd(s.h)}</h2>${s.p ? `<p>${cmd(s.p)}</p>` : ''}${s.code ? `<pre class="lsCode">${esc(s.code)}</pre>` : ''}${fig(s.svg)}<ol class="lsSteps">${s.steps.slice(0, r).map((x, k) => `<li class="${x.ok ? 'ok' : ''}${k === r - 1 ? ' new' : ''}">${cmd(x.p)}</li>`).join('')}</ol>
       ${r < s.steps.length ? `<p class="note lsHint">«Keyingi qadam» tugmasini bosing — ${s.steps.length - r} ta qadam qoldi.</p>` : ''}`;
   } else if (s.t === 'quiz') {
     const a = ls.ans[i], perm = ls.perm[i];
-    h = `<div class="lsQk">❓ mini-savol</div><h2>${cmd(s.q)}</h2>${fig(s.svg)}<div class="lsOpts">${perm.map((oi, k) => {
+    h = `<div class="lsQk">❓ mini-savol</div><h2>${cmd(s.q)}</h2>${fig(s.svg)}${s.code ? `<pre class="lsCode">${esc(s.code)}</pre>` : ''}<div class="lsOpts">${perm.map((oi, k) => {
       let c = ''; if (a != null) c = oi === s.a ? ' right' : oi === a ? ' wrong' : ' dim';
       return `<button type="button" class="lsOpt${c}" data-qo="${oi}" ${a != null ? 'disabled' : ''}><span>${'ABCD'[k]}</span>${cmd(s.o[oi])}</button>`;
     }).join('')}</div>${a != null ? `<div class="lsFb ${a === s.a ? 'ok' : 'bad'}"><b>${a === s.a ? '✓ Barakalla!' : '✗ Deyarli…'}</b> ${cmd(s.e)}</div>` : ''}`;
@@ -215,7 +215,7 @@ $('lsStage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.targe
 $('lsStage').addEventListener('touchstart', e => { const t = e.touches[0]; tX = t.clientX; tY = t.clientY; }, { passive: true });
 $('lsStage').addEventListener('touchend', e => {
   if (tX == null) return; const t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY; tX = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,.lsTry,.lsMatch,.lsCode')) lsGo(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('input,select,.lsTry,.lsMatch,.lsCode')) lsGo(dx < 0 ? 1 : -1);
 });
 document.addEventListener('keydown', e => { if (!ls || $('vLesson').hidden) return; if (e.key === 'ArrowRight') lsGo(1); if (e.key === 'ArrowLeft') lsGo(-1); });
 
@@ -279,6 +279,38 @@ function tryWidget(s) {
       $('cO').innerHTML = `<div class="rgbSw" style="background:${hx}"></div><div class="lsBig">${hx}</div><p class="note">rgb(${v.join(', ')}) → har bir son 16 likda 2 xonali: ${v.map(x => `${x} = ${x.toString(16).toUpperCase().padStart(2, '0')}`).join(', ')}</p>`;
     };
     ['R', 'G', 'B'].forEach(c => $('cr' + c).addEventListener('input', run)); run();
+  } else if (s.w === 'range') {
+    el.innerHTML = [['a', 'start', -5, 10, s.a ?? 1], ['b', 'stop', 0, 20, s.b ?? 10], ['c', 'step', -3, 5, s.c ?? 2]].map(([k, n, mn, mx, v]) => `<label class="rng">${n}: <b id="rg${k}v"></b><input type="range" id="rg${k}" min="${mn}" max="${mx}" value="${v}"></label>`).join('') + '<div id="rgO"></div>';
+    const run = () => {
+      const a = +$('rga').value, bb = +$('rgb').value, c = +$('rgc').value; $('rgav').textContent = a; $('rgbv').textContent = bb; $('rgcv').textContent = c;
+      if (c === 0) { $('rgO').innerHTML = '<div class="lsFb bad"><b>step = 0 bo\'lishi mumkin emas</b> — Python ValueError beradi.</div>'; return; }
+      const xs = []; for (let i = a; c > 0 ? i < bb : i > bb; i += c) { xs.push(i); if (xs.length > 40) break; }
+      $('rgO').innerHTML = `<div class="lsBig" style="font-size:18px">range(${a}, ${bb}, ${c})</div><div class="rgBox">${xs.map(x => `<span>${x}</span>`).join('') || '<em>bo\'sh — birorta ham son yo\'q</em>'}</div><p class="note">${xs.length} ta son. stop = ${bb} <b>kirmaydi</b>.${xs.length ? ` Yig'indisi: ${xs.reduce((t, x) => t + x, 0)}.` : ''}</p>`;
+    };
+    ['rga', 'rgb', 'rgc'].forEach(k => $(k).addEventListener('input', run)); run();
+  } else if (s.w === 'slice') {
+    const w = s.word || 'Informatika';
+    el.innerHTML = `<label class="rng">Satr: <input type="text" id="slW" value="${esc(w)}" maxlength="16" style="font:600 16px 'JetBrains Mono',monospace;width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></label>
+      ${[['a', 'boshi', 0], ['b', 'oxiri', 5], ['c', 'qadam', 1]].map(([k, n, v]) => `<label class="rng">${n}: <b id="sl${k}v"></b><input type="range" id="sl${k}" value="${v}"></label>`).join('')}<div id="slO"></div>`;
+    const run = () => {
+      const t = $('slW').value || ' ', n = t.length; ['a', 'b'].forEach(k => { $('sl' + k).min = -n; $('sl' + k).max = n; }); $('slc').min = -3; $('slc').max = 3;
+      let a = +$('sla').value, bb = +$('slb').value, c = +$('slc').value || 1; $('slav').textContent = a; $('slbv').textContent = bb; $('slcv').textContent = c;
+      const A = a < 0 ? Math.max(n + a, 0) : Math.min(a, n), Bb = bb < 0 ? Math.max(n + bb, 0) : Math.min(bb, n); const idx = [];
+      if (c > 0) for (let i = A; i < Bb; i += c) idx.push(i); else for (let i = Math.min(A, n - 1); i > Bb; i += c) idx.push(i);
+      $('slO').innerHTML = `<div class="slRow">${[...t].map((ch, i) => `<div class="${idx.includes(i) ? 'on' : ''}"><b>${esc(ch)}</b><small>${i}</small><small>${i - n}</small></div>`).join('')}</div>
+        <div class="lsBig" style="font-size:18px">s[${a}:${bb}${c !== 1 ? ':' + c : ''}] → '${esc(idx.map(i => t[i]).join(''))}'</div><p class="note">Yuqori raqam — musbat indeks, pastki — manfiy indeks. Oxirgi chegara kirmaydi.</p>`;
+    };
+    ['slW', 'sla', 'slb', 'slc'].forEach(k => $(k).addEventListener('input', run)); run();
+  } else if (s.w === 'sql') {
+    const T = s.table, hd = T[0], rows = T.slice(1);
+    el.innerHTML = `<label class="rng">WHERE sharti:<select id="sqC" style="width:100%;font:600 15px 'JetBrains Mono',monospace;padding:8px;border-radius:10px;margin-top:4px">${s.conds.map((c, k) => `<option value="${k}">${esc(c[0])}</option>`).join('')}</select></label><div id="sqO"></div>`;
+    const run = () => {
+      const [txt, col, op, val] = s.conds[+$('sqC').value], ci = hd.indexOf(col);
+      const f = r => { const x = r[ci]; return op === '>' ? x > val : op === '<' ? x < val : op === '>=' ? x >= val : op === '=' ? x === val : op === 'like' ? String(x).startsWith(val) : op === 'between' ? x >= val[0] && x <= val[1] : true; };
+      const hit = rows.filter(f);
+      $('sqO').innerHTML = `<pre class="lsCode">SELECT * FROM ${esc(s.name)}\nWHERE ${esc(txt)};</pre><table class="lgTab sqT"><tr>${hd.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr class="${f(r) ? 'cur' : 'off'}">${r.map(v => `<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</table><p class="note">Natija: <b>${hit.length}</b> ta yozuv. COUNT(*) = ${hit.length}${typeof rows[0][hd.length - 1] === 'number' && hit.length ? `, SUM(${hd[hd.length - 1]}) = ${hit.reduce((t, r) => t + r[hd.length - 1], 0)}` : ''}.</p>`;
+    };
+    $('sqC').addEventListener('change', run); run();
   } else if (s.w === 'countif') {
     const data = s.data;
     el.innerHTML = `<div class="seg" id="twOp">${['>', '>=', '<', '<=', '='].map((o, k) => `<button type="button" data-op="${esc(o)}" class="${k === 0 ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>
